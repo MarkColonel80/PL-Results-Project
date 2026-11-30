@@ -1,6 +1,6 @@
-# Tuesday review — 2026-11-30
+# Early weekly review — 2026-11-30
 
-Completed full official GW12, including all scheduled Monday matches. Frozen forecasts and recorded paper decisions were reviewed before imports.
+All 10 official GW12 fixtures finished by Sunday 29 November 2026; no Monday match was scheduled. Frozen forecasts and recorded paper decisions were reviewed before imports.
 
 - Nottingham Forest 3–2 Chelsea
 - Leeds United 3–0 Coventry City
