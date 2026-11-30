@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-24",
+  "as_of": "2026-11-30",
   "season": "2026/27",
   "rounds": [
     3,
@@ -9,28 +9,29 @@
     8,
     9,
     10,
-    11
+    11,
+    12
   ],
-  "eligible": 65,
-  "published": 80,
+  "eligible": 75,
+  "published": 90,
   "definitions": "Mean unscaled three-outcome Brier and natural-log loss; lower is better. Frozen pre-match forecasts only.",
   "research": {
-    "n": 65,
-    "brier": 0.6257935747815704,
-    "log_loss": 1.037755104349215,
-    "accuracy": 0.4
+    "n": 75,
+    "brier": 0.6388706713841373,
+    "log_loss": 1.0583524119698198,
+    "accuracy": 0.38666666666666666
   },
   "current": {
-    "n": 65,
-    "brier": 0.6395500387786776,
-    "log_loss": 1.05664525043977,
-    "accuracy": 0.4153846153846154
+    "n": 75,
+    "brier": 0.6526787239498678,
+    "log_loss": 1.0770705270343361,
+    "accuracy": 0.4
   },
   "market": {
-    "n": 65,
-    "brier": 0.6231469556064301,
-    "log_loss": 1.034798589800576,
-    "accuracy": 0.49230769230769234
+    "n": 75,
+    "brier": 0.6363718516239633,
+    "log_loss": 1.0536123081539903,
+    "accuracy": 0.48
   },
-  "source": "https://github.com/MarkColonel80/PL-Results-Project/blob/main/WEEKEND_REVIEW_2026-11-24.md"
+  "source": "https://github.com/MarkColonel80/PL-Results-Project/blob/main/WEEKEND_REVIEW_2026-11-30.md"
 }
