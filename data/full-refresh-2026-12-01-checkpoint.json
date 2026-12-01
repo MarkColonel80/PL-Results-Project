@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-01",
+  "stage": "validated_for_publication",
+  "reviewed_round": 12,
+  "next_round": 13,
+  "archive": "data/weekend-2026-12-01-2026-12-01-snapshots.json",
+  "run_id": "46612405971",
+  "history": "protected by database worker guard",
+  "model_rules_changed": false
+}

@@ -668,3 +668,8 @@ See WEEKEND_REVIEW_2026-11-24.md, DATA_REFRESH_2026-11-24.md and data/full-refre
 See WEEKEND_REVIEW_2026-11-30.md, DATA_REFRESH_2026-11-30.md and data/full-refresh-2026-11-30-checkpoint.json. Full round reviewed before append-only source imports; future-only snapshots refreshed. Production verification is retained in the worker receipt and Actions log.
 
 This was an explicitly requested, guarded one-off Monday refresh because GW12 finished Sunday. It did not add or alter a recurring schedule: the sole Tuesday 09:00 Europe/London task remains active. The 30 November worker imported 120 completed matches in total, 4,800 rich player rows and 7,911 FPL rows; saved 10 fresh GW13 predictions and 79 provisional ledger events, zero paper stakes; and verified authenticated HTTP 200 / anonymous HTTP 401 on commit d38ff355c3074fce3e9dea8350c3793a4e17dcff at 11:07 GMT. This follow-up corrects report wording only; no model or selection changes.
+
+
+## Weekly cloud refresh 2026-12-01
+
+See WEEKEND_REVIEW_2026-12-01.md, DATA_REFRESH_2026-12-01.md and data/full-refresh-2026-12-01-checkpoint.json. Full round reviewed before append-only source imports; future-only snapshots refreshed. Production verification is retained in the worker receipt and Actions log.
