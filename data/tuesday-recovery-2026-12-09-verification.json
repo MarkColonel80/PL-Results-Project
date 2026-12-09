@@ -1,6 +1,6 @@
 {
   "checked_at": "2026-12-09T16:25:58.855529+00:00",
-  "stage": "validated_pending_followup_production",
+  "stage": "complete",
   "worker_production": {
     "site": {
       "commit": "44348589b425de7bb546db65e0f368191cc58270",
@@ -84,9 +84,106 @@
   "automation_changed": false,
   "mobile_fix": "Market source text overflow-wrap:anywhere only; verified no document overflow at 390px",
   "limitations": [
-    "Cloud browser checked patched production build against live read-only database; final production HTTP authentication probe follows publication",
+    "Chromium verified the patched production build against live read-only Supabase. Trusted production probe independently verified the exact deployed commit and authenticated 200/anonymous 401; no authenticated production browser session was opened.",
     "No saved GW14 forecasts or GW13 market prices",
     "Understat unavailable; remaining identity backlog excluded",
     "Comparison prices only; final XIs, post-Europe minutes and executable quotes pending"
-  ]
+  ],
+  "production": {
+    "authenticated": 200,
+    "anonymous": 401,
+    "commit": "59d7839001dfa2c2115cfb9f90e8dc168f358f34",
+    "checkedAt": "2026-12-09T16:34:24.400Z",
+    "deployment_id": "dpl_CPCtbJK1uqbABivmtWt7kossVSWk",
+    "ready": true,
+    "aliases": [
+      "pl-data.colly.me.uk",
+      "pl-results-project.vercel.app"
+    ]
+  },
+  "idempotent_readback": {
+    "verified": true,
+    "run_id": 48345184498,
+    "job_id": 148469849049,
+    "artifact_id": 16306413765,
+    "artifact_digest": "sha256:8091861e58942ca4b8a59d409a17f06528e40009eed9097d352621c0801db5da",
+    "imports_or_ledger_changes": false
+  },
+  "remote_integrity": {
+    "implementation_commit": "59d7839001dfa2c2115cfb9f90e8dc168f358f34",
+    "verified_changed_files": 14,
+    "all_other_remote_files_unchanged": true,
+    "blobs": [
+      {
+        "path": "PROJECT_CONTEXT.md",
+        "chars": 95633,
+        "blob": "717de86accd7510160030b94ff6efa0eb561046c"
+      },
+      {
+        "path": "WEEKEND_REVIEW_2026-12-08.md",
+        "chars": 4737,
+        "blob": "2e450c1eecfb3ebeeb6899a01a0b69a040cd591b"
+      },
+      {
+        "path": "app/betting/weekend/page.tsx",
+        "chars": 26399,
+        "blob": "2b4ced990cfe30e83c4db7ce731476f149772628"
+      },
+      {
+        "path": "data/tuesday-recovery-2026-12-09-checkpoint.json",
+        "chars": 6196,
+        "blob": "f27cbb9154c5d1b02a86a6ed7d4c63e0d91b363a"
+      },
+      {
+        "path": "data/tuesday-recovery-2026-12-09-verification.json",
+        "chars": 3243,
+        "blob": "0723a903bc0e81320b144fa3d9d89435c96c7fb8"
+      },
+      {
+        "path": "data/weekend-forecast-scorecard.json",
+        "chars": 808,
+        "blob": "b3cb638d9965de6cea052a8ae3c96ec0e73317e5"
+      },
+      {
+        "path": "package-lock.json",
+        "chars": 37002,
+        "blob": "93af625bcb4515b1b6566180081e4539f4755b91"
+      },
+      {
+        "path": "package.json",
+        "chars": 528,
+        "blob": "e4a4c9b6009e77f83c594121c8526fd9b8abba52"
+      },
+      {
+        "path": "TUESDAY_RECOVERY_2026-12-09.md",
+        "chars": 4913,
+        "blob": "da63687c459c433d6a6059e6c043497fa04f4396"
+      },
+      {
+        "path": "WEEKEND_2026-12-12.md",
+        "chars": 7335,
+        "blob": "959f72fdb0c013556f7a169dfd9b3a3752ccc4fd"
+      },
+      {
+        "path": "data/tuesday-recovery-2026-12-09-source-manifest.json",
+        "chars": 176585,
+        "blob": "a0c63152cc82d597757537aaa2cebc25fca62e62"
+      },
+      {
+        "path": "data/weekend-2026-12-09-frozen-score-review.json",
+        "chars": 54948,
+        "blob": "eceb060bbefad1e726bea76b409539e809a591b8"
+      },
+      {
+        "path": "data/weekend-2026-12-09-odds-news.json",
+        "chars": 140789,
+        "blob": "036484222e77a9a143c82b5ac18e7bd6573c5bd3"
+      },
+      {
+        "path": "data/weekend-2026-12-09-price-sensitivity.json",
+        "chars": 17241,
+        "blob": "9958ffdd2531890a92abb8641e9d05b9aaf71e76"
+      }
+    ]
+  }
 }

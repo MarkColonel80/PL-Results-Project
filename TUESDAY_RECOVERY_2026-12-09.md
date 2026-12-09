@@ -35,3 +35,7 @@ Previous fixtures/snapshots, GW1–12 match/native/FPL, frozen-v3 and public sec
 Understat serves “We will come back soon” with no native match data; no new mappings can be verified. Understat/Transfermarkt historical gaps remain. Current prices are cross-bookmaker comparisons, not verified executable quotes. Wednesday/Thursday Europe results, player minutes, weekend pressers and XIs require later review; all entries are watches with no stake.
 
 All project work, execution, data changes and publication used connected cloud services/public sources. No Mac project checkout/runtime/build/credentials.
+
+## Final production verification
+
+Implementation [59d7839](https://github.com/MarkColonel80/PL-Results-Project/commit/59d7839001dfa2c2115cfb9f90e8dc168f358f34) reached READY on dpl_CPCtbJK1uqbABivmtWt7kossVSWk, assigned to pl-data.colly.me.uk. At **9 December 16:34:24 GMT**, the trusted production probe verified that exact commit with authenticated HTTP **200** and anonymous **401**. The completed-key rerun was readback-only: no imports, snapshot refresh or ledger changes. Evidence is Actions attempt 2, artifact 16306413765. All 14 published blobs matched the cloud-verified copies; every other remote file remained unchanged. The final follow-up commit records these receipts only.

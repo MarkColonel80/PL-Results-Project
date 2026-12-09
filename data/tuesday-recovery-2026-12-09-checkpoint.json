@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "dispatchKey": "2026-12-08",
-  "stage": "validated_pending_followup_production",
+  "stage": "complete",
   "originalFailedRun": "48024943534",
   "baseCommit": "5580d009ee6f3987b361b1e2b9f50ececfa02bcf",
   "cause": "FotMob api/data league endpoint returned HTTP 401. Public native league and match pages return 200 with embedded native JSON.",
@@ -165,5 +165,14 @@
   ],
   "verification": "data/tuesday-recovery-2026-12-09-verification.json",
   "browser": "PASS",
-  "audit_vulnerabilities": 0
+  "audit_vulnerabilities": 0,
+  "final_implementation": "59d7839001dfa2c2115cfb9f90e8dc168f358f34",
+  "production_verified": {
+    "authenticated": 200,
+    "anonymous": 401,
+    "commit": "59d7839001dfa2c2115cfb9f90e8dc168f358f34",
+    "checkedAt": "2026-12-09T16:34:24.400Z"
+  },
+  "production_deployment": "dpl_CPCtbJK1uqbABivmtWt7kossVSWk",
+  "idempotent_readback_verified": true
 }

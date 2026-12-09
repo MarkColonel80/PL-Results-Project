@@ -13,6 +13,7 @@ This file is the durable handoff/source of truth for continuing the project acro
 - Ledger 79→89 with ten provisional watches, zero selections/stakes/settlements. Original history/new snapshots preserved. Four verified permanent-ID mappings added; no ambiguous identities forced.
 - FotMob API returned 401; reader now validates native public-page JSON. Worker 48345184498 recovered; commit 44348589b425de7bb546db65e0f368191cc58270 verified authenticated 200 / anonymous 401. Follow-up odds/news, reports and Next patch covered by verification receipt.
 - Next 15.5.28→15.5.29 resolves new advisories; clean install/audit zero, source/unit suites and production build pass. Understat serves “We will come back soon”; historical identity gaps remain.
+- Follow-up implementation 59d7839001dfa2c2115cfb9f90e8dc168f358f34 reached READY on dpl_CPCtbJK1uqbABivmtWt7kossVSWk; authenticated 200 / anonymous 401 verified 9 Dec 16:34:24 GMT. Completed-key rerun was readback-only. All 14 published blobs verified; final documentation records the receipt.
 - No model/betting/security-rule or recurring-automation change. Sole Tuesday task 6ad7a14d306c8190b719bd87b6f73e7d unchanged.
 
 ## GW12 late-Thursday odds and provisional-value review — 2026-11-26
