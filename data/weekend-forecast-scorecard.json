@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-01",
+  "as_of": "2026-12-08",
   "season": "2026/27",
   "rounds": [
     3,
@@ -10,22 +10,23 @@
     9,
     10,
     11,
-    12
+    12,
+    13
   ],
-  "eligible": 75,
-  "published": 90,
+  "eligible": 85,
+  "published": 100,
   "definitions": "Mean unscaled three-outcome Brier and natural-log loss; lower is better. Frozen pre-match forecasts only.",
   "research": {
-    "n": 75,
-    "brier": 0.6388706713841373,
-    "log_loss": 1.0583524119698198,
-    "accuracy": 0.38666666666666666
+    "n": 85,
+    "brier": 0.6296213803725697,
+    "log_loss": 1.045881057286594,
+    "accuracy": 0.4117647058823529
   },
   "current": {
-    "n": 75,
-    "brier": 0.6526787239498678,
-    "log_loss": 1.0770705270343361,
-    "accuracy": 0.4
+    "n": 85,
+    "brier": 0.6470830822312231,
+    "log_loss": 1.068765812597912,
+    "accuracy": 0.4235294117647059
   },
   "market": {
     "n": 75,
@@ -33,5 +34,5 @@
     "log_loss": 1.0536123081539903,
     "accuracy": 0.48
   },
-  "source": "https://github.com/MarkColonel80/PL-Results-Project/blob/main/WEEKEND_REVIEW_2026-12-01.md"
+  "source": "https://github.com/MarkColonel80/PL-Results-Project/blob/main/WEEKEND_REVIEW_2026-12-08.md"
 }
