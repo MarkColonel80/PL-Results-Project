@@ -1,0 +1,316 @@
+{
+  "verifiedAt": "2026-12-09T16:07:12.600889+00:00",
+  "identityCandidates": {
+    "observedAt": "2026-12-09T16:05:08.405167+00:00",
+    "identities": [
+      {
+        "fpl_id": "677",
+        "permanent_code": "232356",
+        "official_opta_code": "p232356",
+        "fotmob_player_id": "1341017",
+        "fotmob_match_id": "5795541",
+        "team": "Sunderland",
+        "first_name": "Jenson",
+        "second_name": "Jones",
+        "web_name": "Jones",
+        "birth_date": "2006-06-26",
+        "element_type": 2,
+        "fpl_team_id": 20,
+        "existing_player_for_fpl_id": null,
+        "existing_fpl_id_for_code": []
+      },
+      {
+        "fpl_id": "676",
+        "permanent_code": "565410",
+        "official_opta_code": "p565410",
+        "fotmob_player_id": "1797386",
+        "fotmob_match_id": "5795536",
+        "team": "Everton",
+        "first_name": "George",
+        "second_name": "Pickford",
+        "web_name": "G. Pickford",
+        "birth_date": "2007-02-06",
+        "element_type": 1,
+        "fpl_team_id": 9,
+        "existing_player_for_fpl_id": null,
+        "existing_fpl_id_for_code": []
+      },
+      {
+        "fpl_id": "678",
+        "permanent_code": "462491",
+        "official_opta_code": "p462491",
+        "fotmob_player_id": "1249634",
+        "fotmob_match_id": "5795548",
+        "team": "Liverpool",
+        "first_name": "Luke",
+        "second_name": "Chambers",
+        "web_name": "Chambers",
+        "birth_date": "2004-06-24",
+        "element_type": 2,
+        "fpl_team_id": 14,
+        "existing_player_for_fpl_id": null,
+        "existing_fpl_id_for_code": []
+      },
+      {
+        "fpl_id": "679",
+        "permanent_code": "595085",
+        "official_opta_code": "p595085",
+        "fotmob_player_id": "1844097",
+        "fotmob_match_id": "5795553",
+        "team": "Nottingham Forest",
+        "first_name": "Grady",
+        "second_name": "McDonnell",
+        "web_name": "McDonnell",
+        "birth_date": "2008-02-17",
+        "element_type": 3,
+        "fpl_team_id": 18,
+        "existing_player_for_fpl_id": null,
+        "existing_fpl_id_for_code": []
+      },
+      {
+        "fpl_id": "677",
+        "permanent_code": "232356",
+        "official_opta_code": "p232356",
+        "fotmob_player_id": "1341017",
+        "fotmob_match_id": "5795552",
+        "team": "Sunderland",
+        "first_name": "Jenson",
+        "second_name": "Jones",
+        "web_name": "Jones",
+        "birth_date": "2006-06-26",
+        "element_type": 2,
+        "fpl_team_id": 20,
+        "existing_player_for_fpl_id": null,
+        "existing_fpl_id_for_code": []
+      }
+    ],
+    "provenance": [
+      {
+        "url": "https://fantasy.premierleague.com/api/bootstrap-static/",
+        "fetched_at": "2026-12-09T16:05:02.526441+00:00",
+        "sha256": "95dc0869cfc3ff6e68b0ce555ffb9d3fbd4013fec0c42dfe407bed91da09ba9e",
+        "bytes": 1822435
+      },
+      {
+        "url": "https://www.fotmob.com/matches/chelsea-vs-crystal-palace/2rhvvj#5795538",
+        "fetched_at": "2026-12-09T16:05:04.359095+00:00",
+        "sha256": "bdd0506b5bc6a21e0447ef48f8ff74111bfdd365375d35ab259944dde0efdbb6",
+        "bytes": 1151919
+      },
+      {
+        "url": "https://www.fotmob.com/matches/coventry-city-vs-ipswich-town/2uof5c#5795539",
+        "fetched_at": "2026-12-09T16:05:04.391205+00:00",
+        "sha256": "7219a94caf0efd38283e4ea6df2db7275f99e37ea66b8300bef1f9eea3d81e95",
+        "bytes": 1121216
+      },
+      {
+        "url": "https://www.fotmob.com/matches/sunderland-vs-liverpool/2fa48t#5795541",
+        "fetched_at": "2026-12-09T16:05:04.429515+00:00",
+        "sha256": "26b5ab4b0014b427887f419470a6a2208d613ddc59a104796a432478858bc806",
+        "bytes": 1132221
+      },
+      {
+        "url": "https://www.fotmob.com/matches/hull-city-vs-nottingham-forest/2y0dbc#5795540",
+        "fetched_at": "2026-12-09T16:05:04.545748+00:00",
+        "sha256": "032cbef262deadc3ae0a8eb3bf904ec43ecb665e494084cce23fb5a0e6b91a45",
+        "bytes": 1088128
+      },
+      {
+        "url": "https://www.fotmob.com/matches/everton-vs-aston-villa/2ykmb4#5795536",
+        "fetched_at": "2026-12-09T16:05:05.231055+00:00",
+        "sha256": "9ef235e368940b8c65dcbd2f3a62a46acd9862965ed6cf8d9b9281a0ad3bf00e",
+        "bytes": 1191241
+      },
+      {
+        "url": "https://www.fotmob.com/matches/afc-bournemouth-vs-brighton-hove-albion/2y583t#5795535",
+        "fetched_at": "2026-12-09T16:05:05.282198+00:00",
+        "sha256": "a3ad60defa7247f2ab3735a87c3098e5dc973fc2e23ca67bc19c2e4b760e2c36",
+        "bytes": 1085284
+      },
+      {
+        "url": "https://www.fotmob.com/matches/manchester-city-vs-leeds-united/2d8203#5795542",
+        "fetched_at": "2026-12-09T16:05:05.285366+00:00",
+        "sha256": "fb08087fb243ab57331743a250f2a2330696c8d320acf17fbe176a5f9e7af22a",
+        "bytes": 1083684
+      },
+      {
+        "url": "https://www.fotmob.com/matches/arsenal-vs-brentford/389pak#5795537",
+        "fetched_at": "2026-12-09T16:05:05.331385+00:00",
+        "sha256": "4e38a467830739502158162c038d7ae618b99398c35cc7cfeb5aa827e73e1435",
+        "bytes": 1127958
+      },
+      {
+        "url": "https://www.fotmob.com/matches/tottenham-hotspur-vs-fulham/2tici0#5795544",
+        "fetched_at": "2026-12-09T16:05:06.111045+00:00",
+        "sha256": "e311d6e487e0458e2a20dd2b446b3f43c2a79f4e2263efbccb6c2d036f6fedb7",
+        "bytes": 1106335
+      },
+      {
+        "url": "https://www.fotmob.com/matches/chelsea-vs-liverpool/2f3vr7#5795548",
+        "fetched_at": "2026-12-09T16:05:06.144031+00:00",
+        "sha256": "67cc92e854d2280d59728dd9501800410142729dcab6c389639619331220c0f2",
+        "bytes": 1194466
+      },
+      {
+        "url": "https://www.fotmob.com/matches/crystal-palace-vs-aston-villa/3c0md7#5795546",
+        "fetched_at": "2026-12-09T16:05:06.172465+00:00",
+        "sha256": "d9b69ec28aaabba1b502a66268d0c976c1e52d818083fcf9eaee58e493a658cb",
+        "bytes": 1232875
+      },
+      {
+        "url": "https://www.fotmob.com/matches/manchester-united-vs-newcastle-united/3hddo2#5795543",
+        "fetched_at": "2026-12-09T16:05:06.772524+00:00",
+        "sha256": "472f04008bc3682f4225bc0f1a2f531b8665f8938009da28e8eba61f0d331be4",
+        "bytes": 1175627
+      },
+      {
+        "url": "https://www.fotmob.com/matches/coventry-city-vs-manchester-united/2yo9qe#5795551",
+        "fetched_at": "2026-12-09T16:05:06.946312+00:00",
+        "sha256": "76ed88e53cc6f4c8d8bf52bb2b4ddb6b2d49a462c33ac32d23784b536c6946ed",
+        "bytes": 1189930
+      },
+      {
+        "url": "https://www.fotmob.com/matches/leeds-united-vs-ipswich-town/2sevkh#5795550",
+        "fetched_at": "2026-12-09T16:05:07.009392+00:00",
+        "sha256": "311eaabbe3f6c87d7bbedd4ff4d58a71f33e503f6a5e806a526141af6ff1f3fe",
+        "bytes": 1133301
+      },
+      {
+        "url": "https://www.fotmob.com/matches/hull-city-vs-afc-bournemouth/2hkhon#5795545",
+        "fetched_at": "2026-12-09T16:05:07.094188+00:00",
+        "sha256": "618765b09da6471e5184aaaeb410e6415e25d3d834f65bb620039307e314726f",
+        "bytes": 1157199
+      },
+      {
+        "url": "https://www.fotmob.com/matches/nottingham-forest-vs-brighton-hove-albion/3fzdi8#5795553",
+        "fetched_at": "2026-12-09T16:05:07.461617+00:00",
+        "sha256": "1b5cf3a3f1c98363892fd3c1b4fafa2fd542e01daf0261d50fbd0349ff110e38",
+        "bytes": 1070212
+      },
+      {
+        "url": "https://www.fotmob.com/matches/manchester-city-vs-brentford/2spwom#5795547",
+        "fetched_at": "2026-12-09T16:05:07.789176+00:00",
+        "sha256": "852c702c595bfb104721fd912a58f0064700d854d28fddde1b3eb9c8d883c5bf",
+        "bytes": 1137925
+      },
+      {
+        "url": "https://www.fotmob.com/matches/sunderland-vs-newcastle-united/2wh5lv#5795552",
+        "fetched_at": "2026-12-09T16:05:07.877830+00:00",
+        "sha256": "2bc868d9080bc14abb266ab650ae3719afc4d99c9d9ed8ebc38103cca3f8d271",
+        "bytes": 1080097
+      },
+      {
+        "url": "https://www.fotmob.com/matches/everton-vs-fulham/2uevfp#5795549",
+        "fetched_at": "2026-12-09T16:05:07.898894+00:00",
+        "sha256": "c1216cd81fc31f2f33060e833e0dcdc3f0f5e29c3312b2f61da626cb15f3ab1d",
+        "bytes": 1159744
+      },
+      {
+        "url": "https://www.fotmob.com/matches/tottenham-hotspur-vs-arsenal/2sx06r#5795554",
+        "fetched_at": "2026-12-09T16:05:08.380372+00:00",
+        "sha256": "aeb880f4e87ff3f073fba0eee3e1c62c04432736d717c67443349c079d58c775",
+        "bytes": 1119373
+      }
+    ]
+  },
+  "reviewedUniquePlayers": [
+    {
+      "fpl_id": "677",
+      "permanent_code": "232356",
+      "official_opta_code": "p232356",
+      "fotmob_player_id": "1341017",
+      "fotmob_match_id": "5795541",
+      "team": "Sunderland",
+      "first_name": "Jenson",
+      "second_name": "Jones",
+      "web_name": "Jones",
+      "birth_date": "2006-06-26",
+      "element_type": 2,
+      "fpl_team_id": 20,
+      "native_matches": [
+        "5795541",
+        "5795552"
+      ]
+    },
+    {
+      "fpl_id": "676",
+      "permanent_code": "565410",
+      "official_opta_code": "p565410",
+      "fotmob_player_id": "1797386",
+      "fotmob_match_id": "5795536",
+      "team": "Everton",
+      "first_name": "George",
+      "second_name": "Pickford",
+      "web_name": "G. Pickford",
+      "birth_date": "2007-02-06",
+      "element_type": 1,
+      "fpl_team_id": 9,
+      "native_matches": [
+        "5795536"
+      ]
+    },
+    {
+      "fpl_id": "678",
+      "permanent_code": "462491",
+      "official_opta_code": "p462491",
+      "fotmob_player_id": "1249634",
+      "fotmob_match_id": "5795548",
+      "team": "Liverpool",
+      "first_name": "Luke",
+      "second_name": "Chambers",
+      "web_name": "Chambers",
+      "birth_date": "2004-06-24",
+      "element_type": 2,
+      "fpl_team_id": 14,
+      "native_matches": [
+        "5795548"
+      ]
+    },
+    {
+      "fpl_id": "679",
+      "permanent_code": "595085",
+      "official_opta_code": "p595085",
+      "fotmob_player_id": "1844097",
+      "fotmob_match_id": "5795553",
+      "team": "Nottingham Forest",
+      "first_name": "Grady",
+      "second_name": "McDonnell",
+      "web_name": "McDonnell",
+      "birth_date": "2008-02-17",
+      "element_type": 3,
+      "fpl_team_id": 18,
+      "native_matches": [
+        "5795553"
+      ]
+    }
+  ],
+  "existingCanonicalPlayersPreserved": [
+    {
+      "player_code": "462491",
+      "first_name": "Luke",
+      "second_name": "Chambers",
+      "web_name": "Chambers",
+      "birth_date": null,
+      "opta_code": null,
+      "identity_origin_source": null,
+      "identity_origin_source_player_id": null,
+      "identity_created_method": null
+    },
+    {
+      "player_code": "232356",
+      "first_name": "Jenson",
+      "second_name": "Jones",
+      "web_name": "Jenson Jones",
+      "birth_date": "2006-06-26",
+      "opta_code": "p232356",
+      "identity_origin_source": null,
+      "identity_origin_source_player_id": null,
+      "identity_created_method": null
+    }
+  ],
+  "createdPlayers": 2,
+  "addedSeasonLinks": 4,
+  "addedVerifiedNativeMappings": 4,
+  "method": "Official FPL permanent code equals native FotMob Opta ID; no name-based identity inference.",
+  "sql": "begin;\ncreate temp table new_ids on commit drop as select * from jsonb_to_recordset($ids$[{\"fpl_id\":\"677\",\"permanent_code\":\"232356\",\"official_opta_code\":\"p232356\",\"fotmob_player_id\":\"1341017\",\"fotmob_match_id\":\"5795541\",\"team\":\"Sunderland\",\"first_name\":\"Jenson\",\"second_name\":\"Jones\",\"web_name\":\"Jones\",\"birth_date\":\"2006-06-26\",\"element_type\":2,\"fpl_team_id\":20,\"native_matches\":[\"5795541\",\"5795552\"]},{\"fpl_id\":\"676\",\"permanent_code\":\"565410\",\"official_opta_code\":\"p565410\",\"fotmob_player_id\":\"1797386\",\"fotmob_match_id\":\"5795536\",\"team\":\"Everton\",\"first_name\":\"George\",\"second_name\":\"Pickford\",\"web_name\":\"G. Pickford\",\"birth_date\":\"2007-02-06\",\"element_type\":1,\"fpl_team_id\":9,\"native_matches\":[\"5795536\"]},{\"fpl_id\":\"678\",\"permanent_code\":\"462491\",\"official_opta_code\":\"p462491\",\"fotmob_player_id\":\"1249634\",\"fotmob_match_id\":\"5795548\",\"team\":\"Liverpool\",\"first_name\":\"Luke\",\"second_name\":\"Chambers\",\"web_name\":\"Chambers\",\"birth_date\":\"2004-06-24\",\"element_type\":2,\"fpl_team_id\":14,\"native_matches\":[\"5795548\"]},{\"fpl_id\":\"679\",\"permanent_code\":\"595085\",\"official_opta_code\":\"p595085\",\"fotmob_player_id\":\"1844097\",\"fotmob_match_id\":\"5795553\",\"team\":\"Nottingham Forest\",\"first_name\":\"Grady\",\"second_name\":\"McDonnell\",\"web_name\":\"McDonnell\",\"birth_date\":\"2008-02-17\",\"element_type\":3,\"fpl_team_id\":18,\"native_matches\":[\"5795553\"]}]$ids$::jsonb) as x(fpl_id text,permanent_code text,official_opta_code text,fotmob_player_id text,team text,first_name text,second_name text,web_name text,birth_date date,element_type integer);\ndo $$begin\nif (select count(*) from new_ids)<>4 or exists(select 1 from new_ids where official_opta_code<>'p'||permanent_code) then raise exception 'Identity evidence mismatch';end if;\nif exists(select 1 from new_ids n join player_seasons s on s.season='2026/27' and (s.player_id=n.fpl_id or s.player_code=n.permanent_code)) then raise exception 'Current identity already claimed';end if;\nif exists(select 1 from new_ids n join player_source_ids s on s.source='fotmob' and (s.source_player_id=n.fotmob_player_id or s.player_code=n.permanent_code)) then raise exception 'Native identity already claimed';end if;\nif exists(select 1 from new_ids n join players p on p.opta_code=n.official_opta_code where p.player_code<>n.permanent_code) then raise exception 'Existing canonical Opta conflict';end if;\nif exists(select 1 from new_ids n join players p on p.player_code=n.permanent_code where p.opta_code is not null and p.opta_code<>n.official_opta_code) then raise exception 'Canonical Opta mismatch';end if;\nif exists(select 1 from new_ids n where (select count(distinct team_code) from player_seasons s where s.season='2026/27' and s.team_name=n.team)<>1) then raise exception 'Unclear permanent club code';end if;\nend $$;\ninsert into players(player_code,first_name,second_name,web_name,birth_date,opta_code,identity_origin_source,identity_origin_source_player_id,identity_created_method)\nselect permanent_code,first_name,second_name,web_name,birth_date,official_opta_code,'fpl',fpl_id,'official_fpl_permanent_code_verified_native_opta' from new_ids n where not exists(select 1 from players p where p.player_code=n.permanent_code);\ninsert into player_seasons(season,player_code,player_id,team_code,team_name,position)\nselect '2026/27',n.permanent_code,n.fpl_id,(select min(team_code) from player_seasons s where s.season='2026/27' and s.team_name=n.team),n.team,case n.element_type when 1 then 'Goalkeeper' when 2 then 'Defender' when 3 then 'Midfielder' when 4 then 'Forward' end from new_ids n;\ninsert into player_source_ids(source,source_player_id,player_code,mapping_method,verified,source_note)\nselect 'fotmob',fotmob_player_id,permanent_code,'native_opta_id_equals_official_fpl_opta_code',true,'Verified 9 Dec 2026: official FPL permanent code and Opta ID equal native FotMob playerStats.optaId in completed GW13/GW14 public match pages. Names are QA only. Evidence: data/tuesday-recovery-2026-12-09-identities.json' from new_ids;\nselect count(*) as verified_current_identities from new_ids n join player_seasons s on s.season='2026/27' and s.player_id=n.fpl_id and s.player_code=n.permanent_code;\ncommit;"
+}

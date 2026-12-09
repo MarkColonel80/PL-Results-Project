@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-09",
+  "dispatchKey": "2026-12-08",
+  "stage": "SOURCE_PREPARATION_VERIFIED_IDENTITIES_RECONCILED",
+  "originalFailedRun": "48024943534",
+  "baseCommit": "5580d009ee6f3987b361b1e2b9f50ececfa02bcf",
+  "cause": "FotMob api/data league endpoint returned HTTP 401. Public native league and match pages return 200 with embedded native JSON.",
+  "repair": "Parse public JSON payload, validate league ID/season and native match ID, retain existing result/date/Opta safety checks. No authentication or model/worker-capability changes.",
+  "sourcePreparation": {
+    "observedAt": "2026-12-09T16:07:12.600889+00:00",
+    "completedRounds": [
+      13,
+      14
+    ],
+    "nextRound": 15,
+    "imports": {
+      "matches": 20,
+      "canonical_matches": 20,
+      "match_source_ids": 40,
+      "player_match_stats": 800,
+      "lineups": 800,
+      "goals": 49,
+      "fpl_player_match_stats": 1356,
+      "historical_market_odds": 20
+    },
+    "nextFixtures": [
+      {
+        "home_team": "Fulham",
+        "away_team": "Brentford",
+        "kickoff_time": "2026-12-12T15:00:00Z"
+      },
+      {
+        "home_team": "Ipswich Town",
+        "away_team": "Newcastle United",
+        "kickoff_time": "2026-12-12T15:00:00Z"
+      },
+      {
+        "home_team": "Liverpool",
+        "away_team": "Leeds United",
+        "kickoff_time": "2026-12-12T15:00:00Z"
+      },
+      {
+        "home_team": "Manchester City",
+        "away_team": "Chelsea",
+        "kickoff_time": "2026-12-12T17:30:00Z"
+      },
+      {
+        "home_team": "Arsenal",
+        "away_team": "AFC Bournemouth",
+        "kickoff_time": "2026-12-13T14:00:00Z"
+      },
+      {
+        "home_team": "Brighton & Hove Albion",
+        "away_team": "Everton",
+        "kickoff_time": "2026-12-13T14:00:00Z"
+      },
+      {
+        "home_team": "Sunderland",
+        "away_team": "Nottingham Forest",
+        "kickoff_time": "2026-12-13T14:00:00Z"
+      },
+      {
+        "home_team": "Coventry City",
+        "away_team": "Aston Villa",
+        "kickoff_time": "2026-12-13T16:30:00Z"
+      },
+      {
+        "home_team": "Crystal Palace",
+        "away_team": "Manchester United",
+        "kickoff_time": "2026-12-13T19:00:00Z"
+      },
+      {
+        "home_team": "Hull City",
+        "away_team": "Tottenham Hotspur",
+        "kickoff_time": "2026-12-14T20:00:00Z"
+      }
+    ],
+    "coverageGaps": [
+      "Fulham v Brentford: current comparison prices unavailable",
+      "Ipswich Town v Newcastle United: current comparison prices unavailable",
+      "Liverpool v Leeds United: current comparison prices unavailable",
+      "Manchester City v Chelsea: current comparison prices unavailable",
+      "Arsenal v AFC Bournemouth: current comparison prices unavailable",
+      "Brighton & Hove Albion v Everton: current comparison prices unavailable",
+      "Sunderland v Nottingham Forest: current comparison prices unavailable",
+      "Coventry City v Aston Villa: current comparison prices unavailable",
+      "Crystal Palace v Manchester United: current comparison prices unavailable",
+      "Hull City v Tottenham Hotspur: current comparison prices unavailable",
+      "Official club press conferences and confirmed XIs pending; FPL flags can lag announcements.",
+      "Understat/Transfermarkt historical mapping backlogs not changed by weekly worker; unresolved identities remain excluded.",
+      "European public schedules require official club/UEFA confirmation before any paper selection."
+    ],
+    "preparedSha256": "3fb160908a99cc87ad734996169f17519e23b1895e11788f47952d39199a6294"
+  },
+  "newIdentities": 4,
+  "protectedBefore": {
+    "v3": "acd0cde6518809f56ffed2233b3f7e28",
+    "fpl": "66c7282e9168f6e96a4092d27d31d084",
+    "pms": "ce39daa3aebe64273084b487b18bee9c",
+    "matches": "4a89094783d352c176a19cbb4caf3e41",
+    "fixtures": "2d2676a53ca413ee1f9a9deaa0011c1d",
+    "policies": "1342c083b85f1d81894fcb55132b3422",
+    "security": "e087b91b27c14a56bf704ce3d7b0278d",
+    "snapshots": "7b944bf3259f9d6a1ac8ccfac9254abc"
+  },
+  "tests": "Seven existing Node suites and provider timeout/native-payload identity tests passed.",
+  "modelBettingRulesChanged": false,
+  "automationChanged": false
+}

@@ -24,6 +24,37 @@ def fetch(url,optional=False,as_json=True):
    if attempt<2:time.sleep(attempt+1)
  if optional:gaps.append(url+': '+type(error).__name__);return None
  raise RuntimeError('Essential provider failed: '+url+' ('+type(error).__name__+')')
+
+# FotMob's public pages embed the same native payload; the former data endpoints
+# now require authentication. Parse JSON only and retain source/match/season checks.
+FOTMOB_LEAGUES={47:'premier-league',42:'champions-league',73:'europa-league',10216:'conference-league'}
+def fotmob_page(url,optional=False):
+ html=fetch(url,optional=optional,as_json=False)
+ if html is None:return None
+ try:
+  embedded=re.search(r'<script[^>]+id="__NEXT_DATA__"[^>]*>(.*?)</script>',html,re.S)
+  if not embedded:raise ValueError('Public page missing native JSON')
+  payload=json.loads(embedded.group(1))['props']['pageProps']
+  if not isinstance(payload,dict):raise ValueError('Invalid native payload')
+  return payload
+ except (ValueError,KeyError,TypeError) as error:
+  if optional:gaps.append(url+': invalid native page payload ('+type(error).__name__+')');return None
+  raise ValueError('Invalid native page payload: '+url) from error
+def fotmob_league(lid,optional=False):
+ url='https://www.fotmob.com/leagues/'+str(lid)+'/overview/'+FOTMOB_LEAGUES[lid]+'?season=2026%2F2027'
+ data=fotmob_page(url,optional)
+ if data is None:return None
+ if data.get('details',{}).get('id')!=lid or data.get('details',{}).get('selectedSeason')!='2026/2027' or not isinstance(data.get('fixtures',{}).get('allMatches'),list):
+  if optional:gaps.append(url+': league/season/native-fixtures mismatch');return None
+  raise ValueError('Public league identity/season mismatch')
+ return data
+def fotmob_match(match):
+ path=match['pageUrl']
+ if not path.startswith('/matches/'):raise ValueError('Unexpected native match path')
+ data=fotmob_page('https://www.fotmob.com'+path)
+ if str(data.get('general',{}).get('matchId'))!=str(match['id']):raise ValueError('Public page resolved a different native match')
+ return data
+
 def pool(fn,items,n=8):
  with concurrent.futures.ThreadPoolExecutor(max_workers=n) as ex:return list(ex.map(fn,items))
 def match_id(h,a):return '26-27-prem-'+re.sub('[^a-z0-9]+','-',h.lower()).strip('-')+'-vs-'+re.sub('[^a-z0-9]+','-',a.lower()).strip('-')
@@ -70,7 +101,8 @@ def native_rows(d,f,teams,players):
  return out
 def main():
  state=json.loads((OUT/'before.json').read_text())
- b,fx,league=pool(lambda u:fetch(u),[API+'/bootstrap-static/',API+'/fixtures/','https://www.fotmob.com/api/data/leagues?id=47&ccode3=GBR&season=2026%2F2027'],3)
+ b,fx=pool(lambda u:fetch(u),[API+'/bootstrap-static/',API+'/fixtures/'],2)
+ league=fotmob_league(47)
  teams={t['id']:canon(t['name']) for t in b['teams']}
  assert len(teams)==20 and len(fx)==380
  players={e['id']:e for e in b['elements'] if e['element_type'] in [1,2,3,4]}
@@ -107,7 +139,7 @@ def main():
    assert [old[mid]['home_score'],old[mid]['away_score']]==[f['team_h_score'],f['team_a_score']],'Official result correction requires review'
   native.append((f,m))
  def parse(pair):
-  f,m=pair;d=fetch('https://www.fotmob.com/api/data/matchDetails?matchId='+str(m['id']))
+  f,m=pair;d=fotmob_match(m)
   stats=native_rows(d,f,teams,players);h,a=teams[f['team_h']],teams[f['team_a']];mid=match_id(h,a)
   match={'match_id':mid,'season':SEASON,'gameweek':f['event'],'kickoff_time':f['kickoff_time'],'home_team':h,'away_team':a,'home_score':f['team_h_score'],'away_score':f['team_a_score'],'home_formation':d['content']['lineup']['homeTeam'].get('formation'),'away_formation':d['content']['lineup']['awayTeam'].get('formation'),'match_url':'https://www.fotmob.com'+m['pageUrl']}
   return f,m,match,stats
@@ -127,7 +159,7 @@ def main():
    item={'fpl_id':row['player_id'],'permanent_code':row['player_code'],'official_opta_code':e.get('opta_code'),'fotmob_player_id':row['source_player_id'],'fotmob_match_id':row['source_match_id'],'team':row['team_name'],'first_name':e.get('first_name'),'second_name':e.get('second_name'),'web_name':e.get('web_name'),'birth_date':e.get('birth_date'),'element_type':e['element_type'],'fpl_team_id':e['team'],'existing_player_for_fpl_id':p,'existing_fpl_id_for_code':[x for x in known.values() if x['player_code']==row['player_code']]}
    if item not in identity_candidates:identity_candidates.append(item)
  if identity_candidates:
-  report={'observedAt':stamp(),'identities':identity_candidates,'provenance':[x for x in evidence if '/bootstrap-static/' in x['url'] or '/matchDetails?' in x['url']]}
+  report={'observedAt':stamp(),'identities':identity_candidates,'provenance':[x for x in evidence if '/bootstrap-static/' in x['url'] or '/matches/' in x['url']]}
   (OUT/'identity-candidates.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
   print('Unverified permanent identity candidates (official code/Opta matched to FotMob native provider): '+json.dumps(report,ensure_ascii=False),flush=True)
   raise ValueError('New permanent FPL identity needs explicit reconciliation; see identity-candidates.json')
@@ -165,7 +197,7 @@ def main():
  prices=list(csv.DictReader(io.StringIO(coupon))) if coupon else []
  euro=[]
  for lid in [42,73,10216]:
-  d=fetch('https://www.fotmob.com/api/data/leagues?id='+str(lid)+'&ccode3=GBR&season=2026%2F2027',optional=True)
+  d=fotmob_league(lid,optional=True)
   if d:
    for m in d.get('fixtures',{}).get('allMatches',[]):
     at=m['status'].get('utcTime')
