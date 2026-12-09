@@ -1,8 +1,19 @@
 # PL Results Project — Persistent Project Context
 
-_Last updated: 2026-11-30_
+_Last updated: 2026-12-09_
 
 This file is the durable handoff/source of truth for continuing the project across ChatGPT conversations. At the start of a new project chat, read this file first, then verify live state in GitHub/Supabase/Vercel before making changes.
+
+## Recovered Tuesday update and GW15 weekend — 9 December 2026
+
+- Read [recovery/verification](TUESDAY_RECOVERY_2026-12-09.md), [weekend report](WEEKEND_2026-12-12.md), and the latest recovery checkpoint first. The 8 December key is complete; completed keys are readback-only.
+- GW13/GW14 complete: 140 matches, 5,600 native rows/lineups, 385 goals, 9,267 FPL rows, 140 historical-odds records. Three approved caches match live definitions, 280 current-season rows each.
+- Ten future-only GW15 forecasts, 12–14 December, frozen 9 December 16:09:52 GMT. Ten comparison prices/news dated 16:12:29 GMT; official UEFA and Liverpool suspension checks appended. Final XIs, post-Europe minutes, club news and executable quotes remain pending.
+- Frozen review: 100 published/85 eligible. GW13 research/current Brier .560252/.605116, 6/10 correct each; no saved market prices. GW14 has no saved forecasts and none were backfilled. Paired 75-match research/current/market Brier .638871/.652679/.636372.
+- Ledger 79→89 with ten provisional watches, zero selections/stakes/settlements. Original history/new snapshots preserved. Four verified permanent-ID mappings added; no ambiguous identities forced.
+- FotMob API returned 401; reader now validates native public-page JSON. Worker 48345184498 recovered; commit 44348589b425de7bb546db65e0f368191cc58270 verified authenticated 200 / anonymous 401. Follow-up odds/news, reports and Next patch covered by verification receipt.
+- Next 15.5.28→15.5.29 resolves new advisories; clean install/audit zero, source/unit suites and production build pass. Understat serves “We will come back soon”; historical identity gaps remain.
+- No model/betting/security-rule or recurring-automation change. Sole Tuesday task 6ad7a14d306c8190b719bd87b6f73e7d unchanged.
 
 ## GW12 late-Thursday odds and provisional-value review — 2026-11-26
 

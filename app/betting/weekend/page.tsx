@@ -173,7 +173,7 @@ export default function WeekendVenueReview(){
     <tr><td><b>Current model price gap</b></td><td><ValueIndicator probability={calc?.p?.h} odds={f.market_home_odds}/></td><td><ValueIndicator probability={calc?.p?.d} odds={f.market_draw_odds}/></td><td><ValueIndicator probability={calc?.p?.a} odds={f.market_away_odds}/></td></tr>
     <tr><td><b>24-match + Venue8 price gap</b></td><td><ValueIndicator probability={calc?.candidateP?.h} odds={f.market_home_odds}/></td><td><ValueIndicator probability={calc?.candidateP?.d} odds={f.market_draw_odds}/></td><td><ValueIndicator probability={calc?.candidateP?.a} odds={f.market_away_odds}/></td></tr>
    </tbody></table></div>
-   <div className="muted" style={{marginTop:8}}>Market: {f.market_source||"pending nearer kick-off"}{f.market_snapshot_at?` · snapshot ${dayTime(f.market_snapshot_at)}`:""}. Goal/xG overperformance cap: +{fmt(s?.goal_xg_residual_cap,1)}.{s?.candidate_calculated_at?` Research comparison calculated ${dayTime(s.candidate_calculated_at)}.`:""}</div>
+   <div className="muted" style={{marginTop:8,overflowWrap:"anywhere"}}>Market: {f.market_source||"pending nearer kick-off"}{f.market_snapshot_at?` · snapshot ${dayTime(f.market_snapshot_at)}`:""}. Goal/xG overperformance cap: +{fmt(s?.goal_xg_residual_cap,1)}.{s?.candidate_calculated_at?` Research comparison calculated ${dayTime(s.candidate_calculated_at)}.`:""}</div>
   </section>)}</div>
  </>
 }

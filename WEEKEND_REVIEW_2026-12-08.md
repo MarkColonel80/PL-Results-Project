@@ -1,5 +1,13 @@
 # Weekly review — 2026-12-08
 
+## Recovery completion — Wednesday 9 December
+
+This is the recovered 8 December run, executed on 9 December. The 20 results below include **GW13 and GW14**. GW13 has ten eligible pre-kickoff forecasts: research Brier **0.560252**, current **0.605116**, both 6/10 favoured outcomes correct. GW13 has no frozen market quotes; imported closing odds were not substituted. GW14 has **no saved forecasts** and its zero-count round score is a coverage gap. All 100 historical published fixtures were checked; 85 model forecasts are eligible.
+
+The cumulative model and market sample counts differ. On the matching 75 fixtures, research/current/market Brier is **0.638871 / 0.652679 / 0.636372**. Zero valid paper selections: zero stake/profit, ROI undefined.
+
+The initial price and schedule gaps below describe the worker's first publication. They are superseded for GW15 by the [9 December weekend report](WEEKEND_2026-12-12.md): ten comparison prices dated 16:12:29 GMT, official UEFA schedule checks, appended club/FPL news. Quotes are not confirmed executable prices; XIs and later news remain pending. Frozen snapshots and original archive unchanged.
+
 All fixtures in official GW14 have been verified complete. Frozen forecasts and recorded paper decisions were reviewed before imports.
 
 - Coventry City 2–0 Ipswich Town

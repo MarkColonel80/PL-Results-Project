@@ -1,0 +1,716 @@
+{
+  "checked_at": "2026-12-09T16:12:29Z",
+  "method": "Saved forecasts minus raw comparison-price implied probability (1/decimal odds); percentage points. Diagnostic only; no model edits or stake.",
+  "fixtures": [
+    {
+      "fixture_id": 131,
+      "home": "Fulham",
+      "away": "Brentford",
+      "kickoff_time": "2026-12-12T15:00:00+00:00",
+      "probabilities": [
+        0.4580968148394,
+        0.244399478792946,
+        0.297503706367653
+      ],
+      "prices": [
+        3.2,
+        3.5,
+        2.375
+      ],
+      "gaps": [
+        {
+          "outcome": "h",
+          "research_gap_pp": 14.55968148394,
+          "current_gap_pp": 14.450427415778167,
+          "venue8_gap_pp": 25.366316296701353,
+          "venue18_gap_pp": 16.712262404729035
+        },
+        {
+          "outcome": "d",
+          "research_gap_pp": -4.131480692133971,
+          "current_gap_pp": -3.940848788932505,
+          "venue8_gap_pp": -7.6386948000844255,
+          "venue18_gap_pp": -4.472365294623246
+        },
+        {
+          "outcome": "a",
+          "research_gap_pp": -12.354892521129434,
+          "current_gap_pp": -12.436270356168972,
+          "venue8_gap_pp": -19.654313225940232,
+          "venue18_gap_pp": -14.166588839429096
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.4580968148394
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.11466311029729917,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 1,
+          "probability": 0.09281379791178354,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.09110174469339452,
+          "tied": false
+        }
+      ],
+      "venue_sample": [
+        8,
+        8
+      ],
+      "status": "watch",
+      "stake": 0
+    },
+    {
+      "fixture_id": 132,
+      "home": "Ipswich Town",
+      "away": "Newcastle United",
+      "kickoff_time": "2026-12-12T15:00:00+00:00",
+      "probabilities": [
+        0.381252319673381,
+        0.242167769515356,
+        0.376579910811263
+      ],
+      "prices": [
+        3.6,
+        3.7,
+        2.05
+      ],
+      "gaps": [
+        {
+          "outcome": "h",
+          "research_gap_pp": 10.347454189560324,
+          "current_gap_pp": 3.9303998644317995,
+          "venue8_gap_pp": 3.1656027509636306,
+          "venue18_gap_pp": null
+        },
+        {
+          "outcome": "d",
+          "research_gap_pp": -2.810250075491422,
+          "current_gap_pp": 0.8197379149978534,
+          "venue8_gap_pp": -0.22092678216064643,
+          "venue18_gap_pp": null
+        },
+        {
+          "outcome": "a",
+          "research_gap_pp": -11.122496723751752,
+          "current_gap_pp": -8.335430389112513,
+          "venue8_gap_pp": -6.5299685784858505,
+          "venue18_gap_pp": null
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.381252319673381
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.11134347432843003,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 1,
+          "probability": 0.08430659401620216,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 2,
+          "probability": 0.08371357963122625,
+          "tied": false
+        }
+      ],
+      "venue_sample": [
+        6,
+        8
+      ],
+      "status": "watch",
+      "stake": 0
+    },
+    {
+      "fixture_id": 133,
+      "home": "Liverpool",
+      "away": "Leeds United",
+      "kickoff_time": "2026-12-12T15:00:00+00:00",
+      "probabilities": [
+        0.478839365588618,
+        0.25550179000225,
+        0.265658844409132
+      ],
+      "prices": [
+        1.85,
+        3.9,
+        4.333333333333334
+      ],
+      "gaps": [
+        {
+          "outcome": "h",
+          "research_gap_pp": -6.170117495192246,
+          "current_gap_pp": -6.528208818908138,
+          "venue8_gap_pp": -7.8981384118051166,
+          "venue18_gap_pp": -9.367184103607185
+        },
+        {
+          "outcome": "d",
+          "research_gap_pp": -0.09084664080064586,
+          "current_gap_pp": 1.4506742303830866,
+          "venue8_gap_pp": -1.3884102954712763,
+          "venue18_gap_pp": -0.9054522390691683
+        },
+        {
+          "outcome": "a",
+          "research_gap_pp": 3.4889613639901285,
+          "current_gap_pp": 2.3055318165222882,
+          "venue8_gap_pp": 6.51454593527363,
+          "venue18_gap_pp": 7.500633570673582
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.478839365588618
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.12151563532819176,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.11334296342057294,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 1,
+          "probability": 0.09304691157741996,
+          "tied": false
+        }
+      ],
+      "venue_sample": [
+        8,
+        8
+      ],
+      "status": "watch",
+      "stake": 0
+    },
+    {
+      "fixture_id": 134,
+      "home": "Manchester City",
+      "away": "Chelsea",
+      "kickoff_time": "2026-12-12T17:30:00+00:00",
+      "probabilities": [
+        0.673136502570729,
+        0.176756597903885,
+        0.150106899525386
+      ],
+      "prices": [
+        1.5833333333333335,
+        4.6,
+        5.25
+      ],
+      "gaps": [
+        {
+          "outcome": "h",
+          "research_gap_pp": 4.155755520230797,
+          "current_gap_pp": -9.591817309175287,
+          "venue8_gap_pp": -5.158073162608301,
+          "venue18_gap_pp": -15.396785943170654
+        },
+        {
+          "outcome": "d",
+          "research_gap_pp": -4.06347064439411,
+          "current_gap_pp": 1.3645208512584635,
+          "venue8_gap_pp": -0.24302366865692482,
+          "venue18_gap_pp": 2.223590264765116
+        },
+        {
+          "outcome": "a",
+          "research_gap_pp": -4.036929095080446,
+          "current_gap_pp": 4.282652238673057,
+          "venue8_gap_pp": 1.4564526120214665,
+          "venue18_gap_pp": 9.228551459161771
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.673136502570729
+      },
+      "scores": [
+        {
+          "home": 2,
+          "away": 1,
+          "probability": 0.09521496564479254,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 0,
+          "probability": 0.08848665329135985,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.07809573976913978,
+          "tied": false
+        }
+      ],
+      "venue_sample": [
+        8,
+        8
+      ],
+      "status": "watch",
+      "stake": 0
+    },
+    {
+      "fixture_id": 135,
+      "home": "Arsenal",
+      "away": "AFC Bournemouth",
+      "kickoff_time": "2026-12-13T14:00:00+00:00",
+      "probabilities": [
+        0.554642695154403,
+        0.243751990117957,
+        0.20160531472764
+      ],
+      "prices": [
+        1.6153846153846154,
+        4.25,
+        5.8
+      ],
+      "gaps": [
+        {
+          "outcome": "h",
+          "research_gap_pp": -6.440492389321606,
+          "current_gap_pp": -5.372422213946937,
+          "venue8_gap_pp": -2.012766786966824,
+          "venue18_gap_pp": -3.260889547364676
+        },
+        {
+          "outcome": "d",
+          "research_gap_pp": 0.8457872470898187,
+          "current_gap_pp": 2.4899072151146173,
+          "venue8_gap_pp": 0.23598149424397252,
+          "venue18_gap_pp": -1.9148362215667403
+        },
+        {
+          "outcome": "a",
+          "research_gap_pp": 2.9191521624191723,
+          "current_gap_pp": 0.20696201901970468,
+          "venue8_gap_pp": -0.8987676870897687,
+          "venue18_gap_pp": 2.5001727891187904
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.554642695154403
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.12917077350868536,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.11540449185155828,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 0,
+          "probability": 0.10721365924861759,
+          "tied": false
+        }
+      ],
+      "venue_sample": [
+        8,
+        8
+      ],
+      "status": "watch",
+      "stake": 0
+    },
+    {
+      "fixture_id": 136,
+      "home": "Brighton & Hove Albion",
+      "away": "Everton",
+      "kickoff_time": "2026-12-13T14:00:00+00:00",
+      "probabilities": [
+        0.672143893439713,
+        0.189125867708693,
+        0.138730238851594
+      ],
+      "prices": [
+        1.6666666666666665,
+        4,
+        5
+      ],
+      "gaps": [
+        {
+          "outcome": "h",
+          "research_gap_pp": 7.214389343971295,
+          "current_gap_pp": 3.0488595362655135,
+          "venue8_gap_pp": -4.847097174209458,
+          "venue18_gap_pp": -7.180004170376386
+        },
+        {
+          "outcome": "d",
+          "research_gap_pp": -6.0874132291307,
+          "current_gap_pp": -2.5490620662357744,
+          "venue8_gap_pp": -3.0565662662905417,
+          "venue18_gap_pp": -1.0131842412494263
+        },
+        {
+          "outcome": "a",
+          "research_gap_pp": -6.126976114840602,
+          "current_gap_pp": -5.499797470029752,
+          "venue8_gap_pp": 2.9036634404999875,
+          "venue18_gap_pp": 3.1931884116258025
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.672143893439713
+      },
+      "scores": [
+        {
+          "home": 2,
+          "away": 0,
+          "probability": 0.11057574202306708,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.10069529287972082,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 1,
+          "probability": 0.09798786322235754,
+          "tied": false
+        }
+      ],
+      "venue_sample": [
+        8,
+        8
+      ],
+      "status": "watch",
+      "stake": 0
+    },
+    {
+      "fixture_id": 137,
+      "home": "Sunderland",
+      "away": "Nottingham Forest",
+      "kickoff_time": "2026-12-13T14:00:00+00:00",
+      "probabilities": [
+        0.403219650042856,
+        0.267711941049487,
+        0.329068408907657
+      ],
+      "prices": [
+        3.2,
+        3.1,
+        2.45
+      ],
+      "gaps": [
+        {
+          "outcome": "h",
+          "research_gap_pp": 9.071965004285598,
+          "current_gap_pp": 4.438551651626865,
+          "venue8_gap_pp": 8.402178090069368,
+          "venue18_gap_pp": 4.5723267576808055
+        },
+        {
+          "outcome": "d",
+          "research_gap_pp": -5.486870411180334,
+          "current_gap_pp": -3.754098945236356,
+          "venue8_gap_pp": -8.718293835743207,
+          "venue18_gap_pp": -5.9026579048879535
+        },
+        {
+          "outcome": "a",
+          "research_gap_pp": -7.909485639846542,
+          "current_gap_pp": -5.008843753131787,
+          "venue8_gap_pp": -4.008275301067432,
+          "venue18_gap_pp": -2.9940598995341294
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.403219650042856
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.12721461614075638,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.10758519406830824,
+          "tied": false
+        },
+        {
+          "home": 0,
+          "away": 1,
+          "probability": 0.09502382772271865,
+          "tied": false
+        }
+      ],
+      "venue_sample": [
+        8,
+        8
+      ],
+      "status": "watch",
+      "stake": 0
+    },
+    {
+      "fixture_id": 138,
+      "home": "Coventry City",
+      "away": "Aston Villa",
+      "kickoff_time": "2026-12-13T16:30:00+00:00",
+      "probabilities": [
+        0.400780156616974,
+        0.239357085428856,
+        0.35986275795417
+      ],
+      "prices": [
+        3.8,
+        3.8,
+        2
+      ],
+      "gaps": [
+        {
+          "outcome": "h",
+          "research_gap_pp": 13.762226188013194,
+          "current_gap_pp": 8.465713761375282,
+          "venue8_gap_pp": 7.2643378105811065,
+          "venue18_gap_pp": null
+        },
+        {
+          "outcome": "d",
+          "research_gap_pp": -2.380080930798609,
+          "current_gap_pp": -2.0333447409944556,
+          "venue8_gap_pp": -2.239427365086116,
+          "venue18_gap_pp": null
+        },
+        {
+          "outcome": "a",
+          "research_gap_pp": -14.013724204583,
+          "current_gap_pp": -9.063947967749236,
+          "venue8_gap_pp": -7.656489392863403,
+          "venue18_gap_pp": null
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.400780156616974
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.10910906632162477,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 1,
+          "probability": 0.08642740138177563,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 2,
+          "probability": 0.08129433143422629,
+          "tied": false
+        }
+      ],
+      "venue_sample": [
+        7,
+        8
+      ],
+      "status": "watch",
+      "stake": 0
+    },
+    {
+      "fixture_id": 139,
+      "home": "Crystal Palace",
+      "away": "Manchester United",
+      "kickoff_time": "2026-12-13T19:00:00+00:00",
+      "probabilities": [
+        0.445914252973938,
+        0.210458499175322,
+        0.34362724785074
+      ],
+      "prices": [
+        3.3,
+        3.8,
+        2.1
+      ],
+      "gaps": [
+        {
+          "outcome": "h",
+          "research_gap_pp": 14.288394994363497,
+          "current_gap_pp": 9.672932377703109,
+          "venue8_gap_pp": 11.154539128009738,
+          "venue18_gap_pp": 9.995418877521262
+        },
+        {
+          "outcome": "d",
+          "research_gap_pp": -5.269939556152009,
+          "current_gap_pp": -3.400865135857303,
+          "venue8_gap_pp": -4.742452073774292,
+          "venue18_gap_pp": -1.7507626711460667
+        },
+        {
+          "outcome": "a",
+          "research_gap_pp": -13.256322833973616,
+          "current_gap_pp": -10.509934637607937,
+          "venue8_gap_pp": -10.649954449997578,
+          "venue18_gap_pp": -12.482523602137336
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.445914252973938
+      },
+      "scores": [
+        {
+          "home": 2,
+          "away": 1,
+          "probability": 0.08108495837935312,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.07934241826421475,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 2,
+          "probability": 0.07230818697419697,
+          "tied": false
+        }
+      ],
+      "venue_sample": [
+        8,
+        8
+      ],
+      "status": "watch",
+      "stake": 0
+    },
+    {
+      "fixture_id": 140,
+      "home": "Hull City",
+      "away": "Tottenham Hotspur",
+      "kickoff_time": "2026-12-14T20:00:00+00:00",
+      "probabilities": [
+        0.386988296925681,
+        0.291609003816341,
+        0.321402699257978
+      ],
+      "prices": [
+        4.6,
+        3.8,
+        1.8
+      ],
+      "gaps": [
+        {
+          "outcome": "h",
+          "research_gap_pp": 16.959699257785488,
+          "current_gap_pp": 11.355858729583247,
+          "venue8_gap_pp": 7.263980253879737,
+          "venue18_gap_pp": null
+        },
+        {
+          "outcome": "d",
+          "research_gap_pp": 2.845110907949888,
+          "current_gap_pp": 4.390800507691406,
+          "venue8_gap_pp": 0.30336077498348546,
+          "venue18_gap_pp": null
+        },
+        {
+          "outcome": "a",
+          "research_gap_pp": -23.415285629757758,
+          "current_gap_pp": -19.357134701297024,
+          "venue8_gap_pp": -11.177816492885606,
+          "venue18_gap_pp": null
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.386988296925681
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.13376164791144374,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.13011824507755937,
+          "tied": false
+        },
+        {
+          "home": 0,
+          "away": 1,
+          "probability": 0.11550702115798403,
+          "tied": false
+        }
+      ],
+      "venue_sample": [
+        7,
+        8
+      ],
+      "status": "watch",
+      "stake": 0
+    }
+  ]
+}

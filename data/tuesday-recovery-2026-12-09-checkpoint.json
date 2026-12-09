@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "dispatchKey": "2026-12-08",
-  "stage": "SOURCE_PREPARATION_VERIFIED_IDENTITIES_RECONCILED",
+  "stage": "validated_pending_followup_production",
   "originalFailedRun": "48024943534",
   "baseCommit": "5580d009ee6f3987b361b1e2b9f50ececfa02bcf",
   "cause": "FotMob api/data league endpoint returned HTTP 401. Public native league and match pages return 200 with embedded native JSON.",
@@ -105,5 +105,65 @@
   },
   "tests": "Seven existing Node suites and provider timeout/native-payload identity tests passed.",
   "modelBettingRulesChanged": false,
-  "automationChanged": false
+  "automationChanged": false,
+  "worker_complete": true,
+  "worker_commit": "44348589b425de7bb546db65e0f368191cc58270",
+  "run_id": 48345184498,
+  "reviewed_rounds": [
+    13,
+    14
+  ],
+  "next_round": 15,
+  "counts": {
+    "goals": 385,
+    "lineups": 5600,
+    "form_cache": 280,
+    "form8_cache": 280,
+    "feature_cache": 280,
+    "caches_receipt": {
+      "model": "v3_24_venue8_50_noppg",
+      "minVenue": 4,
+      "futureOnly": true
+    },
+    "historical_odds": 140,
+    "all_snapshots_hash": "2e57cf90c8b90232f47a3766118cbe1c",
+    "matches": 140,
+    "pms": 5600,
+    "fpl": 9267
+  },
+  "protected_history_before": {
+    "v3": "acd0cde6518809f56ffed2233b3f7e28",
+    "fpl": "66c7282e9168f6e96a4092d27d31d084",
+    "pms": "ce39daa3aebe64273084b487b18bee9c",
+    "matches": "4a89094783d352c176a19cbb4caf3e41",
+    "fixtures": "2d2676a53ca413ee1f9a9deaa0011c1d",
+    "policies": "1342c083b85f1d81894fcb55132b3422",
+    "security": "e087b91b27c14a56bf704ce3d7b0278d",
+    "snapshots": "7b944bf3259f9d6a1ac8ccfac9254abc"
+  },
+  "protected_history_after": {
+    "v3": "acd0cde6518809f56ffed2233b3f7e28",
+    "fpl": "66c7282e9168f6e96a4092d27d31d084",
+    "pms": "ce39daa3aebe64273084b487b18bee9c",
+    "matches": "4a89094783d352c176a19cbb4caf3e41",
+    "fixtures": "2d2676a53ca413ee1f9a9deaa0011c1d",
+    "policies": "1342c083b85f1d81894fcb55132b3422",
+    "security": "e087b91b27c14a56bf704ce3d7b0278d",
+    "snapshots": "7b944bf3259f9d6a1ac8ccfac9254abc"
+  },
+  "all_snapshot_hash_after_quotes": "2e57cf90c8b90232f47a3766118cbe1c",
+  "ledger_events": 89,
+  "paper_selections": 0,
+  "dependency_patch": "Next 15.5.29",
+  "model_rules_changed": false,
+  "automation_changed": false,
+  "remaining_gaps": [
+    "No frozen GW14 forecasts",
+    "No frozen GW13 market prices",
+    "Understat unavailable; identity backlogs excluded",
+    "Final XIs, post-Europe minutes and executable quotes pending"
+  ],
+  "verification": "data/tuesday-recovery-2026-12-09-verification.json",
+  "browser": "PASS",
+  "audit_vulnerabilities": 0
 }

@@ -1,0 +1,92 @@
+{
+  "checked_at": "2026-12-09T16:25:58.855529+00:00",
+  "stage": "validated_pending_followup_production",
+  "worker_production": {
+    "site": {
+      "commit": "44348589b425de7bb546db65e0f368191cc58270",
+      "anonymous": 401,
+      "checkedAt": "2026-12-09T16:11:21.616Z",
+      "authenticated": 200
+    },
+    "commit": "44348589b425de7bb546db65e0f368191cc58270"
+  },
+  "worker_run": 48345184498,
+  "browser": {
+    "verified_at": "2026-12-09T16:25:38.295Z",
+    "scope": "Patched production build in Vercel cloud sandbox, real read-only Supabase data",
+    "browser": "PASS",
+    "future_cards": 10,
+    "scorelines": 30,
+    "completed_matches": 140,
+    "latest_completed_gameweek": 14,
+    "odds_and_news_exact": 10,
+    "eligible_archived": 85,
+    "published_archived": 100,
+    "mobile_overflow": false,
+    "browser_errors": [],
+    "database_writes": []
+  },
+  "frozen_browser": "PASS: eight future frozen fixtures, six eligible and two limited-history, exact kickoff/focus removal, mobile, read-only requests",
+  "source_and_unit_tests": "PASS: Python source guards and seven existing Node suites",
+  "clean_install_exit": 0,
+  "final_build_exit": 0,
+  "dependency_audit": {
+    "info": 0,
+    "low": 0,
+    "moderate": 0,
+    "high": 0,
+    "critical": 0,
+    "total": 0
+  },
+  "next_version": "15.5.29",
+  "protected_history_before": {
+    "v3": "acd0cde6518809f56ffed2233b3f7e28",
+    "fpl": "66c7282e9168f6e96a4092d27d31d084",
+    "pms": "ce39daa3aebe64273084b487b18bee9c",
+    "matches": "4a89094783d352c176a19cbb4caf3e41",
+    "fixtures": "2d2676a53ca413ee1f9a9deaa0011c1d",
+    "policies": "1342c083b85f1d81894fcb55132b3422",
+    "security": "e087b91b27c14a56bf704ce3d7b0278d",
+    "snapshots": "7b944bf3259f9d6a1ac8ccfac9254abc"
+  },
+  "protected_history_after": {
+    "v3": "acd0cde6518809f56ffed2233b3f7e28",
+    "fpl": "66c7282e9168f6e96a4092d27d31d084",
+    "pms": "ce39daa3aebe64273084b487b18bee9c",
+    "matches": "4a89094783d352c176a19cbb4caf3e41",
+    "fixtures": "2d2676a53ca413ee1f9a9deaa0011c1d",
+    "policies": "1342c083b85f1d81894fcb55132b3422",
+    "security": "e087b91b27c14a56bf704ce3d7b0278d",
+    "snapshots": "7b944bf3259f9d6a1ac8ccfac9254abc"
+  },
+  "all_snapshot_hash_after_odds_news": "2e57cf90c8b90232f47a3766118cbe1c",
+  "cache_checks": [
+    {
+      "cache": "betting_team_features_v2_cache",
+      "live_rows": 280,
+      "cached_rows": 280,
+      "mismatches": 0
+    },
+    {
+      "cache": "team_form_window8_cache",
+      "live_rows": 280,
+      "cached_rows": 280,
+      "mismatches": 0
+    },
+    {
+      "cache": "team_form_window_cache",
+      "live_rows": 280,
+      "cached_rows": 280,
+      "mismatches": 0
+    }
+  ],
+  "model_and_betting_rules_changed": false,
+  "automation_changed": false,
+  "mobile_fix": "Market source text overflow-wrap:anywhere only; verified no document overflow at 390px",
+  "limitations": [
+    "Cloud browser checked patched production build against live read-only database; final production HTTP authentication probe follows publication",
+    "No saved GW14 forecasts or GW13 market prices",
+    "Understat unavailable; remaining identity backlog excluded",
+    "Comparison prices only; final XIs, post-Europe minutes and executable quotes pending"
+  ]
+}

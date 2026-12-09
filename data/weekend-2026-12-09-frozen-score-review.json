@@ -1,0 +1,2559 @@
+{
+  "checked_at": "2026-12-09T16:15:36.386Z",
+  "published": 100,
+  "eligible": 85,
+  "gw13": {
+    "research": {
+      "n": 10,
+      "brier": 0.5602516977858114
+    },
+    "current": {
+      "n": 10,
+      "brier": 0.6051157693413873
+    },
+    "market": {
+      "n": 0,
+      "brier": null
+    }
+  },
+  "gw14": {
+    "research": {
+      "n": 0,
+      "brier": null
+    },
+    "current": {
+      "n": 0,
+      "brier": null
+    },
+    "market": {
+      "n": 0,
+      "brier": null
+    }
+  },
+  "all": {
+    "research": {
+      "n": 85,
+      "brier": 0.6296213803725699,
+      "log_loss": 1.0458810572865933,
+      "accuracy": 0.4117647058823529
+    },
+    "current": {
+      "n": 85,
+      "brier": 0.647083082231223,
+      "log_loss": 1.0687658125979125,
+      "accuracy": 0.4235294117647059
+    },
+    "market": {
+      "n": 75,
+      "brier": 0.6363718516239634,
+      "log_loss": 1.0536123081539903,
+      "accuracy": 0.48
+    }
+  },
+  "paired": {
+    "research": {
+      "n": 75,
+      "brier": 0.6388706713841377
+    },
+    "current": {
+      "n": 75,
+      "brier": 0.6526787239498677
+    },
+    "market": {
+      "n": 75,
+      "brier": 0.6363718516239634
+    }
+  },
+  "paper": {
+    "selections": 0,
+    "settled": 0,
+    "pending": 0,
+    "wins": 0,
+    "staked": 0,
+    "settledStake": 0,
+    "profit": 0,
+    "roi": null
+  },
+  "rows": [
+    {
+      "fixture_id": 1,
+      "gameweek": 3,
+      "home_team": "Ipswich Town",
+      "away_team": "Liverpool",
+      "score": [
+        0,
+        2
+      ],
+      "eligible": false,
+      "y": "a",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 2,
+      "gameweek": 3,
+      "home_team": "Newcastle United",
+      "away_team": "AFC Bournemouth",
+      "score": [
+        2,
+        2
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.38550070125734,
+        "d": 0.246553359025086,
+        "a": 0.367945939717574
+      },
+      "current": {
+        "h": 0.3746595473809896,
+        "d": 0.22599098107657167,
+        "a": 0.39934947154243877
+      },
+      "market": {
+        "h": 0.45492957746478874,
+        "d": 0.2573943661971831,
+        "a": 0.2876760563380282
+      }
+    },
+    {
+      "fixture_id": 3,
+      "gameweek": 3,
+      "home_team": "Nottingham Forest",
+      "away_team": "Tottenham Hotspur",
+      "score": [
+        0,
+        0
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.433121691319754,
+        "d": 0.317117833103017,
+        "a": 0.249760475577229
+      },
+      "current": {
+        "h": 0.4419403971993513,
+        "d": 0.33469587992743755,
+        "a": 0.22336372287321116
+      },
+      "market": {
+        "h": 0.39252336448598135,
+        "d": 0.2803738317757009,
+        "a": 0.32710280373831774
+      }
+    },
+    {
+      "fixture_id": 4,
+      "gameweek": 3,
+      "home_team": "Brentford",
+      "away_team": "Sunderland",
+      "score": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.532445174644409,
+        "d": 0.255102889336145,
+        "a": 0.212451936019446
+      },
+      "current": {
+        "h": 0.5516462875704754,
+        "d": 0.2290959922773462,
+        "a": 0.21925772015217837
+      },
+      "market": {
+        "h": 0.5859872126252627,
+        "d": 0.24416138742612714,
+        "a": 0.16985139994861018
+      }
+    },
+    {
+      "fixture_id": 5,
+      "gameweek": 3,
+      "home_team": "Brighton & Hove Albion",
+      "away_team": "Leeds United",
+      "score": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.462994284853387,
+        "d": 0.283216330999215,
+        "a": 0.253789384147398
+      },
+      "current": {
+        "h": 0.5297563382277481,
+        "d": 0.2621058061897626,
+        "a": 0.20813785558248935
+      },
+      "market": {
+        "h": 0.47730749617542073,
+        "d": 0.27180010198878124,
+        "a": 0.2508924018357981
+      }
+    },
+    {
+      "fixture_id": 6,
+      "gameweek": 3,
+      "home_team": "Fulham",
+      "away_team": "Crystal Palace",
+      "score": [
+        2,
+        3
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.452221538718136,
+        "d": 0.274025688364856,
+        "a": 0.273752772917008
+      },
+      "current": {
+        "h": 0.4893892360748285,
+        "d": 0.24762530695609736,
+        "a": 0.26298545696907416
+      },
+      "market": {
+        "h": 0.4195423174718489,
+        "d": 0.28169269887395565,
+        "a": 0.29876498365419546
+      }
+    },
+    {
+      "fixture_id": 7,
+      "gameweek": 3,
+      "home_team": "Manchester City",
+      "away_team": "Coventry City",
+      "score": [
+        1,
+        0
+      ],
+      "eligible": false,
+      "y": "h",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 8,
+      "gameweek": 3,
+      "home_team": "Hull City",
+      "away_team": "Aston Villa",
+      "score": [
+        0,
+        0
+      ],
+      "eligible": false,
+      "y": "d",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 9,
+      "gameweek": 3,
+      "home_team": "Everton",
+      "away_team": "Manchester United",
+      "score": [
+        2,
+        2
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.306266058594062,
+        "d": 0.281377392450842,
+        "a": 0.412356548955095
+      },
+      "current": {
+        "h": 0.3654556510999187,
+        "d": 0.2867514549847493,
+        "a": 0.3477928939153321
+      },
+      "market": {
+        "h": 0.2856886335069133,
+        "d": 0.26252469024959596,
+        "a": 0.4517866762434908
+      }
+    },
+    {
+      "fixture_id": 10,
+      "gameweek": 3,
+      "home_team": "Arsenal",
+      "away_team": "Chelsea",
+      "score": [
+        2,
+        1
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.586818892151083,
+        "d": 0.242356846155218,
+        "a": 0.170824261693699
+      },
+      "current": {
+        "h": 0.607966023325469,
+        "d": 0.23429745978014208,
+        "a": 0.1577365168943889
+      },
+      "market": {
+        "h": 0.5709473349159826,
+        "d": 0.24091192424503657,
+        "a": 0.1881407408389809
+      }
+    },
+    {
+      "fixture_id": 31,
+      "gameweek": 4,
+      "home_team": "Aston Villa",
+      "away_team": "Nottingham Forest",
+      "score": [
+        1,
+        2
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.400557240250075,
+        "d": 0.262574727731487,
+        "a": 0.336868032018438
+      },
+      "current": {
+        "h": 0.3501013960682091,
+        "d": 0.22413324349460248,
+        "a": 0.4257653604371883
+      },
+      "market": {
+        "h": 0.4356846473029046,
+        "d": 0.27385892116182575,
+        "a": 0.29045643153526973
+      }
+    },
+    {
+      "fixture_id": 32,
+      "gameweek": 4,
+      "home_team": "AFC Bournemouth",
+      "away_team": "Brentford",
+      "score": [
+        2,
+        2
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.454116021041101,
+        "d": 0.245878874949792,
+        "a": 0.300005104009107
+      },
+      "current": {
+        "h": 0.5186352017369165,
+        "d": 0.24814361598238308,
+        "a": 0.23322118228070046
+      },
+      "market": {
+        "h": 0.3857142857142857,
+        "d": 0.2571428571428571,
+        "a": 0.35714285714285704
+      }
+    },
+    {
+      "fixture_id": 33,
+      "gameweek": 4,
+      "home_team": "Chelsea",
+      "away_team": "Hull City",
+      "score": [
+        2,
+        2
+      ],
+      "eligible": false,
+      "y": "d",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 34,
+      "gameweek": 4,
+      "home_team": "Crystal Palace",
+      "away_team": "Ipswich Town",
+      "score": [
+        2,
+        3
+      ],
+      "eligible": false,
+      "y": "a",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 35,
+      "gameweek": 4,
+      "home_team": "Liverpool",
+      "away_team": "Fulham",
+      "score": [
+        0,
+        0
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.517159859940399,
+        "d": 0.248328319712342,
+        "a": 0.234511820347259
+      },
+      "current": {
+        "h": 0.49906725904202237,
+        "d": 0.2601871058835239,
+        "a": 0.24074563507445368
+      },
+      "market": {
+        "h": 0.661764705882353,
+        "d": 0.19117647058823534,
+        "a": 0.1470588235294118
+      }
+    },
+    {
+      "fixture_id": 36,
+      "gameweek": 4,
+      "home_team": "Sunderland",
+      "away_team": "Arsenal",
+      "score": [
+        0,
+        2
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.179225490331741,
+        "d": 0.277401308613749,
+        "a": 0.543373201054509
+      },
+      "current": {
+        "h": 0.18278803489845488,
+        "d": 0.29182907181137363,
+        "a": 0.5253828932901714
+      },
+      "market": {
+        "h": 0.13636363636363638,
+        "d": 0.2272727272727273,
+        "a": 0.6363636363636365
+      }
+    },
+    {
+      "fixture_id": 37,
+      "gameweek": 4,
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Everton",
+      "score": [
+        0,
+        0
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.334069596996275,
+        "d": 0.273299093701443,
+        "a": 0.392631309302282
+      },
+      "current": {
+        "h": 0.28242573615829913,
+        "d": 0.24125216699563948,
+        "a": 0.47632209684606147
+      },
+      "market": {
+        "h": 0.4689593568557392,
+        "d": 0.27467619472979005,
+        "a": 0.25636444841447076
+      }
+    },
+    {
+      "fixture_id": 38,
+      "gameweek": 4,
+      "home_team": "Coventry City",
+      "away_team": "Brighton & Hove Albion",
+      "score": [
+        0,
+        5
+      ],
+      "eligible": false,
+      "y": "a",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 39,
+      "gameweek": 4,
+      "home_team": "Manchester United",
+      "away_team": "Manchester City",
+      "score": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.375577858285912,
+        "d": 0.24955656328358,
+        "a": 0.374865578430508
+      },
+      "current": {
+        "h": 0.3484887408528445,
+        "d": 0.22039922239273058,
+        "a": 0.43111203675442483
+      },
+      "market": {
+        "h": 0.31086210012651366,
+        "d": 0.2409181275980481,
+        "a": 0.44821977227543836
+      }
+    },
+    {
+      "fixture_id": 40,
+      "gameweek": 4,
+      "home_team": "Leeds United",
+      "away_team": "Newcastle United",
+      "score": [
+        4,
+        1
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.437535894591017,
+        "d": 0.270837092105911,
+        "a": 0.291627013303072
+      },
+      "current": {
+        "h": 0.4345668849237656,
+        "d": 0.2971801565737662,
+        "a": 0.2682529585024682
+      },
+      "market": {
+        "h": 0.39976825028968715,
+        "d": 0.26651216685979146,
+        "a": 0.33371958285052145
+      }
+    },
+    {
+      "fixture_id": 51,
+      "gameweek": 6,
+      "home_team": "Arsenal",
+      "away_team": "Leeds United",
+      "score": [
+        2,
+        1
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.565635411115944,
+        "d": 0.261794394363359,
+        "a": 0.172570194520697
+      },
+      "current": {
+        "h": 0.5811999877527319,
+        "d": 0.2587157615591967,
+        "a": 0.1600842506880715
+      },
+      "market": {
+        "h": 0.7039524517087666,
+        "d": 0.18995542347696878,
+        "a": 0.10609212481426449
+      }
+    },
+    {
+      "fixture_id": 52,
+      "gameweek": 6,
+      "home_team": "Aston Villa",
+      "away_team": "Brentford",
+      "score": [
+        2,
+        2
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.325894506245418,
+        "d": 0.256000261098515,
+        "a": 0.418105232656067
+      },
+      "current": {
+        "h": 0.3909193826513673,
+        "d": 0.2529566589553146,
+        "a": 0.3561239583933181
+      },
+      "market": {
+        "h": 0.35568101623147497,
+        "d": 0.27170077628793227,
+        "a": 0.37261820748059277
+      }
+    },
+    {
+      "fixture_id": 53,
+      "gameweek": 6,
+      "home_team": "Chelsea",
+      "away_team": "AFC Bournemouth",
+      "score": [
+        5,
+        1
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.36067548064905,
+        "d": 0.246200238552223,
+        "a": 0.393124280798727
+      },
+      "current": {
+        "h": 0.3209459088300293,
+        "d": 0.2554521286694697,
+        "a": 0.42360196250050103
+      },
+      "market": {
+        "h": 0.5681789137380192,
+        "d": 0.22581469648562302,
+        "a": 0.20600638977635785
+      }
+    },
+    {
+      "fixture_id": 54,
+      "gameweek": 6,
+      "home_team": "Coventry City",
+      "away_team": "Newcastle United",
+      "score": [
+        4,
+        1
+      ],
+      "eligible": false,
+      "y": "h",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 55,
+      "gameweek": 6,
+      "home_team": "Crystal Palace",
+      "away_team": "Nottingham Forest",
+      "score": [
+        3,
+        1
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.323251578798907,
+        "d": 0.26297220344574,
+        "a": 0.413776217755353
+      },
+      "current": {
+        "h": 0.2589222448079374,
+        "d": 0.22974124254575382,
+        "a": 0.5113365126463087
+      },
+      "market": {
+        "h": 0.3589743589743589,
+        "d": 0.282051282051282,
+        "a": 0.3589743589743589
+      }
+    },
+    {
+      "fixture_id": 56,
+      "gameweek": 6,
+      "home_team": "Hull City",
+      "away_team": "Everton",
+      "score": [
+        2,
+        2
+      ],
+      "eligible": false,
+      "y": "d",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 57,
+      "gameweek": 6,
+      "home_team": "Ipswich Town",
+      "away_team": "Fulham",
+      "score": [
+        2,
+        1
+      ],
+      "eligible": false,
+      "y": "h",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 58,
+      "gameweek": 6,
+      "home_team": "Liverpool",
+      "away_team": "Manchester City",
+      "score": [
+        0,
+        3
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.304622128170275,
+        "d": 0.250334681761154,
+        "a": 0.445043190068571
+      },
+      "current": {
+        "h": 0.25218858011756495,
+        "d": 0.24874817300567553,
+        "a": 0.49906324687675946
+      },
+      "market": {
+        "h": 0.33653136531365313,
+        "d": 0.2568265682656826,
+        "a": 0.4066420664206642
+      }
+    },
+    {
+      "fixture_id": 59,
+      "gameweek": 6,
+      "home_team": "Manchester United",
+      "away_team": "Tottenham Hotspur",
+      "score": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.582371828626832,
+        "d": 0.228938503783043,
+        "a": 0.188689667590126
+      },
+      "current": {
+        "h": 0.5623729527080931,
+        "d": 0.2297351017018266,
+        "a": 0.20789194559008026
+      },
+      "market": {
+        "h": 0.5616625649439431,
+        "d": 0.22682526661197697,
+        "a": 0.21151216844407986
+      }
+    },
+    {
+      "fixture_id": 60,
+      "gameweek": 6,
+      "home_team": "Sunderland",
+      "away_team": "Brighton & Hove Albion",
+      "score": [
+        0,
+        2
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.266247814172701,
+        "d": 0.259255461391286,
+        "a": 0.474496724436013
+      },
+      "current": {
+        "h": 0.2617017476536602,
+        "d": 0.25902029697814766,
+        "a": 0.4792779553681922
+      },
+      "market": {
+        "h": 0.3103448275862069,
+        "d": 0.27586206896551724,
+        "a": 0.4137931034482759
+      }
+    },
+    {
+      "fixture_id": 61,
+      "gameweek": 7,
+      "home_team": "AFC Bournemouth",
+      "away_team": "Sunderland",
+      "score": [
+        2,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.460909410335188,
+        "d": 0.258440198724035,
+        "a": 0.280650390940776
+      },
+      "current": {
+        "h": 0.4621915390023185,
+        "d": 0.2360558626182524,
+        "a": 0.3017525983794291
+      },
+      "market": {
+        "h": 0.45478723404255317,
+        "d": 0.2726063829787234,
+        "a": 0.2726063829787234
+      }
+    },
+    {
+      "fixture_id": 62,
+      "gameweek": 7,
+      "home_team": "Brentford",
+      "away_team": "Liverpool",
+      "score": [
+        1,
+        2
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.421577891188681,
+        "d": 0.257391383571149,
+        "a": 0.32103072524017
+      },
+      "current": {
+        "h": 0.5378676963614777,
+        "d": 0.22082273695787782,
+        "a": 0.2413095666806444
+      },
+      "market": {
+        "h": 0.39867633154743143,
+        "d": 0.26095178064922786,
+        "a": 0.3403718878033407
+      }
+    },
+    {
+      "fixture_id": 63,
+      "gameweek": 7,
+      "home_team": "Brighton & Hove Albion",
+      "away_team": "Crystal Palace",
+      "score": [
+        5,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.517642105400015,
+        "d": 0.248176572902281,
+        "a": 0.234181321697704
+      },
+      "current": {
+        "h": 0.5984950267946029,
+        "d": 0.21726492784529927,
+        "a": 0.18424004536009772
+      },
+      "market": {
+        "h": 0.6317380352644837,
+        "d": 0.20554156171284635,
+        "a": 0.16272040302267002
+      }
+    },
+    {
+      "fixture_id": 64,
+      "gameweek": 7,
+      "home_team": "Everton",
+      "away_team": "Chelsea",
+      "score": [
+        0,
+        2
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.412555220339388,
+        "d": 0.257455040419958,
+        "a": 0.329989739240654
+      },
+      "current": {
+        "h": 0.5262271651176093,
+        "d": 0.23485124585654538,
+        "a": 0.2389215890258454
+      },
+      "market": {
+        "h": 0.3063418129702616,
+        "d": 0.2579720530275887,
+        "a": 0.4356861340021498
+      }
+    },
+    {
+      "fixture_id": 65,
+      "gameweek": 7,
+      "home_team": "Fulham",
+      "away_team": "Hull City",
+      "score": [
+        1,
+        0
+      ],
+      "eligible": false,
+      "y": "h",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 66,
+      "gameweek": 7,
+      "home_team": "Leeds United",
+      "away_team": "Manchester United",
+      "score": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.338465145467791,
+        "d": 0.28350012570747,
+        "a": 0.378034728824739
+      },
+      "current": {
+        "h": 0.44317001573463266,
+        "d": 0.29692104309228484,
+        "a": 0.2599089411730826
+      },
+      "market": {
+        "h": 0.40838852097130246,
+        "d": 0.2649006622516556,
+        "a": 0.32671081677704195
+      }
+    },
+    {
+      "fixture_id": 67,
+      "gameweek": 7,
+      "home_team": "Manchester City",
+      "away_team": "Ipswich Town",
+      "score": [
+        3,
+        2
+      ],
+      "eligible": false,
+      "y": "h",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 68,
+      "gameweek": 7,
+      "home_team": "Newcastle United",
+      "away_team": "Aston Villa",
+      "score": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.403513340635762,
+        "d": 0.256598353238202,
+        "a": 0.339888306126036
+      },
+      "current": {
+        "h": 0.4688573104057664,
+        "d": 0.23250963543803232,
+        "a": 0.29863305415620134
+      },
+      "market": {
+        "h": 0.4088533661235783,
+        "d": 0.2582231786043652,
+        "a": 0.3329234552720566
+      }
+    },
+    {
+      "fixture_id": 69,
+      "gameweek": 7,
+      "home_team": "Nottingham Forest",
+      "away_team": "Arsenal",
+      "score": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.195711228777731,
+        "d": 0.303120186140758,
+        "a": 0.501168585081511
+      },
+      "current": {
+        "h": 0.2332369808468666,
+        "d": 0.34344252912490714,
+        "a": 0.4233204900282262
+      },
+      "market": {
+        "h": 0.16393442622950818,
+        "d": 0.24590163934426232,
+        "a": 0.5901639344262296
+      }
+    },
+    {
+      "fixture_id": 70,
+      "gameweek": 7,
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Coventry City",
+      "score": [
+        3,
+        1
+      ],
+      "eligible": false,
+      "y": "h",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 71,
+      "gameweek": 8,
+      "home_team": "Ipswich Town",
+      "away_team": "Nottingham Forest",
+      "score": [
+        1,
+        1
+      ],
+      "eligible": false,
+      "y": "d",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 72,
+      "gameweek": 8,
+      "home_team": "Aston Villa",
+      "away_team": "Manchester City",
+      "score": [
+        2,
+        1
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.231830681012624,
+        "d": 0.227758427158393,
+        "a": 0.540410891828983
+      },
+      "current": {
+        "h": 0.16847145034626448,
+        "d": 0.1922636066178955,
+        "a": 0.63926494303584
+      },
+      "market": {
+        "h": 0.19565217391304346,
+        "d": 0.21739130434782605,
+        "a": 0.5869565217391305
+      }
+    },
+    {
+      "fixture_id": 73,
+      "gameweek": 8,
+      "home_team": "Arsenal",
+      "away_team": "Everton",
+      "score": [
+        2,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.661247525198199,
+        "d": 0.213461615122033,
+        "a": 0.125290859679768
+      },
+      "current": {
+        "h": 0.6842443271335403,
+        "d": 0.20174464854335558,
+        "a": 0.11401102432310413
+      },
+      "market": {
+        "h": 0.67365180256232,
+        "d": 0.20935544741285134,
+        "a": 0.1169927500248287
+      }
+    },
+    {
+      "fixture_id": 74,
+      "gameweek": 8,
+      "home_team": "Coventry City",
+      "away_team": "Fulham",
+      "score": [
+        0,
+        1
+      ],
+      "eligible": false,
+      "y": "a",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 75,
+      "gameweek": 8,
+      "home_team": "Chelsea",
+      "away_team": "Tottenham Hotspur",
+      "score": [
+        0,
+        2
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.506072768336978,
+        "d": 0.246041092496612,
+        "a": 0.24788613916641
+      },
+      "current": {
+        "h": 0.3628442041677669,
+        "d": 0.27939126279092147,
+        "a": 0.3577645330413116
+      },
+      "market": {
+        "h": 0.5604498594189317,
+        "d": 0.22633552014995312,
+        "a": 0.21321462043111533
+      }
+    },
+    {
+      "fixture_id": 76,
+      "gameweek": 8,
+      "home_team": "Crystal Palace",
+      "away_team": "Newcastle United",
+      "score": [
+        0,
+        2
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.434554233278474,
+        "d": 0.246660828521944,
+        "a": 0.318784938199582
+      },
+      "current": {
+        "h": 0.3867158616721692,
+        "d": 0.26723170764204124,
+        "a": 0.3460524306857895
+      },
+      "market": {
+        "h": 0.3264604810996563,
+        "d": 0.26116838487972505,
+        "a": 0.41237113402061853
+      }
+    },
+    {
+      "fixture_id": 77,
+      "gameweek": 8,
+      "home_team": "Hull City",
+      "away_team": "Brentford",
+      "score": [
+        1,
+        1
+      ],
+      "eligible": false,
+      "y": "d",
+      "research": null,
+      "current": null,
+      "market": null
+    },
+    {
+      "fixture_id": 78,
+      "gameweek": 8,
+      "home_team": "Liverpool",
+      "away_team": "Brighton & Hove Albion",
+      "score": [
+        2,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.36010360408812,
+        "d": 0.257721294076565,
+        "a": 0.382175101835315
+      },
+      "current": {
+        "h": 0.30524203396149163,
+        "d": 0.25571606846805284,
+        "a": 0.43904189757045553
+      },
+      "market": {
+        "h": 0.4604166666666667,
+        "d": 0.24791666666666667,
+        "a": 0.2916666666666667
+      }
+    },
+    {
+      "fixture_id": 79,
+      "gameweek": 8,
+      "home_team": "Manchester United",
+      "away_team": "AFC Bournemouth",
+      "score": [
+        0,
+        3
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.446289271060504,
+        "d": 0.241372857296436,
+        "a": 0.31233787164306
+      },
+      "current": {
+        "h": 0.43837853586501924,
+        "d": 0.23043445503803353,
+        "a": 0.3311870090969472
+      },
+      "market": {
+        "h": 0.44674965421853385,
+        "d": 0.2612571077301368,
+        "a": 0.2919932380513294
+      }
+    },
+    {
+      "fixture_id": 80,
+      "gameweek": 8,
+      "home_team": "Sunderland",
+      "away_team": "Leeds United",
+      "score": [
+        0,
+        0
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.34045992171619,
+        "d": 0.286820533231558,
+        "a": 0.372719545052251
+      },
+      "current": {
+        "h": 0.30943894963607277,
+        "d": 0.31409162866048324,
+        "a": 0.376469421703444
+      },
+      "market": {
+        "h": 0.3193152214365464,
+        "d": 0.29996278377372537,
+        "a": 0.38072199478972835
+      }
+    },
+    {
+      "fixture_id": 81,
+      "gameweek": 9,
+      "home_team": "Chelsea",
+      "away_team": "Manchester United",
+      "score": [
+        2,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.393865982771585,
+        "d": 0.225826454922186,
+        "a": 0.380307562306228
+      },
+      "current": {
+        "h": 0.3000147633466143,
+        "d": 0.262758820175493,
+        "a": 0.43722641647789273
+      },
+      "market": {
+        "h": 0.5230618253189401,
+        "d": 0.24141315014720313,
+        "a": 0.23552502453385674
+      }
+    },
+    {
+      "fixture_id": 82,
+      "gameweek": 9,
+      "home_team": "AFC Bournemouth",
+      "away_team": "Leeds United",
+      "score": [
+        2,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.53796251526566,
+        "d": 0.225548068353037,
+        "a": 0.236489416381303
+      },
+      "current": {
+        "h": 0.5079478909156551,
+        "d": 0.2484749649654014,
+        "a": 0.24357714411894352
+      },
+      "market": {
+        "h": 0.44851593990472693,
+        "d": 0.2678636863319897,
+        "a": 0.28362037376328325
+      }
+    },
+    {
+      "fixture_id": 83,
+      "gameweek": 9,
+      "home_team": "Brentford",
+      "away_team": "Nottingham Forest",
+      "score": [
+        2,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.483922476845761,
+        "d": 0.222920830736417,
+        "a": 0.293156692417822
+      },
+      "current": {
+        "h": 0.47479915421649566,
+        "d": 0.22376353020365972,
+        "a": 0.3014373155798447
+      },
+      "market": {
+        "h": 0.47770700636942676,
+        "d": 0.2611464968152866,
+        "a": 0.2611464968152866
+      }
+    },
+    {
+      "fixture_id": 84,
+      "gameweek": 9,
+      "home_team": "Coventry City",
+      "away_team": "Sunderland",
+      "score": [
+        3,
+        1
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.349269587481147,
+        "d": 0.259937369404374,
+        "a": 0.390793043114479
+      },
+      "current": {
+        "h": 0.28436855753141294,
+        "d": 0.24527556494429967,
+        "a": 0.4703558775242875
+      },
+      "market": {
+        "h": 0.3133836003770028,
+        "d": 0.2775683317624882,
+        "a": 0.4090480678605089
+      }
+    },
+    {
+      "fixture_id": 85,
+      "gameweek": 9,
+      "home_team": "Hull City",
+      "away_team": "Ipswich Town",
+      "score": [
+        2,
+        2
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.506997610872789,
+        "d": 0.213329184449046,
+        "a": 0.279673204678165
+      },
+      "current": {
+        "h": 0.4933521079378544,
+        "d": 0.21598717226788403,
+        "a": 0.2906607197942615
+      },
+      "market": {
+        "h": 0.37017994858611825,
+        "d": 0.2699228791773779,
+        "a": 0.35989717223650386
+      }
+    },
+    {
+      "fixture_id": 86,
+      "gameweek": 9,
+      "home_team": "Manchester City",
+      "away_team": "Brighton & Hove Albion",
+      "score": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.530288952948809,
+        "d": 0.207973387530119,
+        "a": 0.261737659521072
+      },
+      "current": {
+        "h": 0.49719905964455197,
+        "d": 0.21288756926116595,
+        "a": 0.28991337109428217
+      },
+      "market": {
+        "h": 0.5694991558806978,
+        "d": 0.22003376477208778,
+        "a": 0.21046707934721443
+      }
+    },
+    {
+      "fixture_id": 87,
+      "gameweek": 9,
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Crystal Palace",
+      "score": [
+        2,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.426875527188161,
+        "d": 0.246470390604215,
+        "a": 0.326654082207624
+      },
+      "current": {
+        "h": 0.4334266729712183,
+        "d": 0.2741895759738689,
+        "a": 0.29238375105491277
+      },
+      "market": {
+        "h": 0.6317380352644837,
+        "d": 0.20554156171284635,
+        "a": 0.16272040302267002
+      }
+    },
+    {
+      "fixture_id": 88,
+      "gameweek": 9,
+      "home_team": "Aston Villa",
+      "away_team": "Fulham",
+      "score": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.43857528178789,
+        "d": 0.249322080165061,
+        "a": 0.312102638047048
+      },
+      "current": {
+        "h": 0.4957102089391308,
+        "d": 0.27592342215355314,
+        "a": 0.22836636890731607
+      },
+      "market": {
+        "h": 0.48382656572608407,
+        "d": 0.2546455609084653,
+        "a": 0.2615278733654508
+      }
+    },
+    {
+      "fixture_id": 89,
+      "gameweek": 9,
+      "home_team": "Liverpool",
+      "away_team": "Arsenal",
+      "score": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.262294051157711,
+        "d": 0.255501845857072,
+        "a": 0.482204102985217
+      },
+      "current": {
+        "h": 0.275405383506434,
+        "d": 0.3070259068441159,
+        "a": 0.4175687096494501
+      },
+      "market": {
+        "h": 0.315128449096099,
+        "d": 0.2669838249286394,
+        "a": 0.4178877259752617
+      }
+    },
+    {
+      "fixture_id": 90,
+      "gameweek": 9,
+      "home_team": "Newcastle United",
+      "away_team": "Everton",
+      "score": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.426960560657637,
+        "d": 0.222405661385258,
+        "a": 0.350633777957105
+      },
+      "current": {
+        "h": 0.4118638459648551,
+        "d": 0.23957546329004833,
+        "a": 0.3485606907450966
+      },
+      "market": {
+        "h": 0.4240687679083095,
+        "d": 0.25787965616045844,
+        "a": 0.3180515759312321
+      }
+    },
+    {
+      "fixture_id": 91,
+      "gameweek": 10,
+      "home_team": "Everton",
+      "away_team": "Coventry City",
+      "score": [
+        3,
+        1
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.544008872339807,
+        "d": 0.239417478606463,
+        "a": 0.21657364905373
+      },
+      "current": {
+        "h": 0.5153768649829553,
+        "d": 0.2775427144354711,
+        "a": 0.20708042058157355
+      },
+      "market": {
+        "h": 0.5533078184800437,
+        "d": 0.23892837616183704,
+        "a": 0.2077638053581192
+      }
+    },
+    {
+      "fixture_id": 92,
+      "gameweek": 10,
+      "home_team": "Leeds United",
+      "away_team": "Tottenham Hotspur",
+      "score": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.447207028196072,
+        "d": 0.275865645707897,
+        "a": 0.276927326096031
+      },
+      "current": {
+        "h": 0.41766460119397564,
+        "d": 0.3351420420130233,
+        "a": 0.24719335679300114
+      },
+      "market": {
+        "h": 0.3673469387755102,
+        "d": 0.2755102040816326,
+        "a": 0.35714285714285715
+      }
+    },
+    {
+      "fixture_id": 93,
+      "gameweek": 10,
+      "home_team": "Arsenal",
+      "away_team": "Hull City",
+      "score": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.676758444038797,
+        "d": 0.20355563211532,
+        "a": 0.119685923845883
+      },
+      "current": {
+        "h": 0.6396474304974492,
+        "d": 0.24189625371168091,
+        "a": 0.11845631579086979
+      },
+      "market": {
+        "h": 0.8283378746594005,
+        "d": 0.12079927338782924,
+        "a": 0.050862851952770204
+      }
+    },
+    {
+      "fixture_id": 94,
+      "gameweek": 10,
+      "home_team": "Fulham",
+      "away_team": "Newcastle United",
+      "score": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.529732909573218,
+        "d": 0.221661810700408,
+        "a": 0.248605279726374
+      },
+      "current": {
+        "h": 0.5301721289995525,
+        "d": 0.24790139784235388,
+        "a": 0.22192647315809363
+      },
+      "market": {
+        "h": 0.46296296296296297,
+        "d": 0.2592592592592593,
+        "a": 0.2777777777777778
+      }
+    },
+    {
+      "fixture_id": 95,
+      "gameweek": 10,
+      "home_team": "Nottingham Forest",
+      "away_team": "Manchester City",
+      "score": [
+        3,
+        1
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.235767489374703,
+        "d": 0.235968333811641,
+        "a": 0.528264176813656
+      },
+      "current": {
+        "h": 0.19428929050234459,
+        "d": 0.2948215396137005,
+        "a": 0.5108891698839549
+      },
+      "market": {
+        "h": 0.2057310800881705,
+        "d": 0.24173401910360034,
+        "a": 0.5525349008082293
+      }
+    },
+    {
+      "fixture_id": 96,
+      "gameweek": 10,
+      "home_team": "Brighton & Hove Albion",
+      "away_team": "Brentford",
+      "score": [
+        2,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.605848926083599,
+        "d": 0.205677275009354,
+        "a": 0.188473798907048
+      },
+      "current": {
+        "h": 0.7053308724158827,
+        "d": 0.18416603126765416,
+        "a": 0.11050309631646323
+      },
+      "market": {
+        "h": 0.49639443233271846,
+        "d": 0.24199228576220022,
+        "a": 0.26161328190508126
+      }
+    },
+    {
+      "fixture_id": 97,
+      "gameweek": 10,
+      "home_team": "Crystal Palace",
+      "away_team": "Liverpool",
+      "score": [
+        1,
+        3
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.304604897542792,
+        "d": 0.222576136886642,
+        "a": 0.472818965570566
+      },
+      "current": {
+        "h": 0.2924366153766229,
+        "d": 0.22706888442036535,
+        "a": 0.4804945002030117
+      },
+      "market": {
+        "h": 0.18569087930092842,
+        "d": 0.22938285090114688,
+        "a": 0.5849262697979246
+      }
+    },
+    {
+      "fixture_id": 98,
+      "gameweek": 10,
+      "home_team": "Ipswich Town",
+      "away_team": "AFC Bournemouth",
+      "score": [
+        1,
+        2
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.248319560046964,
+        "d": 0.210722170998615,
+        "a": 0.540958268954421
+      },
+      "current": {
+        "h": 0.2706690702229156,
+        "d": 0.25859000759465134,
+        "a": 0.4707409221824331
+      },
+      "market": {
+        "h": 0.24836601307189543,
+        "d": 0.2549019607843137,
+        "a": 0.49673202614379086
+      }
+    },
+    {
+      "fixture_id": 99,
+      "gameweek": 10,
+      "home_team": "Sunderland",
+      "away_team": "Chelsea",
+      "score": [
+        1,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.373209221733205,
+        "d": 0.251391498584071,
+        "a": 0.375399279682725
+      },
+      "current": {
+        "h": 0.4111483610034589,
+        "d": 0.3171617929213319,
+        "a": 0.2716898460752091
+      },
+      "market": {
+        "h": 0.2615135058889907,
+        "d": 0.26877776994146274,
+        "a": 0.4697087241695465
+      }
+    },
+    {
+      "fixture_id": 100,
+      "gameweek": 10,
+      "home_team": "Manchester United",
+      "away_team": "Aston Villa",
+      "score": [
+        4,
+        4
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.511977117728172,
+        "d": 0.218181578181729,
+        "a": 0.269841304090099
+      },
+      "current": {
+        "h": 0.45426340913916907,
+        "d": 0.23408589790844853,
+        "a": 0.3116506929523824
+      },
+      "market": {
+        "h": 0.4255319148936171,
+        "d": 0.25531914893617025,
+        "a": 0.3191489361702128
+      }
+    },
+    {
+      "fixture_id": 101,
+      "gameweek": 11,
+      "home_team": "Manchester City",
+      "away_team": "Fulham",
+      "score": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.618885074201371,
+        "d": 0.212726325579025,
+        "a": 0.168388600219603
+      },
+      "current": {
+        "h": 0.5870716858808123,
+        "d": 0.23766661616704676,
+        "a": 0.175261697952141
+      },
+      "market": {
+        "h": 0.7111408348659645,
+        "d": 0.1741068940533913,
+        "a": 0.11475227108064424
+      }
+    },
+    {
+      "fixture_id": 102,
+      "gameweek": 11,
+      "home_team": "Aston Villa",
+      "away_team": "Sunderland",
+      "score": [
+        0,
+        0
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.44588299133378,
+        "d": 0.239700718150188,
+        "a": 0.314416290516032
+      },
+      "current": {
+        "h": 0.427974154801246,
+        "d": 0.2238816174440962,
+        "a": 0.34814422775465786
+      },
+      "market": {
+        "h": 0.5521279308904047,
+        "d": 0.2468975022654881,
+        "a": 0.20097456684410733
+      }
+    },
+    {
+      "fixture_id": 103,
+      "gameweek": 11,
+      "home_team": "AFC Bournemouth",
+      "away_team": "Nottingham Forest",
+      "score": [
+        2,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.532815713049117,
+        "d": 0.234296647685364,
+        "a": 0.23288763926552
+      },
+      "current": {
+        "h": 0.5090961020805954,
+        "d": 0.23310316250113497,
+        "a": 0.25780073541826953
+      },
+      "market": {
+        "h": 0.49967288700582574,
+        "d": 0.2679211190379763,
+        "a": 0.23240599395619801
+      }
+    },
+    {
+      "fixture_id": 104,
+      "gameweek": 11,
+      "home_team": "Chelsea",
+      "away_team": "Leeds United",
+      "score": [
+        1,
+        4
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.437071337756203,
+        "d": 0.254067624496995,
+        "a": 0.308861037746801
+      },
+      "current": {
+        "h": 0.47114081351759524,
+        "d": 0.25689593624581797,
+        "a": 0.2719632502365868
+      },
+      "market": {
+        "h": 0.4787054454251676,
+        "d": 0.26807504943809385,
+        "a": 0.2532195051367385
+      }
+    },
+    {
+      "fixture_id": 105,
+      "gameweek": 11,
+      "home_team": "Coventry City",
+      "away_team": "Crystal Palace",
+      "score": [
+        3,
+        2
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.404397848318451,
+        "d": 0.263955952460891,
+        "a": 0.331646199220658
+      },
+      "current": {
+        "h": 0.41047330186164716,
+        "d": 0.28100236106563614,
+        "a": 0.30852433707271665
+      },
+      "market": {
+        "h": 0.38800248069008286,
+        "d": 0.27118452951457406,
+        "a": 0.3408129897953431
+      }
+    },
+    {
+      "fixture_id": 106,
+      "gameweek": 11,
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Ipswich Town",
+      "score": [
+        2,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.51932304598421,
+        "d": 0.229595973346946,
+        "a": 0.251080980668844
+      },
+      "current": {
+        "h": 0.5531988884190271,
+        "d": 0.21789938970644387,
+        "a": 0.22890172187452903
+      },
+      "market": {
+        "h": 0.6441342346306147,
+        "d": 0.2045918163273469,
+        "a": 0.1512739490420383
+      }
+    },
+    {
+      "fixture_id": 107,
+      "gameweek": 11,
+      "home_team": "Newcastle United",
+      "away_team": "Arsenal",
+      "score": [
+        2,
+        2
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.223519362254332,
+        "d": 0.248863025355267,
+        "a": 0.527617612390401
+      },
+      "current": {
+        "h": 0.2571024938835396,
+        "d": 0.2611233370926375,
+        "a": 0.4817741690238228
+      },
+      "market": {
+        "h": 0.15620449447046322,
+        "d": 0.22669132984375612,
+        "a": 0.6171041756857806
+      }
+    },
+    {
+      "fixture_id": 108,
+      "gameweek": 11,
+      "home_team": "Hull City",
+      "away_team": "Brighton & Hove Albion",
+      "score": [
+        2,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.275539573168218,
+        "d": 0.255341671913549,
+        "a": 0.469118754918233
+      },
+      "current": {
+        "h": 0.32243612168493224,
+        "d": 0.24886081442755026,
+        "a": 0.4287030638875175
+      },
+      "market": {
+        "h": 0.1426753618578018,
+        "d": 0.2171146810879593,
+        "a": 0.6402099570542389
+      }
+    },
+    {
+      "fixture_id": 109,
+      "gameweek": 11,
+      "home_team": "Liverpool",
+      "away_team": "Manchester United",
+      "score": [
+        4,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.432881015048123,
+        "d": 0.252473854326221,
+        "a": 0.314645130625656
+      },
+      "current": {
+        "h": 0.3456351681543368,
+        "d": 0.3076602120742112,
+        "a": 0.3467046197714519
+      },
+      "market": {
+        "h": 0.567653698048068,
+        "d": 0.222015668569911,
+        "a": 0.21033063338202096
+      }
+    },
+    {
+      "fixture_id": 110,
+      "gameweek": 11,
+      "home_team": "Brentford",
+      "away_team": "Everton",
+      "score": [
+        4,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.498203020265865,
+        "d": 0.241615957999157,
+        "a": 0.260181021734978
+      },
+      "current": {
+        "h": 0.5397137628645887,
+        "d": 0.25347182448009226,
+        "a": 0.2068144126553189
+      },
+      "market": {
+        "h": 0.4509840437914452,
+        "d": 0.26445137646409356,
+        "a": 0.28456457974446125
+      }
+    },
+    {
+      "fixture_id": 111,
+      "gameweek": 12,
+      "home_team": "Nottingham Forest",
+      "away_team": "Chelsea",
+      "score": [
+        3,
+        2
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.492524437294828,
+        "d": 0.27818721295745,
+        "a": 0.229288349747721
+      },
+      "current": {
+        "h": 0.4312690060622822,
+        "d": 0.31816594020454403,
+        "a": 0.2505650537331739
+      },
+      "market": {
+        "h": 0.3788727136991414,
+        "d": 0.2814483016050765,
+        "a": 0.339678984695782
+      }
+    },
+    {
+      "fixture_id": 112,
+      "gameweek": 12,
+      "home_team": "Leeds United",
+      "away_team": "Coventry City",
+      "score": [
+        3,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.580294031911951,
+        "d": 0.260084266912039,
+        "a": 0.159621701176009
+      },
+      "current": {
+        "h": 0.6076235108882229,
+        "d": 0.2540136051760419,
+        "a": 0.1383628839357353
+      },
+      "market": {
+        "h": 0.646545057075389,
+        "d": 0.20553327077554467,
+        "a": 0.14792167214906626
+      }
+    },
+    {
+      "fixture_id": 113,
+      "gameweek": 12,
+      "home_team": "Manchester United",
+      "away_team": "Brentford",
+      "score": [
+        0,
+        4
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.483304436002916,
+        "d": 0.23867098867297,
+        "a": 0.278024575324114
+      },
+      "current": {
+        "h": 0.6034643741319846,
+        "d": 0.1885060167962672,
+        "a": 0.2080296090717482
+      },
+      "market": {
+        "h": 0.45492957746478874,
+        "d": 0.2573943661971831,
+        "a": 0.2876760563380282
+      }
+    },
+    {
+      "fixture_id": 114,
+      "gameweek": 12,
+      "home_team": "Ipswich Town",
+      "away_team": "Aston Villa",
+      "score": [
+        2,
+        2
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.402209827294725,
+        "d": 0.252725410173335,
+        "a": 0.34506476253194
+      },
+      "current": {
+        "h": 0.3430347665422971,
+        "d": 0.25077801646134157,
+        "a": 0.4061872169963614
+      },
+      "market": {
+        "h": 0.2581072137657181,
+        "d": 0.25148908007941767,
+        "a": 0.4904037061548644
+      }
+    },
+    {
+      "fixture_id": 115,
+      "gameweek": 12,
+      "home_team": "Everton",
+      "away_team": "Liverpool",
+      "score": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.360562546835091,
+        "d": 0.265739468394943,
+        "a": 0.373697984769966
+      },
+      "current": {
+        "h": 0.31461659639924344,
+        "d": 0.24064831470398038,
+        "a": 0.4447350888967761
+      },
+      "market": {
+        "h": 0.2058952925648922,
+        "d": 0.2507699076110867,
+        "a": 0.5433347998240211
+      }
+    },
+    {
+      "fixture_id": 116,
+      "gameweek": 12,
+      "home_team": "Brighton & Hove Albion",
+      "away_team": "Newcastle United",
+      "score": [
+        0,
+        1
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.65226811447824,
+        "d": 0.213385268772473,
+        "a": 0.134346616749287
+      },
+      "current": {
+        "h": 0.6556796286540628,
+        "d": 0.21848095979138032,
+        "a": 0.12583941155455688
+      },
+      "market": {
+        "h": 0.6120638675340035,
+        "d": 0.21762270845653459,
+        "a": 0.17031342400946187
+      }
+    },
+    {
+      "fixture_id": 117,
+      "gameweek": 12,
+      "home_team": "Crystal Palace",
+      "away_team": "Hull City",
+      "score": [
+        2,
+        3
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.423726214352645,
+        "d": 0.271013139170974,
+        "a": 0.305260646476381
+      },
+      "current": {
+        "h": 0.3700262607591472,
+        "d": 0.2757787275716034,
+        "a": 0.3541950116692494
+      },
+      "market": {
+        "h": 0.5119047619047619,
+        "d": 0.25595238095238093,
+        "a": 0.23214285714285712
+      }
+    },
+    {
+      "fixture_id": 118,
+      "gameweek": 12,
+      "home_team": "Fulham",
+      "away_team": "AFC Bournemouth",
+      "score": [
+        1,
+        2
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.355696889963681,
+        "d": 0.285068294666371,
+        "a": 0.359234815369948
+      },
+      "current": {
+        "h": 0.3249560297625792,
+        "d": 0.26676588948488794,
+        "a": 0.4082780807525329
+      },
+      "market": {
+        "h": 0.35507397374453015,
+        "d": 0.27505730360491776,
+        "a": 0.36986872265055226
+      }
+    },
+    {
+      "fixture_id": 119,
+      "gameweek": 12,
+      "home_team": "Sunderland",
+      "away_team": "Tottenham Hotspur",
+      "score": [
+        0,
+        2
+      ],
+      "eligible": true,
+      "y": "a",
+      "research": {
+        "h": 0.3755662366042,
+        "d": 0.330008885025688,
+        "a": 0.294424878370111
+      },
+      "current": {
+        "h": 0.30955543059867235,
+        "d": 0.36357352698053436,
+        "a": 0.3268710424207933
+      },
+      "market": {
+        "h": 0.2517985611510792,
+        "d": 0.2805755395683453,
+        "a": 0.4676258992805755
+      }
+    },
+    {
+      "fixture_id": 120,
+      "gameweek": 12,
+      "home_team": "Arsenal",
+      "away_team": "Manchester City",
+      "score": [
+        2,
+        2
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.492763370456927,
+        "d": 0.28686333599865,
+        "a": 0.220373293544423
+      },
+      "current": {
+        "h": 0.535386662561469,
+        "d": 0.28456548630182077,
+        "a": 0.18004785113671018
+      },
+      "market": {
+        "h": 0.4888072168392917,
+        "d": 0.25726695623120616,
+        "a": 0.25392582692950216
+      }
+    },
+    {
+      "fixture_id": 121,
+      "gameweek": 13,
+      "home_team": "Coventry City",
+      "away_team": "Ipswich Town",
+      "score": [
+        2,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.452584135061671,
+        "d": 0.240440320466356,
+        "a": 0.306975544471973
+      },
+      "current": {
+        "h": 0.4301662266794725,
+        "d": 0.22900009592841247,
+        "a": 0.34083367739211506
+      },
+      "market": null
+    },
+    {
+      "fixture_id": 122,
+      "gameweek": 13,
+      "home_team": "Chelsea",
+      "away_team": "Crystal Palace",
+      "score": [
+        2,
+        1
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.518098189450917,
+        "d": 0.226006127007671,
+        "a": 0.255895683541411
+      },
+      "current": {
+        "h": 0.5192727205810379,
+        "d": 0.21650388887006103,
+        "a": 0.2642233905489011
+      },
+      "market": null
+    },
+    {
+      "fixture_id": 123,
+      "gameweek": 13,
+      "home_team": "Hull City",
+      "away_team": "Nottingham Forest",
+      "score": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.393055797809281,
+        "d": 0.265793795569194,
+        "a": 0.341150406621525
+      },
+      "current": {
+        "h": 0.3751818048814944,
+        "d": 0.2356481620879847,
+        "a": 0.38917003303052095
+      },
+      "market": null
+    },
+    {
+      "fixture_id": 124,
+      "gameweek": 13,
+      "home_team": "Liverpool",
+      "away_team": "Sunderland",
+      "score": [
+        2,
+        1
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.547783533187537,
+        "d": 0.246409797616579,
+        "a": 0.205806669195883
+      },
+      "current": {
+        "h": 0.49862653884265173,
+        "d": 0.259346312566245,
+        "a": 0.24202714859110316
+      },
+      "market": null
+    },
+    {
+      "fixture_id": 125,
+      "gameweek": 13,
+      "home_team": "Manchester City",
+      "away_team": "Leeds United",
+      "score": [
+        2,
+        0
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.514567522482554,
+        "d": 0.250206898649322,
+        "a": 0.235225578868124
+      },
+      "current": {
+        "h": 0.47152595534112296,
+        "d": 0.24742992354200793,
+        "a": 0.2810441211168691
+      },
+      "market": null
+    },
+    {
+      "fixture_id": 126,
+      "gameweek": 13,
+      "home_team": "Aston Villa",
+      "away_team": "Everton",
+      "score": [
+        2,
+        1
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.423809543337288,
+        "d": 0.263267728028343,
+        "a": 0.31292272863437
+      },
+      "current": {
+        "h": 0.37347545865292653,
+        "d": 0.27860440968189254,
+        "a": 0.3479201316651809
+      },
+      "market": null
+    },
+    {
+      "fixture_id": 127,
+      "gameweek": 13,
+      "home_team": "AFC Bournemouth",
+      "away_team": "Brighton & Hove Albion",
+      "score": [
+        0,
+        0
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.473538281825988,
+        "d": 0.252620605942937,
+        "a": 0.273841112231075
+      },
+      "current": {
+        "h": 0.5592853329158003,
+        "d": 0.22875171768176575,
+        "a": 0.21196294940243407
+      },
+      "market": null
+    },
+    {
+      "fixture_id": 128,
+      "gameweek": 13,
+      "home_team": "Brentford",
+      "away_team": "Arsenal",
+      "score": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.353407998063518,
+        "d": 0.287002969822509,
+        "a": 0.359589032113974
+      },
+      "current": {
+        "h": 0.45801353034320064,
+        "d": 0.2830582132771059,
+        "a": 0.2589282563796934
+      },
+      "market": null
+    },
+    {
+      "fixture_id": 129,
+      "gameweek": 13,
+      "home_team": "Newcastle United",
+      "away_team": "Manchester United",
+      "score": [
+        2,
+        1
+      ],
+      "eligible": true,
+      "y": "h",
+      "research": {
+        "h": 0.450298652361566,
+        "d": 0.241629342103965,
+        "a": 0.308072005534469
+      },
+      "current": {
+        "h": 0.48135658739398796,
+        "d": 0.24689018021340045,
+        "a": 0.27175323239261157
+      },
+      "market": null
+    },
+    {
+      "fixture_id": 130,
+      "gameweek": 13,
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Fulham",
+      "score": [
+        1,
+        1
+      ],
+      "eligible": true,
+      "y": "d",
+      "research": {
+        "h": 0.455783872752783,
+        "d": 0.300801635570535,
+        "a": 0.243414491676682
+      },
+      "current": {
+        "h": 0.5162752108502179,
+        "d": 0.29536902109711916,
+        "a": 0.1883557680526629
+      },
+      "market": null
+    }
+  ]
+}
