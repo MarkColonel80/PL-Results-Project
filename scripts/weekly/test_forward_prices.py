@@ -18,6 +18,13 @@ SAMPLE = """<p>Premier League</p><h1>Chelsea vs Aston Villa odds</h1>
 <td><span>1.91</span> &rarr; 1.91 no change</td>
 <td>3.80 → <strong>3.75</strong> ▼ 1.3%</td><td>3.40 → 3.50 ▲ 2.9%</td></tr></tbody></table>"""
 
+def row(book, h='1.90', d='3.80', a='3.60'):
+    return (f'<tr><td>{book}</td><td>2.09 → {h} ▼ 9.1%</td>'
+            f'<td>3.80 → {d} no change</td><td>3.40 → {a} ▲ 5.9%</td></tr>')
+
+def with_rows(*rows):
+    return SAMPLE.replace('</tbody>', ''.join(rows) + '</tbody>')
+
 
 class Quotes(unittest.TestCase):
     def setUp(self):
@@ -28,12 +35,30 @@ class Quotes(unittest.TestCase):
 
     def test_decimal_right_hand_values(self):
         evidence, gaps = [], []
-        with patch.object(p, '_page', return_value=SAMPLE.encode()) as read:
+        html = with_rows(row('Betfair', '1.97', '3.95', '3.90'), row('Sky Bet'), row('Unknown'),
+                         row('Best odds'), row('888sport',a='3.65'))
+        with patch.object(p, '_page', return_value=html.encode()) as read:
             rows = p.collect_forward_prices([FIXTURE], [], evidence, gaps)
         read.assert_called_once_with(p.BASE + 'chelsea-fc-vs-aston-villa-2026-12-21')
+        common = dict(source=evidence[0]['url'],observedAt=self.now.isoformat())
+        offers = [dict(common, book='William Hill',odds=[1.91,3.75,3.5]),
+                  dict(common, book='888sport',odds=[1.90,3.80,3.65]),
+                  dict(common, book='Sky Bet',odds=[1.90,3.80,3.60]),
+                  dict(common, book='Betfair',odds=[1.97,3.95,3.90],termsUnverified=True)]
         self.assertEqual(rows, [dict(home=HOME,away=AWAY,odds=[1.91,3.75,3.50],book='William Hill',
-                          source=evidence[0]['url'],observedAt=self.now.isoformat(),kickoff_time=FIXTURE['kickoff_time'])])
+                          **common,offers=offers,kickoff_time=FIXTURE['kickoff_time'])])
         self.assertEqual(gaps, [])
+
+    def test_untrusted_ambiguous_and_incomplete_rows(self):
+        html = with_rows(row('Betway'), row('BETWAY',a='3.65'), row('Sky Bet',a='NaN'),
+                         row('Betfair',d='99.00'), row('Ladbrokes',a='1.01'), row('Grosvenor Sport'),
+                         '<tr><td>Unibet</td><td>1.98 → 2.00</td></tr>', row('Max'), row('Best odds'))
+        self.assertEqual(p.parse_offers(html, HOME, AWAY,p._time(FIXTURE['kickoff_time'])),
+                         {'William Hill':[1.91,3.75,3.50], 'Grosvenor Sport':[1.9,3.8,3.6]})
+        with self.assertRaises(ValueError):
+            p.parse_offers(with_rows(row('William Hill'),row('Sky Bet')),HOME,AWAY,p._time(FIXTURE['kickoff_time']))
+        with self.assertRaises(ValueError):
+            p.parse_offers(html.replace('William Hill','Unknown'),HOME,AWAY,p._time(FIXTURE['kickoff_time']))
 
     def test_mismatch_or_bad_prices(self):
         for a,b in [('Chelsea vs', 'Arsenal vs'), ('Draw opened', 'Home opened'),
@@ -63,7 +88,14 @@ class Quotes(unittest.TestCase):
             rows = p.collect_forward_prices([FIXTURE],[coupon],evidence,[])
             self.assertEqual(rows[0]['observedAt'],at)
             self.assertEqual(rows[0]['odds'],[1.91,3.7,3.6])
-            self.assertEqual(read.call_count,2)
+            self.assertEqual(read.call_count,3)
+            self.assertEqual(rows[0]['offers'],[dict(book='William Hill',odds=[1.91,3.7,3.6],
+                                                      source=p.COUPON,observedAt=at)])
+        with patch.object(p, '_page',return_value=with_rows(row('Coral')).encode()):
+            rows = p.collect_forward_prices([FIXTURE],[coupon],evidence,[])
+            self.assertEqual(rows[0]['odds'],[1.91,3.75,3.5])
+            self.assertEqual([x['book'] for x in rows[0]['offers']],['William Hill','Coral'])
+            self.assertEqual({x['observedAt'] for x in rows[0]['offers']},{self.now.isoformat()})
 
 
 if __name__ == '__main__':

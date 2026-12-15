@@ -46,3 +46,19 @@
  .grid{font-size:12px}
  .body{padding:10px}
 }
+.compare{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:15px;padding-top:14px;border-top:1px solid #dfe7ec;color:#405368;font-size:13px}
+.compare .tabs button[aria-pressed=true]{background:#00675e}
+.provider{font-size:12px;color:#045b51;font-weight:650;overflow-wrap:anywhere}
+.note{display:flex;flex-wrap:wrap;gap:5px 16px;align-items:center;justify-content:space-between;font-size:13px;background:#ebf8f4;color:#06584f;padding:12px}
+.note span{color:#405368;font-size:12px}
+.books{margin-top:12px;max-width:520px}
+.books summary{color:#00675e;font-weight:650;padding:7px 0}
+.books td:not(:first-child),.books th:not(:first-child){text-align:right}
+.books td,.books th{font-size:13px;padding:7px 10px}
+.match .flag small{color:#075d52;font-size:12px;margin-top:3px}
+@media(max-width:700px){
+ .books td,.books th{font-size:12px;padding:6px 4px}
+ .provider{font-size:11px}
+ .grid{grid-template-columns:1.2fr repeat(3,minmax(0,1fr))}
+ .note{font-size:12px}
+}

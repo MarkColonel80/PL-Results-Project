@@ -1,0 +1,1606 @@
+{
+  "season": "2026/27",
+  "version": 1,
+  "entries": [
+    {
+      "id": 141,
+      "round": 16,
+      "home": "Brentford",
+      "away": "Newcastle United",
+      "kickoff": "2026-12-19T12:30:00+00:00",
+      "recorded": "2026-12-15T13:16:56.806Z",
+      "calculated": "2026-12-15T12:23:22.433585+00:00",
+      "reason": null,
+      "quote": {
+        "book": "Best prices",
+        "source": "https://www.oddsderby.co.uk/odds/match/brentford-fc-vs-newcastle-united-2026-12-19",
+        "observedAt": "2026-12-15T13:15:39.719330+00:00",
+        "offers": [
+          {
+            "book": "William Hill",
+            "odds": [
+              1.91,
+              3.75,
+              3.6
+            ]
+          },
+          {
+            "book": "888sport",
+            "odds": [
+              1.85,
+              3.75,
+              3.6
+            ]
+          },
+          {
+            "book": "Betway",
+            "odds": [
+              1.88,
+              3.8,
+              3.4
+            ]
+          },
+          {
+            "book": "Coral",
+            "odds": [
+              1.95,
+              3.8,
+              3.6
+            ]
+          },
+          {
+            "book": "Grosvenor Sport",
+            "odds": [
+              1.85,
+              3.9,
+              3.8
+            ]
+          },
+          {
+            "book": "Ladbrokes",
+            "odds": [
+              1.95,
+              3.75,
+              3.6
+            ]
+          },
+          {
+            "book": "LiveScore Bet",
+            "odds": [
+              1.84,
+              3.75,
+              3.7
+            ]
+          },
+          {
+            "book": "Paddy Power",
+            "odds": [
+              1.91,
+              3.75,
+              3.6
+            ]
+          },
+          {
+            "book": "Sky Bet",
+            "odds": [
+              1.91,
+              3.7,
+              3.5
+            ]
+          },
+          {
+            "book": "Unibet",
+            "odds": [
+              1.87,
+              3.9,
+              3.85
+            ]
+          },
+          {
+            "book": "Virgin Bet",
+            "odds": [
+              1.84,
+              3.75,
+              3.7
+            ]
+          },
+          {
+            "book": "Betfair",
+            "odds": [
+              1.91,
+              3.75,
+              3.6
+            ]
+          }
+        ],
+        "odds": [
+          1.95,
+          3.9,
+          3.85
+        ],
+        "books": [
+          "Coral",
+          "Grosvenor Sport",
+          "Unibet"
+        ]
+      },
+      "market": [
+        0.49022277901846495,
+        0.24968680211340483,
+        0.26009041886813006
+      ],
+      "forecasts": {
+        "research": {
+          "p": [
+            0.492409519391125,
+            0.255900506326238,
+            0.251689974282637
+          ],
+          "side": 1,
+          "ev": -0.0019880253276718385,
+          "take": false
+        },
+        "blend": {
+          "p": [
+            0.4929826127125927,
+            0.25482358402618777,
+            0.2521938032612195
+          ],
+          "side": 1,
+          "ev": -0.006188022297867746,
+          "take": false
+        },
+        "draw": {
+          "p": [
+            0.47828074016601646,
+            0.2679647560236802,
+            0.25375450381030323
+          ],
+          "side": 1,
+          "ev": 0.045062548492352805,
+          "take": false
+        }
+      }
+    },
+    {
+      "id": 142,
+      "round": 16,
+      "home": "AFC Bournemouth",
+      "away": "Coventry City",
+      "kickoff": "2026-12-19T15:00:00+00:00",
+      "recorded": "2026-12-15T13:16:56.806Z",
+      "calculated": "2026-12-15T12:23:22.433585+00:00",
+      "reason": null,
+      "quote": {
+        "book": "Best prices",
+        "source": "https://www.oddsderby.co.uk/odds/match/afc-bournemouth-vs-coventry-city-2026-12-19",
+        "observedAt": "2026-12-15T13:15:40.313338+00:00",
+        "offers": [
+          {
+            "book": "William Hill",
+            "odds": [
+              1.36,
+              4.8,
+              7.5
+            ]
+          },
+          {
+            "book": "888sport",
+            "odds": [
+              1.36,
+              4.75,
+              7.5
+            ]
+          },
+          {
+            "book": "Betway",
+            "odds": [
+              1.38,
+              4.75,
+              7
+            ]
+          },
+          {
+            "book": "Coral",
+            "odds": [
+              1.4,
+              5,
+              7.5
+            ]
+          },
+          {
+            "book": "Grosvenor Sport",
+            "odds": [
+              1.36,
+              5,
+              7.5
+            ]
+          },
+          {
+            "book": "Ladbrokes",
+            "odds": [
+              1.4,
+              5,
+              7.5
+            ]
+          },
+          {
+            "book": "LiveScore Bet",
+            "odds": [
+              1.37,
+              4.75,
+              7.5
+            ]
+          },
+          {
+            "book": "Paddy Power",
+            "odds": [
+              1.36,
+              5,
+              7.5
+            ]
+          },
+          {
+            "book": "Sky Bet",
+            "odds": [
+              1.4,
+              5,
+              7.5
+            ]
+          },
+          {
+            "book": "Unibet",
+            "odds": [
+              1.38,
+              5,
+              7.5
+            ]
+          },
+          {
+            "book": "Virgin Bet",
+            "odds": [
+              1.37,
+              4.75,
+              7.5
+            ]
+          },
+          {
+            "book": "Betfair",
+            "odds": [
+              1.36,
+              5,
+              7.5
+            ]
+          }
+        ],
+        "odds": [
+          1.4,
+          5,
+          7.5
+        ],
+        "books": [
+          "Coral",
+          "Coral",
+          "William Hill"
+        ]
+      },
+      "market": [
+        0.6827492034592626,
+        0.19344560764679108,
+        0.12380518889394629
+      ],
+      "forecasts": {
+        "research": {
+          "p": [
+            0.649353993236901,
+            0.212562109011724,
+            0.138083897751376
+          ],
+          "side": 1,
+          "ev": 0.06281054505862005,
+          "take": true
+        },
+        "blend": {
+          "p": [
+            0.6873286717835219,
+            0.1950969783348111,
+            0.1175743498816671
+          ],
+          "side": 1,
+          "ev": -0.0245151083259445,
+          "take": false
+        },
+        "draw": {
+          "p": [
+            0.6697923643670461,
+            0.20875195356106277,
+            0.12145568207189104
+          ],
+          "side": 1,
+          "ev": 0.043759767805313876,
+          "take": false
+        }
+      }
+    },
+    {
+      "id": 143,
+      "round": 16,
+      "home": "Leeds United",
+      "away": "Fulham",
+      "kickoff": "2026-12-19T15:00:00+00:00",
+      "recorded": "2026-12-15T13:16:56.806Z",
+      "calculated": "2026-12-15T12:23:22.433585+00:00",
+      "reason": null,
+      "quote": {
+        "book": "Best prices",
+        "source": "https://www.oddsderby.co.uk/odds/match/leeds-united-vs-fulham-fc-2026-12-19",
+        "observedAt": "2026-12-15T13:15:41.319346+00:00",
+        "offers": [
+          {
+            "book": "William Hill",
+            "odds": [
+              1.8,
+              3.5,
+              4.33
+            ]
+          },
+          {
+            "book": "888sport",
+            "odds": [
+              1.8,
+              3.5,
+              4.2
+            ]
+          },
+          {
+            "book": "Betway",
+            "odds": [
+              1.77,
+              3.6,
+              4
+            ]
+          },
+          {
+            "book": "Coral",
+            "odds": [
+              1.8,
+              3.6,
+              4.4
+            ]
+          },
+          {
+            "book": "Grosvenor Sport",
+            "odds": [
+              1.77,
+              3.7,
+              4.4
+            ]
+          },
+          {
+            "book": "Ladbrokes",
+            "odds": [
+              1.75,
+              3.4,
+              4
+            ]
+          },
+          {
+            "book": "LiveScore Bet",
+            "odds": [
+              1.76,
+              3.6,
+              4.3
+            ]
+          },
+          {
+            "book": "Paddy Power",
+            "odds": [
+              1.75,
+              3.6,
+              4.5
+            ]
+          },
+          {
+            "book": "Sky Bet",
+            "odds": [
+              1.8,
+              3.6,
+              4.33
+            ]
+          },
+          {
+            "book": "Unibet",
+            "odds": [
+              1.79,
+              3.7,
+              4.5
+            ]
+          },
+          {
+            "book": "Virgin Bet",
+            "odds": [
+              1.76,
+              3.6,
+              4.3
+            ]
+          },
+          {
+            "book": "Betfair",
+            "odds": [
+              1.75,
+              3.7,
+              4.33
+            ]
+          }
+        ],
+        "odds": [
+          1.8,
+          3.7,
+          4.5
+        ],
+        "books": [
+          "William Hill",
+          "Grosvenor Sport",
+          "Paddy Power"
+        ]
+      },
+      "market": [
+        0.5181373722178536,
+        0.26647064856918184,
+        0.21539197921296455
+      ],
+      "forecasts": {
+        "research": {
+          "p": [
+            0.462834228421825,
+            0.297871316220511,
+            0.239294455357664
+          ],
+          "side": 1,
+          "ev": 0.10212387001589063,
+          "take": true
+        },
+        "blend": {
+          "p": [
+            0.5190157871864851,
+            0.25869132745752,
+            0.22229288535599498
+          ],
+          "side": 2,
+          "ev": 0.0003179841019773644,
+          "take": false
+        },
+        "draw": {
+          "p": [
+            0.5046888945131942,
+            0.2855097174674642,
+            0.2098013880193417
+          ],
+          "side": 1,
+          "ev": 0.056385954629617485,
+          "take": true
+        }
+      }
+    },
+    {
+      "id": 144,
+      "round": 16,
+      "home": "Manchester City",
+      "away": "Hull City",
+      "kickoff": "2026-12-19T15:00:00+00:00",
+      "recorded": "2026-12-15T13:16:56.806Z",
+      "calculated": "2026-12-15T12:23:22.433585+00:00",
+      "reason": null,
+      "quote": {
+        "book": "Best prices",
+        "source": "https://www.oddsderby.co.uk/odds/match/manchester-city-vs-hull-city-2026-12-19",
+        "observedAt": "2026-12-15T13:15:42.301597+00:00",
+        "offers": [
+          {
+            "book": "William Hill",
+            "odds": [
+              1.22,
+              6.5,
+              11
+            ]
+          },
+          {
+            "book": "888sport",
+            "odds": [
+              1.22,
+              6.5,
+              10
+            ]
+          },
+          {
+            "book": "Betway",
+            "odds": [
+              1.22,
+              6.5,
+              8.5
+            ]
+          },
+          {
+            "book": "Coral",
+            "odds": [
+              1.25,
+              7,
+              9
+            ]
+          },
+          {
+            "book": "Grosvenor Sport",
+            "odds": [
+              1.22,
+              6.75,
+              10.5
+            ]
+          },
+          {
+            "book": "Ladbrokes",
+            "odds": [
+              1.25,
+              6.5,
+              9
+            ]
+          },
+          {
+            "book": "LiveScore Bet",
+            "odds": [
+              1.22,
+              6.25,
+              9.5
+            ]
+          },
+          {
+            "book": "Paddy Power",
+            "odds": [
+              1.2,
+              6.5,
+              10
+            ]
+          },
+          {
+            "book": "Sky Bet",
+            "odds": [
+              1.25,
+              6.5,
+              11
+            ]
+          },
+          {
+            "book": "Unibet",
+            "odds": [
+              1.24,
+              6.75,
+              10.5
+            ]
+          },
+          {
+            "book": "Virgin Bet",
+            "odds": [
+              1.22,
+              6.25,
+              9.5
+            ]
+          },
+          {
+            "book": "Betfair",
+            "odds": [
+              1.2,
+              6.5,
+              10.5
+            ]
+          }
+        ],
+        "odds": [
+          1.25,
+          7,
+          11
+        ],
+        "books": [
+          "Coral",
+          "Coral",
+          "William Hill"
+        ]
+      },
+      "market": [
+        0.7700592353257942,
+        0.14453419493807215,
+        0.08540656973613354
+      ],
+      "forecasts": {
+        "research": {
+          "p": [
+            0.553422901759919,
+            0.240013788504206,
+            0.206563309735875
+          ],
+          "side": 2,
+          "ev": 1.2721964070946248,
+          "take": true
+        },
+        "blend": {
+          "p": [
+            0.7603442969941314,
+            0.1513414487816257,
+            0.08831425422424288
+          ],
+          "side": 1,
+          "ev": 0.05939014147138,
+          "take": true
+        },
+        "draw": {
+          "p": [
+            0.7590878206217089,
+            0.15672243927297438,
+            0.08418974010531681
+          ],
+          "side": 1,
+          "ev": 0.0970570749108206,
+          "take": true
+        }
+      }
+    },
+    {
+      "id": 145,
+      "round": 16,
+      "home": "Liverpool",
+      "away": "Tottenham Hotspur",
+      "kickoff": "2026-12-19T17:30:00+00:00",
+      "recorded": "2026-12-15T13:16:56.806Z",
+      "calculated": "2026-12-15T12:23:22.433585+00:00",
+      "reason": null,
+      "quote": {
+        "book": "Best prices",
+        "source": "https://www.oddsderby.co.uk/odds/match/liverpool-fc-vs-tottenham-hotspur-2026-12-19",
+        "observedAt": "2026-12-15T13:15:43.308122+00:00",
+        "offers": [
+          {
+            "book": "William Hill",
+            "odds": [
+              1.91,
+              3.75,
+              3.6
+            ]
+          },
+          {
+            "book": "888sport",
+            "odds": [
+              1.91,
+              3.7,
+              3.6
+            ]
+          },
+          {
+            "book": "Betway",
+            "odds": [
+              1.85,
+              3.8,
+              3.6
+            ]
+          },
+          {
+            "book": "Coral",
+            "odds": [
+              1.91,
+              3.75,
+              3.8
+            ]
+          },
+          {
+            "book": "Grosvenor Sport",
+            "odds": [
+              1.91,
+              3.8,
+              3.7
+            ]
+          },
+          {
+            "book": "Ladbrokes",
+            "odds": [
+              1.83,
+              3.5,
+              3.6
+            ]
+          },
+          {
+            "book": "LiveScore Bet",
+            "odds": [
+              1.88,
+              3.65,
+              3.6
+            ]
+          },
+          {
+            "book": "Paddy Power",
+            "odds": [
+              1.85,
+              3.75,
+              3.8
+            ]
+          },
+          {
+            "book": "Sky Bet",
+            "odds": [
+              1.85,
+              3.7,
+              3.75
+            ]
+          },
+          {
+            "book": "Unibet",
+            "odds": [
+              1.92,
+              3.8,
+              3.75
+            ]
+          },
+          {
+            "book": "Virgin Bet",
+            "odds": [
+              1.88,
+              3.65,
+              3.6
+            ]
+          },
+          {
+            "book": "Betfair",
+            "odds": [
+              1.87,
+              3.7,
+              3.75
+            ]
+          }
+        ],
+        "odds": [
+          1.92,
+          3.8,
+          3.8
+        ],
+        "books": [
+          "Unibet",
+          "Betway",
+          "Coral"
+        ]
+      },
+      "market": [
+        0.49022277901846495,
+        0.24968680211340483,
+        0.26009041886813006
+      ],
+      "forecasts": {
+        "research": {
+          "p": [
+            0.409907222079117,
+            0.303943002427797,
+            0.286149775493086
+          ],
+          "side": 1,
+          "ev": 0.1549834092256286,
+          "take": true
+        },
+        "blend": {
+          "p": [
+            0.49505314295791636,
+            0.24750158351400386,
+            0.25744527352807967
+          ],
+          "side": 2,
+          "ev": -0.02170796059329727,
+          "take": false
+        },
+        "draw": {
+          "p": [
+            0.47828074016601646,
+            0.2679647560236802,
+            0.25375450381030323
+          ],
+          "side": 1,
+          "ev": 0.018266072889984608,
+          "take": false
+        }
+      }
+    },
+    {
+      "id": 146,
+      "round": 16,
+      "home": "Brighton & Hove Albion",
+      "away": "Ipswich Town",
+      "kickoff": "2026-12-20T14:00:00+00:00",
+      "recorded": "2026-12-15T13:16:56.806Z",
+      "calculated": "2026-12-15T12:23:22.433585+00:00",
+      "reason": null,
+      "quote": {
+        "book": "Best prices",
+        "source": "https://www.oddsderby.co.uk/odds/match/brighton-and-hove-albion-vs-ipswich-town-2026-12-20",
+        "observedAt": "2026-12-15T13:15:44.295917+00:00",
+        "offers": [
+          {
+            "book": "William Hill",
+            "odds": [
+              1.35,
+              5,
+              8
+            ]
+          },
+          {
+            "book": "888sport",
+            "odds": [
+              1.33,
+              5,
+              7.5
+            ]
+          },
+          {
+            "book": "Betway",
+            "odds": [
+              1.3,
+              5.5,
+              8
+            ]
+          },
+          {
+            "book": "Coral",
+            "odds": [
+              1.33,
+              5.25,
+              8.5
+            ]
+          },
+          {
+            "book": "Grosvenor Sport",
+            "odds": [
+              1.32,
+              5.5,
+              9
+            ]
+          },
+          {
+            "book": "Ladbrokes",
+            "odds": [
+              1.33,
+              5.25,
+              8
+            ]
+          },
+          {
+            "book": "LiveScore Bet",
+            "odds": [
+              1.29,
+              5.3,
+              8.5
+            ]
+          },
+          {
+            "book": "Paddy Power",
+            "odds": [
+              1.25,
+              5.5,
+              9.5
+            ]
+          },
+          {
+            "book": "Sky Bet",
+            "odds": [
+              1.3,
+              5.5,
+              9.5
+            ]
+          },
+          {
+            "book": "Unibet",
+            "odds": [
+              1.32,
+              5.6,
+              9
+            ]
+          },
+          {
+            "book": "Virgin Bet",
+            "odds": [
+              1.29,
+              5.3,
+              8.5
+            ]
+          },
+          {
+            "book": "Betfair",
+            "odds": [
+              1.29,
+              5.5,
+              9
+            ]
+          }
+        ],
+        "odds": [
+          1.35,
+          5.6,
+          9.5
+        ],
+        "books": [
+          "William Hill",
+          "Unibet",
+          "Paddy Power"
+        ]
+      },
+      "market": [
+        0.6950477845351868,
+        0.18766290182450046,
+        0.11728931364031278
+      ],
+      "forecasts": {
+        "research": {
+          "p": [
+            0.703771220148011,
+            0.176288749021023,
+            0.119940030830966
+          ],
+          "side": 2,
+          "ev": 0.13943029289417685,
+          "take": true
+        },
+        "blend": {
+          "p": [
+            0.7129669184903732,
+            0.17961066813082863,
+            0.1074224133787982
+          ],
+          "side": 2,
+          "ev": 0.020512927098582878,
+          "take": false
+        },
+        "draw": {
+          "p": [
+            0.682244584683609,
+            0.20262664165103195,
+            0.11512877366535904
+          ],
+          "side": 1,
+          "ev": 0.1347091932457789,
+          "take": true
+        }
+      }
+    },
+    {
+      "id": 147,
+      "round": 16,
+      "home": "Nottingham Forest",
+      "away": "Everton",
+      "kickoff": "2026-12-20T14:00:00+00:00",
+      "recorded": "2026-12-15T13:16:56.806Z",
+      "calculated": "2026-12-15T12:23:22.433585+00:00",
+      "reason": null,
+      "quote": {
+        "book": "Best prices",
+        "source": "https://www.oddsderby.co.uk/odds/match/nottingham-forest-vs-everton-fc-2026-12-20",
+        "observedAt": "2026-12-15T13:15:44.570371+00:00",
+        "offers": [
+          {
+            "book": "William Hill",
+            "odds": [
+              2.05,
+              3.3,
+              3.5
+            ]
+          },
+          {
+            "book": "888sport",
+            "odds": [
+              2.05,
+              3.3,
+              3.5
+            ]
+          },
+          {
+            "book": "Betway",
+            "odds": [
+              2.1,
+              3.3,
+              3.3
+            ]
+          },
+          {
+            "book": "Coral",
+            "odds": [
+              2.1,
+              3.4,
+              3.4
+            ]
+          },
+          {
+            "book": "Grosvenor Sport",
+            "odds": [
+              2.14,
+              3.3,
+              3.45
+            ]
+          },
+          {
+            "book": "Ladbrokes",
+            "odds": [
+              2.1,
+              3.4,
+              3.4
+            ]
+          },
+          {
+            "book": "LiveScore Bet",
+            "odds": [
+              2.1,
+              3.2,
+              3.35
+            ]
+          },
+          {
+            "book": "Paddy Power",
+            "odds": [
+              2.1,
+              3.3,
+              3.5
+            ]
+          },
+          {
+            "book": "Sky Bet",
+            "odds": [
+              2.1,
+              3.3,
+              3.4
+            ]
+          },
+          {
+            "book": "Unibet",
+            "odds": [
+              2.15,
+              3.35,
+              3.5
+            ]
+          },
+          {
+            "book": "Virgin Bet",
+            "odds": [
+              2.1,
+              3.2,
+              3.35
+            ]
+          },
+          {
+            "book": "Betfair",
+            "odds": [
+              2.1,
+              3.3,
+              3.5
+            ]
+          }
+        ],
+        "odds": [
+          2.15,
+          3.4,
+          3.5
+        ],
+        "books": [
+          "Unibet",
+          "Coral",
+          "William Hill"
+        ]
+      },
+      "market": [
+        0.453118870145155,
+        0.28148293448411144,
+        0.2653981953707336
+      ],
+      "forecasts": {
+        "research": {
+          "p": [
+            0.436977342706967,
+            0.280544773840113,
+            0.282477883452919
+          ],
+          "side": 2,
+          "ev": -0.011327407914783372,
+          "take": false
+        },
+        "blend": {
+          "p": [
+            0.45424764629192405,
+            0.27713201885168803,
+            0.26862033485638803
+          ],
+          "side": 0,
+          "ev": -0.023367560472363325,
+          "take": false
+        },
+        "draw": {
+          "p": [
+            0.4407135362014691,
+            0.3011542497376706,
+            0.2581322140608604
+          ],
+          "side": 1,
+          "ev": 0.023924449108079893,
+          "take": false
+        }
+      }
+    },
+    {
+      "id": 148,
+      "round": 16,
+      "home": "Sunderland",
+      "away": "Crystal Palace",
+      "kickoff": "2026-12-20T14:00:00+00:00",
+      "recorded": "2026-12-15T13:16:56.806Z",
+      "calculated": "2026-12-15T12:23:22.433585+00:00",
+      "reason": null,
+      "quote": {
+        "book": "Best prices",
+        "source": "https://www.oddsderby.co.uk/odds/match/sunderland-afc-vs-crystal-palace-2026-12-20",
+        "observedAt": "2026-12-15T13:15:45.589597+00:00",
+        "offers": [
+          {
+            "book": "William Hill",
+            "odds": [
+              2.25,
+              3.3,
+              3
+            ]
+          },
+          {
+            "book": "888sport",
+            "odds": [
+              2.25,
+              3.3,
+              3
+            ]
+          },
+          {
+            "book": "Betway",
+            "odds": [
+              2.25,
+              3.3,
+              2.9
+            ]
+          },
+          {
+            "book": "Coral",
+            "odds": [
+              2.3,
+              3.4,
+              3.1
+            ]
+          },
+          {
+            "book": "Grosvenor Sport",
+            "odds": [
+              2.25,
+              3.4,
+              3.1
+            ]
+          },
+          {
+            "book": "Ladbrokes",
+            "odds": [
+              2.3,
+              3.3,
+              3
+            ]
+          },
+          {
+            "book": "LiveScore Bet",
+            "odds": [
+              2.23,
+              3.25,
+              3
+            ]
+          },
+          {
+            "book": "Paddy Power",
+            "odds": [
+              2.25,
+              3.3,
+              3.1
+            ]
+          },
+          {
+            "book": "Sky Bet",
+            "odds": [
+              2.25,
+              3.3,
+              3.1
+            ]
+          },
+          {
+            "book": "Unibet",
+            "odds": [
+              2.3,
+              3.4,
+              3.1
+            ]
+          },
+          {
+            "book": "Virgin Bet",
+            "odds": [
+              2.23,
+              3.25,
+              3
+            ]
+          },
+          {
+            "book": "Betfair",
+            "odds": [
+              2.25,
+              3.3,
+              3.1
+            ]
+          }
+        ],
+        "odds": [
+          2.3,
+          3.4,
+          3.1
+        ],
+        "books": [
+          "Coral",
+          "Coral",
+          "Coral"
+        ]
+      },
+      "market": [
+        0.4112149532710281,
+        0.28037383177570097,
+        0.30841121495327106
+      ],
+      "forecasts": {
+        "research": {
+          "p": [
+            0.469471964864226,
+            0.257518398846013,
+            0.273009636289761
+          ],
+          "side": 0,
+          "ev": 0.0797855191877197,
+          "take": true
+        },
+        "blend": {
+          "p": [
+            0.4287953085719039,
+            0.2738314163528375,
+            0.2973732750752588
+          ],
+          "side": 0,
+          "ev": -0.013770790284621137,
+          "take": false
+        },
+        "draw": {
+          "p": [
+            0.4,
+            0.3,
+            0.3
+          ],
+          "side": 1,
+          "ev": 0.020000000000000018,
+          "take": false
+        }
+      }
+    },
+    {
+      "id": 149,
+      "round": 16,
+      "home": "Arsenal",
+      "away": "Manchester United",
+      "kickoff": "2026-12-20T16:30:00+00:00",
+      "recorded": "2026-12-15T13:16:56.806Z",
+      "calculated": "2026-12-15T12:23:22.433585+00:00",
+      "reason": null,
+      "quote": {
+        "book": "Best prices",
+        "source": "https://www.oddsderby.co.uk/odds/match/arsenal-fc-vs-manchester-united-2026-12-20",
+        "observedAt": "2026-12-15T13:15:46.028631+00:00",
+        "offers": [
+          {
+            "book": "William Hill",
+            "odds": [
+              1.36,
+              5,
+              7
+            ]
+          },
+          {
+            "book": "888sport",
+            "odds": [
+              1.33,
+              5,
+              8
+            ]
+          },
+          {
+            "book": "Betway",
+            "odds": [
+              1.33,
+              5.25,
+              7
+            ]
+          },
+          {
+            "book": "Coral",
+            "odds": [
+              1.36,
+              5.5,
+              7
+            ]
+          },
+          {
+            "book": "Grosvenor Sport",
+            "odds": [
+              1.33,
+              5.5,
+              8
+            ]
+          },
+          {
+            "book": "Ladbrokes",
+            "odds": [
+              1.36,
+              5.5,
+              7
+            ]
+          },
+          {
+            "book": "LiveScore Bet",
+            "odds": [
+              1.32,
+              5.25,
+              7.5
+            ]
+          },
+          {
+            "book": "Paddy Power",
+            "odds": [
+              1.33,
+              5.5,
+              7.5
+            ]
+          },
+          {
+            "book": "Sky Bet",
+            "odds": [
+              1.33,
+              5.5,
+              8
+            ]
+          },
+          {
+            "book": "Unibet",
+            "odds": [
+              1.34,
+              5.5,
+              8
+            ]
+          },
+          {
+            "book": "Virgin Bet",
+            "odds": [
+              1.32,
+              5.25,
+              7.5
+            ]
+          },
+          {
+            "book": "Betfair",
+            "odds": [
+              1.38,
+              5.9,
+              8.8
+            ]
+          }
+        ],
+        "odds": [
+          1.38,
+          5.9,
+          8.8
+        ],
+        "books": [
+          "Betfair",
+          "Betfair",
+          "Betfair"
+        ]
+      },
+      "market": [
+        0.6819953234606391,
+        0.18550272798129386,
+        0.13250194855806702
+      ],
+      "forecasts": {
+        "research": {
+          "p": [
+            0.665033302291175,
+            0.198101458881725,
+            0.1368652388271
+          ],
+          "side": 2,
+          "ev": 0.20441410167848018,
+          "take": true
+        },
+        "blend": {
+          "p": [
+            0.6904405074107252,
+            0.18592210502255968,
+            0.12363738756671507
+          ],
+          "side": 1,
+          "ev": 0.09694041963310207,
+          "take": true
+        },
+        "draw": {
+          "p": [
+            0.6695745332108969,
+            0.2003367003367004,
+            0.13008876645240283
+          ],
+          "side": 1,
+          "ev": 0.18198653198653236,
+          "take": true
+        }
+      }
+    },
+    {
+      "id": 150,
+      "round": 16,
+      "home": "Chelsea",
+      "away": "Aston Villa",
+      "kickoff": "2026-12-21T20:00:00+00:00",
+      "recorded": "2026-12-15T13:16:56.806Z",
+      "calculated": "2026-12-15T12:23:22.433585+00:00",
+      "reason": null,
+      "quote": {
+        "book": "Best prices",
+        "source": "https://www.oddsderby.co.uk/odds/match/chelsea-fc-vs-aston-villa-2026-12-21",
+        "observedAt": "2026-12-15T13:15:46.453727+00:00",
+        "offers": [
+          {
+            "book": "William Hill",
+            "odds": [
+              1.91,
+              3.75,
+              3.5
+            ]
+          },
+          {
+            "book": "888sport",
+            "odds": [
+              1.95,
+              3.7,
+              3.3
+            ]
+          },
+          {
+            "book": "Betway",
+            "odds": [
+              1.95,
+              3.75,
+              3.3
+            ]
+          },
+          {
+            "book": "Coral",
+            "odds": [
+              2,
+              3.8,
+              3.5
+            ]
+          },
+          {
+            "book": "Grosvenor Sport",
+            "odds": [
+              1.98,
+              3.8,
+              3.45
+            ]
+          },
+          {
+            "book": "Ladbrokes",
+            "odds": [
+              1.95,
+              3.75,
+              3.4
+            ]
+          },
+          {
+            "book": "LiveScore Bet",
+            "odds": [
+              1.94,
+              3.7,
+              3.3
+            ]
+          },
+          {
+            "book": "Paddy Power",
+            "odds": [
+              1.95,
+              3.8,
+              3.4
+            ]
+          },
+          {
+            "book": "Sky Bet",
+            "odds": [
+              1.91,
+              3.8,
+              3.5
+            ]
+          },
+          {
+            "book": "Unibet",
+            "odds": [
+              1.98,
+              3.8,
+              3.5
+            ]
+          },
+          {
+            "book": "Virgin Bet",
+            "odds": [
+              1.94,
+              3.7,
+              3.3
+            ]
+          },
+          {
+            "book": "Betfair",
+            "odds": [
+              2.06,
+              4,
+              3.65
+            ]
+          }
+        ],
+        "odds": [
+          2.06,
+          4,
+          3.65
+        ],
+        "books": [
+          "Betfair",
+          "Betfair",
+          "Betfair"
+        ]
+      },
+      "market": [
+        0.48660672907591057,
+        0.24784502734266378,
+        0.2655482435814255
+      ],
+      "forecasts": {
+        "research": {
+          "p": [
+            0.351532371512691,
+            0.240077007913565,
+            0.408390620573744
+          ],
+          "side": 2,
+          "ev": 0.49062576509416544,
+          "take": true
+        },
+        "blend": {
+          "p": [
+            0.46039022335577134,
+            0.25764746486089757,
+            0.281962311783331
+          ],
+          "side": 1,
+          "ev": 0.030589859443590273,
+          "take": false
+        },
+        "draw": {
+          "p": [
+            0.4748381028182772,
+            0.26603596107232014,
+            0.2591259361094027
+          ],
+          "side": 1,
+          "ev": 0.06414384428928055,
+          "take": true
+        }
+      }
+    }
+  ]
+}

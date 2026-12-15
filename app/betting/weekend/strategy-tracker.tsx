@@ -2,13 +2,19 @@
 
 import {useState} from "react";
 import data from "../../../data/forward-trial.json";
-import {keys,names,summary,actual,net,type Entry,type Trial,type Strategy} from "../../../lib/strategy-trial";
+import comparisonData from "../../../data/forward-best.json";
+import {keys,names,summary,actual,net,type Entry,type Trial,type Strategy,type BestBook,type BestQuote} from "../../../lib/strategy-trial";
 import styles from "./strategy-tracker.module.css";
 
 const trial=data as unknown as Trial;
 const scores=new Map(trial.results.map(r=>[r.id,r]));
 const rounds=Array.from(new Set(trial.entries.map(e=>e.round))).sort((a,b)=>b-a);
-const stats=keys.map(k=>({k,...summary(trial,k)}));
+const comparison=comparisonData as unknown as BestBook;
+const bestTrial={...comparison,results:trial.results};
+const reference=new Map(trial.entries.map(e=>[e.id,e]));
+const totals=(source:Trial)=>keys.map(k=>({k,...summary(source,k)}));
+const benchmarkStats=totals(trial),bestStats=totals(bestTrial);
+const fmtBook=(book:string)=>book==="Betfair"?"Betfair*":book;
 const pct=(n:number)=> (100*n).toFixed(1)+"%";
 const units=(n:number)=> (n>0?"+":"")+n.toFixed(2)+"u";
 const time=(s:string)=>new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/London"}).format(new Date(s));
@@ -18,16 +24,35 @@ const descriptions={
  draw:"Increase the bookmaker’s draw probability by 10% relative to its starting value, then rescale all three probabilities to 100%."
 };
 
+function BookTable({q,side}:{q:BestQuote;side:number}){
+ const ordered=[...q.offers].sort((a,b)=>b.odds[side]-a.odds[side]);
+ return <details className={styles.books}>
+  <summary>Compare all {q.offers.length} bookmakers</summary>
+  <div className="tablewrap"><table aria-label="Captured decimal prices">
+   <thead><tr><th>Bookmaker</th><th>Home</th><th>Draw</th><th>Away</th></tr></thead>
+   <tbody>{ordered.map(row=><tr key={row.book}><td>{fmtBook(row.book)}</td>
+    {row.odds.map((v,i)=><td key={i}>{v===q.odds[i]?<b className={styles.flag}>{v.toFixed(2)}</b>:v.toFixed(2)}</td>)}
+   </tr>)}</tbody>
+  </table></div>
+  <p>Highest prices in bold. For ties we prefer William Hill, then a fixed order with Betfair last. *Betfair terms and any commission are unverified.</p>
+ </details>;
+}
+
 function Match({e,k,now}:{e:Entry;k:Strategy;now:number|null}){
  const r=scores.get(e.id),f=e.forecasts[k],q=e.quote;
+ const panel=q&&"offers" in q?q as BestQuote:null;
+ const ref=reference.get(e.id),original=ref?.forecasts[k];
  const label=[e.home,"Draw",e.away];
+ const book=f&&q?panel?.books[f.side]??q.book:"";
+ const qualifiedOnlyHere=panel&&f?.take&&original&&!original.take;
+ const newPick=panel&&f?.take&&original?.take&&f.side!==original.side;
  const ended=!!r||(now!==null&&now>=Date.parse(e.kickoff));
  const outcome=r? r.hg+"–"+r.ag : ended?"Awaiting result":"";
  const pick=f&&q&&f.take?label[f.side]+" @ "+q.odds[f.side].toFixed(2):f?"Pass":"No entry";
  return <details className={styles.match}>
   <summary>
    <span><b>{e.home} v {e.away}</b><small>{time(e.kickoff)}{outcome&&" · "+outcome}</small></span>
-   <span className={f?.take?styles.flag:styles.quiet}>{pick}</span>
+   <span className={f?.take?styles.flag:styles.quiet}>{pick}{f?.take&&<small>{fmtBook(book)}{qualifiedOnlyHere?" · New qualifier":newPick?" · Pick changed":""}</small>}</span>
    <span>{f?(f.ev>0?"+":"")+pct(f.ev):"—"}</span>
    <span>{!f?.take?"—":r?<b className={actual(r)===f.side?"positive":"negative"}>{units(net(e,k,r))}</b>:ended?"Pending":"Open"}</span>
   </summary>
@@ -35,11 +60,16 @@ function Match({e,k,now}:{e:Entry;k:Strategy;now:number|null}){
    {f&&q&&e.market?<><div className={styles.grid}>
     <b>Outcome</b><b>Home</b><b>Draw</b><b>Away</b>
     <span>Model</span>{f.p.map((p,i)=><span key={i}>{pct(p)}</span>)}
-    <span>Book, fair</span>{e.market.map((p,i)=><span key={i}>{pct(p)}</span>)}
-    <span>Price</span>{q.odds.map((v,i)=><span key={i}>{v.toFixed(2)}</span>)}
+    <span>WH fair</span>{e.market.map((p,i)=><span key={i}>{pct(p)}</span>)}
+    {panel&&ref?.quote&&<><span>WH initial</span>{ref.quote.odds.map((v,i)=><span key={i}>{v.toFixed(2)}</span>)}</>}
+    <span>{panel?"Best price":"Price"}</span>{q.odds.map((v,i)=><span key={i}>{v.toFixed(2)}</span>)}
+    {panel&&<><span>Offered by</span>{panel.books.map((v,i)=><span key={i} className={styles.provider}>{fmtBook(v)}</span>)}</>}
     <span>Est. return</span>{q.odds.map((v,i)=><span key={i}>{pct(f.p[i]*v-1)}</span>)}
     {r&&<><span>Avg close</span>{[0,1,2].map(i=><span key={i}>{r.close?.[i]?.toFixed(2)??"—"}</span>)}</>}
    </div>
+   {panel&&<><BookTable q={panel} side={f.side}/>
+    {ref?.quote&&original&&<p>William Hill at {time(ref.quote.observedAt)} UK · {original.take?label[original.side]+" @ "+ref.quote.odds[original.side].toFixed(2):"Pass"} · Best estimated return {pct(original.ev)}</p>}
+   </>}
    <p><a href={q.source} target="_blank" rel="noreferrer">{q.book} comparison ↗</a> · Read {time(q.observedAt)} UK · Frozen {time(e.recorded)} UK</p>
    {r&&<p>{r.source?<a href={r.source} target="_blank" rel="noreferrer">Football-Data closing averages ↗</a>:"Closing prices unavailable"} · Recorded {time(r.recorded)} UK</p>}
    {!ended&&<a href={"#fixture-"+e.id}>See full fixture review ↓</a>}</>:e.reason}
@@ -61,9 +91,13 @@ function Backtest(){
 }
 
 export default function StrategyTracker({now}:{now:number|null}){
- const [k,setK]=useState<Strategy>("research"),[round,setRound]=useState(rounds[0]);
+ const [k,setK]=useState<Strategy>("blend"),[round,setRound]=useState(rounds[0]);
  const [history,setHistory]=useState(false),[only,setOnly]=useState(false);
- const rows=trial.entries.filter(e=>e.round===round);
+ const [best,setBest]=useState(true);
+ const stats=best?bestStats:benchmarkStats;
+ const rows=(best?bestTrial:trial).entries.filter(e=>e.round===round);
+ const baseline=trial.entries.filter(e=>e.round===round&&e.forecasts[k]?.take).length;
+ const count=new Set(comparison.entries.filter(e=>e.round===round).flatMap(e=>e.quote?.offers.map(o=>o.book)??[])).size;
  const qualified=rows.filter(e=>e.forecasts[k]?.take);
  const visible=only?qualified:rows;
  const s=stats.find(x=>x.k===k)!;
@@ -72,6 +106,13 @@ export default function StrategyTracker({now}:{now:number|null}){
    <div className={styles.tabs}><button aria-pressed={!history} onClick={()=>setHistory(false)}>From GW16</button><button aria-pressed={history} onClick={()=>setHistory(true)}>Backtest</button></div>
   </div>
   {history?<Backtest/>:<>
+   <div className={styles.compare}>
+    <div className={styles.tabs} role="group" aria-label="Price comparison">
+     <button aria-pressed={best} onClick={()=>setBest(true)}>Best prices</button>
+     <button aria-pressed={!best} onClick={()=>setBest(false)}>William Hill</button>
+    </div>
+    <span>{best?count+" bookmakers in GW"+round+" · before fees":"Original William Hill prices"}</span>
+   </div>
    <div className={styles.options}>{stats.map(x=><button key={x.k} aria-pressed={k===x.k} onClick={()=>setK(x.k)}>
     <b>{names[x.k]}</b><strong>{x.bets?units(x.profit):"—"}</strong>
     <small>{x.pending} open · {x.bets} settled · {x.roi===null?"ROI pending":pct(x.roi)+" ROI"}</small>
@@ -79,19 +120,22 @@ export default function StrategyTracker({now}:{now:number|null}){
    <p>{descriptions[k]} Each strategy simulates one unit on the highest estimated return of at least 5% per match. These trials run separately from reviewed paper bets.</p>
    <details className={styles.info}><summary>{s.scored? s.wins+" wins from "+s.bets+" settled bets · "+s.scored+" forecasts scored":"No settled results yet"} · Scoring and rules</summary>
     <p>Season totals include every tracked round from GW16. A pass carries no stake. ROI uses settled stakes only. Estimated return is model probability × decimal price − 1. A large estimate can reflect model error.</p>
-    <p>Both clubs need at least four matches at the relevant venue. Each snapshot uses one William Hill comparison, frozen before kick-off. Prices may change. Unavailable quotes are skipped. Results and average closing odds are added during the weekly refresh.</p>
+    <p>Both clubs need at least four matches at the relevant venue. The model probabilities stay fixed when switching prices. The market reference for both views is the original William Hill snapshot without the margin.</p>
+    <p>Best prices uses the highest named price for each result from one pre-match comparison, then picks one outcome per fixture and strategy. At least two bookmakers are required. The GW16 comparison was collected after the original prices. Future weeks use a single capture. Missing prices are skipped.</p>
+    <p>Views are scored separately. A win returns the saved price minus one unit, before fees. Losses cost one unit. Average closing odds are for comparison only. Results are updated weekly.</p>
     <p>Brier score across all priced, completed fixtures, including passes. Lower is better.</p>
-    <b>{names[k]} {s.brier?.toFixed(5)??"—"} · Matched bookmaker {s.market?.toFixed(5)??"—"} · {s.scored} matches</b>
+    <b>{names[k]} {s.brier?.toFixed(5)??"—"} · William Hill {s.market?.toFixed(5)??"—"} · {s.scored} matches</b>
    </details>
    <div className={styles.tools}>
     <select aria-label="Strategy gameweek" value={round} onChange={e=>setRound(Number(e.target.value))}>{rounds.map(n=><option value={n} key={n}>GW{n}</option>)}</select>
     <strong aria-live="polite">{qualified.length} qualifying · {rows.filter(e=>e.forecasts[k]).length}/{rows.length} priced</strong>
     <label><input type="checkbox" checked={only} onChange={e=>setOnly(e.target.checked)}/> Qualifying only</label>
    </div>
+   {best&&<div className={styles.note}><strong>{qualified.length} qualify at best prices · {baseline} at William Hill</strong><span>* Betfair prices exclude any commission. Availability and terms may change.</span></div>}
    <div className={styles.labels}><span>Fixture · UK time</span><span>Simulated pick</span><span>Best est. return</span><span>Net</span></div>
-   {visible.map(e=><Match key={k+e.id} e={e} k={k} now={now}/>)}
+   {visible.map(e=><Match key={String(best)+k+e.id} e={e} k={k} now={now}/>)}
    {!visible.length&&<p>No qualifying entries for this strategy and round.</p>}
-   <small>Expand a fixture for all three probabilities, prices and timestamps. Prices are comparisons and may be unavailable to bet.</small>
+   <small>Expand a fixture to see prices, probabilities, sources and UK capture times. These are saved comparisons. Live prices may differ.</small>
   </>}
  </section>;
 }

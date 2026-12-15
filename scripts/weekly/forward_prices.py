@@ -1,7 +1,7 @@
 """Optional UK 1X2 prices for prospective simulations. No database or ledger writes.
 
-Use one bookmaker throughout. observedAt is when a public comparison was read,
-not a guarantee of execution or the bookmaker's last change time.
+William Hill anchors the model. Each comparison set uses one match-page read.
+observedAt is the retrieval time. Execution and bookmaker terms are unverified.
 """
 import datetime as dt
 import hashlib
@@ -12,6 +12,9 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 from zoneinfo import ZoneInfo
 
 BOOK = 'William Hill'
+# Stable order for equal prices. Keep Betfair last because commission may apply.
+BOOKS = (BOOK, '888sport', 'Betway', 'Coral', 'Grosvenor Sport', 'Ladbrokes',
+         'LiveScore Bet', 'Paddy Power', 'Sky Bet', 'Unibet', 'Virgin Bet', 'Betfair')
 COUPON = 'https://www.football-data.co.uk/fixtures.csv'
 BASE = 'https://www.oddsderby.co.uk/odds/match/'
 SLUGS = {
@@ -101,7 +104,19 @@ class _MatchPage(HTMLParser):
                 self.table = None
 
 
-def parse_match(html, home, away, kickoff):
+def _current_odds(row):
+    if len(row) != 4:
+        raise ValueError('Incomplete 1X2 row')
+    values = []
+    for cell in row[1:]:
+        quote = re.fullmatch(r'[0-9]+[.][0-9]+→([0-9]+[.][0-9]+)(?:nochange|[▲▼][0-9]+(?:[.][0-9]+)?%)?', cell)
+        if not quote:
+            raise ValueError('Unexpected price format')
+        values.append(quote[1])
+    return _validate(values)
+
+
+def parse_offers(html, home, away, kickoff):
     page = _MatchPage()
     page.feed(html)
     page.close()
@@ -114,17 +129,26 @@ def parse_match(html, home, away, kickoff):
     # The first table displays rounded fractions. Only use the movement table's
     # decimal right-hand prices, never opening values or the aggregate best row.
     header = ['bookmaker'] + [_clean(label + ' opened → now') for label in (h, 'Draw', a)]
-    matches = [row for table in page.tables if table and table[0] == header
-               for row in table[1:] if len(row) == 4 and row[0] == _clean(BOOK)]
-    if len(matches) != 1:
-        raise ValueError('Missing or ambiguous 1X2 row')
-    values = []
-    for cell in matches[0][1:]:
-        quote = re.fullmatch(r'[0-9]+[.][0-9]+→([0-9]+[.][0-9]+)(?:nochange|[▲▼][0-9.]+%)?', cell)
-        if not quote:
-            raise ValueError('Unexpected price format')
-        values.append(quote[1])
-    return _validate(values)
+    tables = [table for table in page.tables if table and table[0] == header]
+    if len(tables) != 1:
+        raise ValueError('Missing or ambiguous 1X2 table')
+    by_book = {}
+    for book in BOOKS:
+        matches = [r for r in tables[0][1:] if r and r[0] == _clean(book)]
+        # Any duplicate disqualifies this bookmaker, even if one row looks valid.
+        if len(matches) != 1:
+            continue
+        try:
+            by_book[book] = _current_odds(matches[0])
+        except ValueError:
+            continue
+    if BOOK not in by_book:
+        raise ValueError('Missing or ambiguous William Hill benchmark')
+    return by_book
+
+
+def parse_match(html, home, away, kickoff):
+    return parse_offers(html, home, away, kickoff)[BOOK]
 
 
 class _NoRedirect(HTTPRedirectHandler):
@@ -170,22 +194,29 @@ def collect_forward_prices(upcomingrows, prices, evidence, gaps):
             if fixture['season'] != '2026/27' or kickoff <= _now():
                 continue
             try:
-                fallback = _coupon(prices, evidence, home, away, kickoff)
-            except (KeyError, TypeError, ValueError):
-                fallback = None
-            if fallback:
-                odds, observed = fallback
-                url = COUPON
-            else:
                 url = BASE + f'{SLUGS[home]}-vs-{SLUGS[away]}-{kickoff.date()}'
                 raw = _page(url)
                 observed = _now().isoformat()
                 evidence.append({'url':url, 'fetched_at':observed,
                                  'sha256':hashlib.sha256(raw).hexdigest(), 'bytes':len(raw)})
-                odds = parse_match(raw.decode('utf-8'), home, away, kickoff)
+                by_book = parse_offers(raw.decode('utf-8'), home, away, kickoff)
+            except Exception:
+                # Never combine a separate coupon with comparison-page offers.
+                fallback = _coupon(prices, evidence, home, away, kickoff)
+                if not fallback:
+                    raise
+                odds, observed = fallback
+                url = COUPON
+                by_book = {BOOK: odds}
             if _time(observed) < kickoff and _now() < kickoff:
+                offers = [{'book':book, 'odds':values, 'source':url, 'observedAt':observed,
+                           **({'termsUnverified':True} if book == 'Betfair' else {})}
+                          for book, values in by_book.items()]
+                if len(offers) == 1:
+                    gaps.append(f'{home} v {away}: only {BOOK} available for comparison')
                 result.append({'home':home, 'away':away, 'kickoff_time':fixture['kickoff_time'],
-                               'odds':odds, 'book':BOOK, 'source':url, 'observedAt':observed})
+                               'odds':by_book[BOOK], 'book':BOOK, 'source':url, 'observedAt':observed,
+                               'offers':offers})
         except Exception as exc:
             gaps.append(f'{home} v {away}: optional {BOOK} comparison unavailable ({type(exc).__name__})')
     return result

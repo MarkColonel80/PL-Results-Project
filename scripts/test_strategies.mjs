@@ -56,3 +56,39 @@ assert.deepEqual(refreshTrial(settled.trial,settled.state,done,archive,later).tr
 assert.equal(refreshTrial(trial,seed,{...done,imports:p.imports},archive,later).state.paused,true);
 for(const k of keys)assert.ok(settled.metrics[k].market>=0);
 console.log("Strategy captures, price checks, history minimum, settlements, timing and replay passed.");
+
+// Test the independent price comparison and a hypothetical settlement.
+import {appendPrices} from "../lib/strategy-trial.ts";
+const comparison=read("forward-best");
+assert.equal(comparison.entries.length,t.entries.length);
+for(const b of comparison.entries){
+ const ref=t.entries.find(x=>x.id===b.id);
+ assert.ok(ref&&b.home===ref.home&&b.away===ref.away&&b.kickoff===ref.kickoff);
+ assert.ok(Date.parse(b.recorded)<Date.parse(b.kickoff));
+ assert.deepEqual(b.market,ref.market);
+ if(!b.quote){assert.deepEqual(b.forecasts,{});continue}
+ assert.ok(Date.parse(b.quote.observedAt)<=Date.parse(b.recorded));
+ assert.ok(b.quote.offers.length>1);
+ for(const [i,book] of b.quote.books.entries()){
+  assert.equal(b.quote.odds[i],Math.max(...b.quote.offers.map(o=>o.odds[i])));
+  assert.equal(b.quote.offers.find(x=>x.book===book).odds[i],b.quote.odds[i]);
+ }
+ for(const k of keys)if(ref.forecasts[k])assert.deepEqual(b.forecasts[k],decide(ref.forecasts[k].p,b.quote.odds));
+}
+const gw16=comparison.entries.filter(x=>x.round===16);
+assert.deepEqual(keys.map(k=>gw16.filter(e=>e.forecasts[k]?.take).length),[8,2,5]);
+const offers=[q,{...q,book:"Coral",odds:[1.91,3.75,3.8]},{...q,book:"Betfair",odds:[1.88,3.85,3.8]}];
+const append=(lines,when=at)=>appendPrices(empty,[e],[{...q,offers:lines}],when);
+const rec=append(offers);
+assert.deepEqual(rec.entries[0].quote.books,["William Hill","Betfair","Coral"]);
+assert.deepEqual(rec.entries[0].quote.odds,[1.91,3.85,3.8]);
+assert.equal(summary({...rec,results:settled.trial.results},"research").profit,2.8);
+assert.equal(settled.metrics.research.profit,2.5);
+assert.deepEqual(appendPrices(rec,[e],[],at),rec);
+assert.equal(append([q]).entries[0].quote,null);
+assert.equal(append([q,offers[1],offers[1]]).entries[0].quote,null);
+assert.equal(append([q,{...offers[1],observedAt:kickoff}]).entries[0].quote,null);
+assert.equal(append([q,{...offers[1],source:"https://example.com/"}]).entries[0].quote,null);
+assert.equal(append([q,{...offers[1],odds:[0,1,100]}]).entries[0].quote,null);
+assert.equal(append(offers,kickoff).entries.length,0);
+console.log("Matched price snapshots, ties, returns, one pick per match, snapshots and settlement checks passed.");
