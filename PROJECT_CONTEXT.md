@@ -1,6 +1,10 @@
 # PL Results Project — Persistent Project Context
 
-_Last updated: 2026-12-09_
+_Last updated: 2026-12-15_
+
+## Prospective strategy tracker from GW16
+
+At Mark’s request the weekend dashboard now compares three separate simulations. Read [tracking rules](STRATEGY_TRACKER.md) before editing the trial. The existing weekend model, reviewed paper ledger and its checks are unchanged. Historical replays remain separate from the new trial. The season’s existing Tuesday job collects prices, updates form, records simulations and settles them. Keep the same schedule. No automatic real bets or promotion into the reviewed ledger.
 
 This file is the durable handoff/source of truth for continuing the project across ChatGPT conversations. At the start of a new project chat, read this file first, then verify live state in GitHub/Supabase/Vercel before making changes.
 

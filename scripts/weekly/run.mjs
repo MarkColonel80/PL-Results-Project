@@ -2,17 +2,18 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {execFileSync} from "node:child_process";
 import {hash,broker,boundedFetch} from "./common.mjs";
+import {refreshTrial} from "./strategies.mjs";
 import {review,futureArchive} from "./review.mjs";
 import {ledgerPrefixUnchanged} from "../../lib/weekend-paper.ts";
 const dir="work/weekly";fs.mkdirSync(dir,{recursive:true});
 const read=p=>JSON.parse(fs.readFileSync(p,"utf8"));const write=(p,x)=>fs.writeFileSync(p,JSON.stringify(x,null,2)+"\n");
 const dispatch=read("data/weekly-dispatch.json"),key=dispatch.date;
-assert.match(key,/^2026-\d{2}-\d{2}$/);assert.equal(dispatch.automation_id,"6ad7a14d306c8190b719bd87b6f73e7d");
+assert.match(key,/^(?:2026-(?:0[89]|1[012])|2027-0[1-6])-\d{2}$/);assert.equal(dispatch.automation_id,"6ad7a14d306c8190b719bd87b6f73e7d");
 assert.ok(Math.abs(Date.now()-Date.parse(key+"T09:00:00Z"))<14*86400000,"Dispatch too old");
 const gh="https://api.github.com/repos/MarkColonel80/PL-Results-Project";
 async function github(path,method="GET",body){return(await boundedFetch(gh+path,{method,headers:{Authorization:"Bearer "+process.env.GH_TOKEN,Accept:"application/vnd.github+json","Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})})).json();}
 const receipt=async(stage,value)=>{write(dir+"/"+stage+".json",value);await broker("receipt",key,{stage,value});};
-function tests(){execFileSync("python3",["scripts/weekly/test_sources.py"],{stdio:"inherit",timeout:30000});for(const f of ["test_weekend_paper","test_weekend_news","test_weekend_rounds","test_weekend_score","test_weekend_review","test_betting_value","test_weekly_worker"])execFileSync("node",["--experimental-strip-types","scripts/"+f+".mjs"],{stdio:"inherit",timeout:60000});}
+function tests(){execFileSync("python3",["scripts/weekly/test_forward_prices.py"],{stdio:"inherit",timeout:30000});execFileSync("python3",["scripts/weekly/test_sources.py"],{stdio:"inherit",timeout:30000});for(const f of ["test_strategies","test_weekend_paper","test_weekend_news","test_weekend_rounds","test_weekend_score","test_weekend_review","test_betting_value","test_weekly_worker"])execFileSync("node",["--experimental-strip-types","scripts/"+f+".mjs"],{stdio:"inherit",timeout:60000});}
 let begun=false;
 try{
  const start=await broker("begin",key);begun=true;
@@ -69,10 +70,14 @@ try{
  const archive="data/weekend-"+first+"-"+key+"-snapshots.json";
  assert.ok(!fs.existsSync(archive),"Immutable dated archive already exists; reconcile publication before retry");
  write(archive,future.archive);
+ const tracking=refreshTrial(read("data/forward-trial.json"),read("data/forward-form.json"),prepared,future.archive);
+ write("data/forward-trial.json",tracking.trial);
+ fs.writeFileSync("data/forward-form.json",JSON.stringify(tracking.state)+"\n");
+ prepared.coverage_gaps.push(...tracking.gaps);
  const report="WEEKEND_REVIEW_"+key+".md";
  const metrics=frozenReview.all;
  write("data/weekend-forecast-scorecard.json",{as_of:key,season:"2026/27",rounds:[...new Set(frozenReview.rows.map(r=>r.gameweek))].sort((a,b)=>a-b),eligible:frozenReview.rows.filter(r=>r.eligible).length,published:frozenReview.rows.length,definitions:"Mean unscaled three-outcome Brier and natural-log loss; lower is better. Frozen pre-match forecasts only.",...metrics,source:"https://github.com/MarkColonel80/PL-Results-Project/blob/main/"+report});
- const lines=["# Weekly review — "+key,"","All fixtures in official GW"+prepared.reviewed_gameweek+" have been verified complete. Frozen forecasts and recorded paper decisions were reviewed before imports.","",...prepared.completed.map(m=>"- "+m.home_team+" "+m.home_score+"–"+m.away_score+" "+m.away_team),"","## Scorecard","",JSON.stringify({round:frozenReview.round,cumulative:frozenReview.all,paper:frozenReview.paper},null,2),"","## Next official round","",...future.archive.fixtures.map(f=>"- "+f.kickoff_time+" — "+f.home_team+" v "+f.away_team),"","## Coverage gaps","",...prepared.coverage_gaps.map(s=>"- "+s),"","No model, selection, staking or eligibility rules changed. New entries are provisional watches with no stake. Existing decisions and settlements remain append-only.",""];
+ const lines=["# Weekly review — "+key,"","All fixtures in official GW"+prepared.reviewed_gameweek+" have been verified complete. Frozen forecasts and recorded paper decisions were reviewed before imports.","",...prepared.completed.map(m=>"- "+m.home_team+" "+m.home_score+"–"+m.away_score+" "+m.away_team),"","## Scorecard","",JSON.stringify({round:frozenReview.round,cumulative:frozenReview.all,paper:frozenReview.paper},null,2),"","## Next official round","",...future.archive.fixtures.map(f=>"- "+f.kickoff_time+" — "+f.home_team+" v "+f.away_team),"","## Separate strategy simulations","",JSON.stringify(tracking.metrics,null,2),"","## Coverage gaps","",...prepared.coverage_gaps.map(s=>"- "+s),"","No model, selection, staking or eligibility rules changed. New entries are provisional watches with no stake. Existing decisions and settlements remain append-only.",""];
  fs.writeFileSync(report,lines.join("\n"));
  fs.writeFileSync("DATA_REFRESH_"+key+".md","# Cloud refresh — "+key+"\n\n"+JSON.stringify({reviewedRound:prepared.reviewed_gameweek,imports:Object.fromEntries(Object.entries(prepared.imports).map(([k,v])=>[k,v.length])),coverage_gaps:prepared.coverage_gaps,run:"https://github.com/MarkColonel80/PL-Results-Project/actions/runs/"+process.env.GITHUB_RUN_ID},null,2)+"\n\nProduction verification is recorded in the durable run receipts; publication is not success until that probe passes.\n");
  write(checkpointPath,{date:key,stage:"validated_for_publication",reviewed_round:prepared.reviewed_gameweek,next_round:prepared.next_gameweek,archive,run_id:process.env.GITHUB_RUN_ID,history:"protected by database worker guard",model_rules_changed:false});
@@ -81,7 +86,7 @@ try{
  await receipt("validated",{archive,ledgerPrefixUnchanged:true,tests:true,build:true});
  const expected=process.env.GITHUB_SHA;const head=await github("/git/ref/heads/main");assert.equal(head.object.sha,expected,"Main changed; reconcile before publication");
  const commit=await github("/git/commits/"+expected);
- const paths=["data/weekend-paper-ledger.json","data/weekend-forecast-scorecard.json",archive,report,"DATA_REFRESH_"+key+".md",checkpointPath,"PROJECT_CONTEXT.md"];
+ const paths=["data/forward-trial.json","data/forward-form.json","data/weekend-paper-ledger.json","data/weekend-forecast-scorecard.json",archive,report,"DATA_REFRESH_"+key+".md",checkpointPath,"PROJECT_CONTEXT.md"];
  const tree=await github("/git/trees","POST",{base_tree:commit.tree.sha,tree:paths.map(path=>({path,mode:"100644",type:"blob",content:fs.readFileSync(path,"utf8")}))});
  const saved=await github("/git/commits","POST",{message:"Complete Tuesday PL review and future refresh "+key,tree:tree.sha,parents:[expected]});
  assert.equal((await github("/git/ref/heads/main")).object.sha,expected,"Main advanced during build");

@@ -1,0 +1,191 @@
+"""Optional UK 1X2 prices for prospective simulations. No database or ledger writes.
+
+Use one bookmaker throughout. observedAt is when a public comparison was read,
+not a guarantee of execution or the bookmaker's last change time.
+"""
+import datetime as dt
+import hashlib
+from html.parser import HTMLParser
+import math
+import re
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from zoneinfo import ZoneInfo
+
+BOOK = 'William Hill'
+COUPON = 'https://www.football-data.co.uk/fixtures.csv'
+BASE = 'https://www.oddsderby.co.uk/odds/match/'
+SLUGS = {
+    'Arsenal':'arsenal-fc', 'Aston Villa':'aston-villa', 'AFC Bournemouth':'afc-bournemouth',
+    'Brentford':'brentford-fc', 'Brighton & Hove Albion':'brighton-and-hove-albion',
+    'Chelsea':'chelsea-fc', 'Coventry City':'coventry-city', 'Crystal Palace':'crystal-palace',
+    'Everton':'everton-fc', 'Fulham':'fulham-fc', 'Hull City':'hull-city', 'Ipswich Town':'ipswich-town',
+    'Leeds United':'leeds-united', 'Liverpool':'liverpool-fc', 'Manchester City':'manchester-city',
+    'Manchester United':'manchester-united', 'Newcastle United':'newcastle-united',
+    'Nottingham Forest':'nottingham-forest', 'Sunderland':'sunderland-afc',
+    'Tottenham Hotspur':'tottenham-hotspur',
+}
+LABELS = {'AFC Bournemouth':'Bournemouth', 'Brighton & Hove Albion':'Brighton'}
+CSV_LABELS = {**LABELS, 'Manchester United':'Man United', 'Manchester City':'Man City',
+              'Tottenham Hotspur':'Tottenham', 'Newcastle United':'Newcastle',
+              'Nottingham Forest':"Nott'm Forest", 'Leeds United':'Leeds',
+              'Hull City':'Hull', 'Ipswich Town':'Ipswich', 'Coventry City':'Coventry'}
+
+
+def _now():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def _time(value):
+    d = dt.datetime.fromisoformat(value.replace('Z', '+00:00'))
+    if d.tzinfo is None:
+        raise ValueError('Missing timezone')
+    return d.astimezone(dt.timezone.utc)
+
+
+def _validate(values):
+    odds = [float(x) for x in values]
+    if len(odds) != 3 or not all(math.isfinite(x) and 1 < x <= 500 for x in odds):
+        raise ValueError('Invalid odds')
+    if not 1 <= sum(1/x for x in odds) <= 1.25:
+        raise ValueError('Invalid book margin')
+    return odds
+
+
+def _clean(s):
+    return ''.join(s.split()).casefold()
+
+
+class _MatchPage(HTMLParser):
+    """Extract visible headings and table cells, ignoring application scripts."""
+    def __init__(self):
+        super().__init__()
+        self.text, self.titles, self.tables = [], [], []
+        self.title, self.cell, self.row, self.table = None, None, None, None
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script', 'style', 'svg', 'template'):
+            self.skip += 1
+        if self.skip:
+            return
+        if tag == 'h1':
+            self.title = []
+        elif tag == 'table':
+            self.table = []
+        elif tag == 'tr':
+            self.row = []
+        elif tag in ('td', 'th'):
+            self.cell = []
+
+    def handle_data(self, data):
+        if not self.skip:
+            for part in (self.text, self.title, self.cell):
+                if part is not None:
+                    part.append(data)
+
+    def handle_endtag(self, tag):
+        if tag in ('script', 'style', 'svg', 'template'):
+            self.skip = max(0, self.skip-1)
+        elif not self.skip:
+            if tag == 'h1' and self.title is not None:
+                self.titles.append(_clean(''.join(self.title)))
+                self.title = None
+            elif tag in ('td', 'th') and self.row is not None and self.cell is not None:
+                self.row.append(_clean(''.join(self.cell)))
+                self.cell = None
+            elif tag == 'tr' and self.table is not None and self.row is not None:
+                self.table.append(self.row)
+                self.row = None
+            elif tag == 'table' and self.table is not None:
+                self.tables.append(self.table)
+                self.table = None
+
+
+def parse_match(html, home, away, kickoff):
+    page = _MatchPage()
+    page.feed(html)
+    page.close()
+    h, a = (LABELS.get(t, t) for t in (home, away))
+    text = _clean(''.join(page.text))
+    when = kickoff.strftime('%a ') + str(kickoff.day) + kickoff.strftime(' %b %H:%M UTC')
+    if (page.titles != [_clean(f'{h} vs {a} odds')] or 'premierleague' not in text
+            or _clean(when) not in text.replace(kickoff.strftime('%a0').lower(), kickoff.strftime('%a').lower())):
+        raise ValueError('Fixture mismatch')
+    # The first table displays rounded fractions. Only use the movement table's
+    # decimal right-hand prices, never opening values or the aggregate best row.
+    header = ['bookmaker'] + [_clean(label + ' opened → now') for label in (h, 'Draw', a)]
+    matches = [row for table in page.tables if table and table[0] == header
+               for row in table[1:] if len(row) == 4 and row[0] == _clean(BOOK)]
+    if len(matches) != 1:
+        raise ValueError('Missing or ambiguous 1X2 row')
+    values = []
+    for cell in matches[0][1:]:
+        quote = re.fullmatch(r'[0-9]+[.][0-9]+→([0-9]+[.][0-9]+)(?:nochange|[▲▼][0-9.]+%)?', cell)
+        if not quote:
+            raise ValueError('Unexpected price format')
+        values.append(quote[1])
+    return _validate(values)
+
+
+class _NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def _page(url):
+    req = Request(url, headers={'User-Agent':'PL-Results-Project weekly research/1.0',
+                                'Accept':'text/html'})
+    with build_opener(_NoRedirect).open(req, timeout=6) as response:
+        if response.status != 200 or response.headers.get_content_type() != 'text/html':
+            raise ValueError('Unexpected response')
+        raw = response.read(2_000_000)
+    if len(raw) >= 2_000_000:
+        raise ValueError('Oversize page')
+    return raw
+
+
+def _coupon(prices, evidence, home, away, kickoff):
+    # Weekend CSV generally appears only on Fridays. Never treat Avg or Max
+    # as a single bookmaker, or timestamp an old retrieval as a new one.
+    local = kickoff.astimezone(ZoneInfo('Europe/London'))
+    matches = [r for r in prices if r.get('Div') == 'E0'
+               and r.get('Date') == local.strftime('%d/%m/%Y') and r.get('Time') == local.strftime('%H:%M')
+               and r.get('HomeTeam') == CSV_LABELS.get(home, home)
+               and r.get('AwayTeam') == CSV_LABELS.get(away, away)]
+    stamps = [e['fetched_at'] for e in evidence if e['url'] == COUPON]
+    if len(matches) != 1 or len(stamps) != 1:
+        return None
+    if not dt.timedelta(0) <= _now()-_time(stamps[0]) < dt.timedelta(minutes=15):
+        return None
+    return _validate([matches[0]['WH'+side] for side in 'HDA']), stamps[0]
+
+
+def collect_forward_prices(upcomingrows, prices, evidence, gaps):
+    """Keep missing quotes absent, with bounded reads and per-fixture failure isolation."""
+    result = []
+    for fixture in upcomingrows[:20]:
+        home, away = fixture['home_team'], fixture['away_team']
+        try:
+            kickoff = _time(fixture['kickoff_time'])
+            if fixture['season'] != '2026/27' or kickoff <= _now():
+                continue
+            try:
+                fallback = _coupon(prices, evidence, home, away, kickoff)
+            except (KeyError, TypeError, ValueError):
+                fallback = None
+            if fallback:
+                odds, observed = fallback
+                url = COUPON
+            else:
+                url = BASE + f'{SLUGS[home]}-vs-{SLUGS[away]}-{kickoff.date()}'
+                raw = _page(url)
+                observed = _now().isoformat()
+                evidence.append({'url':url, 'fetched_at':observed,
+                                 'sha256':hashlib.sha256(raw).hexdigest(), 'bytes':len(raw)})
+                odds = parse_match(raw.decode('utf-8'), home, away, kickoff)
+            if _time(observed) < kickoff and _now() < kickoff:
+                result.append({'home':home, 'away':away, 'kickoff_time':fixture['kickoff_time'],
+                               'odds':odds, 'book':BOOK, 'source':url, 'observedAt':observed})
+        except Exception as exc:
+            gaps.append(f'{home} v {away}: optional {BOOK} comparison unavailable ({type(exc).__name__})')
+    return result

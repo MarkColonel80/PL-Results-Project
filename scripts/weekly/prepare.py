@@ -219,6 +219,10 @@ def main():
   upcomingrows.append(row)
  gaps.extend(['Official club press conferences and confirmed XIs pending; FPL flags can lag announcements.','Understat/Transfermarkt historical mapping backlogs not changed by weekly worker; unresolved identities remain excluded.','European public schedules require official club/UEFA confirmation before any paper selection.'])
  result={'checked_at':stamp(),'reviewed_gameweek':gw,'next_gameweek':nextgw,'completed':[{'official_fixture_id':f['id'],'gameweek':f['event'],'match_id':match_id(teams[f['team_h']],teams[f['team_a']]),'home_team':teams[f['team_h']],'away_team':teams[f['team_a']],'kickoff_time':f['kickoff_time'],'home_score':f['team_h_score'],'away_score':f['team_a_score'],'finished':True} for f in finished],'imports':rows,'upcoming':upcomingrows,'evidence':evidence,'coverage_gaps':gaps}
+ # Trial prices have no write path into reviewed paper decisions or market averages.
+ from forward_prices import collect_forward_prices
+ result['forward_prices']=collect_forward_prices(upcomingrows,prices,evidence,gaps)
+ result['checked_at']=stamp()
  (OUT/'prepared.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
  print(json.dumps({'completedRound':gw,'nextRound':nextgw,'imports':{t:len(r) for t,r in rows.items()},'gaps':len(gaps)}))
 if __name__=='__main__':main()

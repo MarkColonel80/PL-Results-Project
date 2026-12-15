@@ -23,7 +23,7 @@ begin
  'fixtures',(select coalesce(jsonb_agg(to_jsonb(f)||jsonb_build_object('snapshot',to_jsonb(s))),'[]') from public.betting_manual_fixtures f left join public.betting_manual_weekend_snapshot s using(fixture_id) where f.season='2026/27'),
  'counts',(select jsonb_object_agg(q.t,q.n) from (select 'matches' t,count(*) n from public.matches where season='2026/27' union all select 'pms',count(*) from public.player_match_stats where season='2026/27' union all select 'fpl',count(*) from public.fpl_player_match_stats where season='2026/27')q));
  end if;
- if p_key !~ '^2026-[0-9]{2}-[0-9]{2}$' or abs(current_date-p_key::date)>14 then raise exception 'Dispatch outside approved season/date window'; end if;
+ if p_key !~ '^(2026-(0[89]|1[012])|2027-0[1-6])-[0-9]{2}$' or abs(current_date-p_key::date)>14 then raise exception 'Dispatch outside approved season/date window'; end if;
  perform pg_advisory_xact_lock(1346031407);
  select * into rr from pl_weekly_private.runs where run_key=p_key for update;
  if p_op='begin' then
