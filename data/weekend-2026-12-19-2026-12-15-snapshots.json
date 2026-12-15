@@ -1,0 +1,1070 @@
+{
+  "checked_at": "2026-12-15T12:23:49.575Z",
+  "season": "2026/27",
+  "gameweek": 16,
+  "fixtures": [
+    {
+      "notes": "Official FPL fixture 153; verified permanent fixture identity.\nWEEKEND_NEWS_JSON:{\"away\": \"Jaouen: Hamstring injury - Unknown return date; Livramento: Hamstring injury - Unknown return date; A.Murphy: Has joined FC Kaiserslautern on loan for the rest of the season; Elanga: Illness - 75% chance of playing; Willock: Illness - 75% chance of playing; Woltemade: Has joined Juventus on loan for the rest of the season; Neave: Has joined Wolves on loan for the rest of the season; Shahar: has joined Arouca on loan for the rest of the seaon.\", \"home\": \"Collins: Knee injury - Expected back 19 Dec; Ajer: Illness - 75% chance of playing; Henry: Hip injury - Unknown return date; Hickey: Hamstring injury - Expected back 19 Dec; Schuster: Knock - Unknown return date; Yarmoliuk: Concussion - 75% chance of playing; Furo: Foot injury - 25% chance of playing; Wilson: Ankle injury - Expected back 19 Dec\", \"teams\": \"Tuesday provisional review. Confirmed XIs, executable named-bookmaker quote and latest club press conferences remain pending.\", \"sources\": [{\"url\": \"https://fantasy.premierleague.com/api/bootstrap-static/\", \"label\": \"Official FPL availability\"}, {\"url\": \"https://fantasy.premierleague.com/api/fixtures/\", \"label\": \"Official FPL fixtures\"}], \"schedule\": \"No midweek fixture identified in fetched public schedules; absence is not confirmed clearance.. Recheck minutes, injuries and rotation after Europe. No probability adjustment.\", \"checkedAt\": \"2026-12-15T12:22:45.376696+00:00\", \"availability\": [\"Brentford — Collins: Knee injury - Expected back 19 Dec; Ajer: Illness - 75% chance of playing; Henry: Hip injury - Unknown return date; Hickey: Hamstring injury - Expected back 19 Dec; Schuster: Knock - Unknown return date; Yarmoliuk: Concussion - 75% chance of playing; Furo: Foot injury - 25% chance of playing; Wilson: Ankle injury - Expected back 19 Dec\", \"Newcastle United — Jaouen: Hamstring injury - Unknown return date; Livramento: Hamstring injury - Unknown return date; A.Murphy: Has joined FC Kaiserslautern on loan for the rest of the season; Elanga: Illness - 75% chance of playing; Willock: Illness - 75% chance of playing; Woltemade: Has joined Juventus on loan for the rest of the season; Neave: Has joined Wolves on loan for the rest of the season; Shahar: has joined Arouca on loan for the rest of the seaon.\"]}",
+      "season": "2026/27",
+      "snapshot": {
+        "away_n8": 8,
+        "home_n8": 8,
+        "away_n30": 30,
+        "home_n30": 30,
+        "away_vga8": 1.375,
+        "away_vgf8": 1.375,
+        "away_vn18": 18,
+        "home_vga8": 0.625,
+        "home_vgf8": 2,
+        "home_vn18": 18,
+        "away_ppg30": 1.2666666666666666,
+        "away_vppg8": 1.625,
+        "away_vxga8": 1.5452466177055613,
+        "away_vxgf8": 1.0659634159343316,
+        "fixture_id": 141,
+        "home_ppg30": 1.5,
+        "home_vppg8": 1.875,
+        "home_vxga8": 1.4441556408721954,
+        "home_vxgf8": 1.9473438869556412,
+        "away_vppg18": 1.3333333333333333,
+        "away_vxga18": 1.444026274535805,
+        "away_vxgf18": 1.1967837404152586,
+        "home_vppg18": 1.5,
+        "home_vxga18": 1.273152507054309,
+        "home_vxgf18": 1.9714139497580627,
+        "calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "league_away_xg": 1.3523646712979533,
+        "league_home_xg": 1.6372801069012959,
+        "away_vga8_capped": 1.120575637370348,
+        "away_vgf8_capped": 1.2637234119791538,
+        "home_vga8_capped": 0.625,
+        "home_vgf8_capped": 1.87625,
+        "league_away_goals": 1.2619047619047619,
+        "league_home_goals": 1.5071428571428571,
+        "candidate_away_n10": 10,
+        "candidate_away_n24": 24,
+        "candidate_home_n10": 10,
+        "candidate_home_n24": 24,
+        "candidate_away_prob": 0.251689974282637,
+        "candidate_draw_prob": 0.255900506326238,
+        "candidate_home_prob": 0.492409519391125,
+        "candidate_away_ppg10": 1.4,
+        "candidate_home_ppg10": 1.6,
+        "goal_xg_residual_cap": 1,
+        "candidate_away_lambda": 1.0209338622886888,
+        "candidate_home_lambda": 1.5368791669055817,
+        "candidate_calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "candidate_model_version": "v3_24_venue8_50_noppg"
+      },
+      "away_team": "Newcastle United",
+      "home_team": "Brentford",
+      "fixture_id": 141,
+      "kickoff_time": "2026-12-19T12:30:00+00:00",
+      "market_source": null,
+      "market_away_odds": null,
+      "market_draw_odds": null,
+      "market_home_odds": null,
+      "market_snapshot_at": null,
+      "current": {
+        "h": 0.4976777988159751,
+        "d": 0.267067454171716,
+        "a": 0.23525474701230883
+      },
+      "diagnostics": {
+        "venue8": {
+          "h": 0.5027869082037183,
+          "d": 0.24426305216247715,
+          "a": 0.2529500396338045
+        },
+        "venue18": {
+          "h": 0.487153487159044,
+          "d": 0.2507093722766967,
+          "a": 0.26213714056425924
+        }
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.12156071559017766,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.11906815914369585,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 1,
+          "probability": 0.0934120656523393,
+          "tied": false
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.492409519391125
+      }
+    },
+    {
+      "notes": "Official FPL fixture 152; verified permanent fixture identity.\nWEEKEND_NEWS_JSON:{\"away\": \"Dovin: not included in squad.; Kitching: Has joined Sheffield United on loan for the rest of the season; Woolfenden: Knee injury - Unknown return date; Brau: Has joined Academico de Viseu on loan for the rest of the season; Eccles: Ankle injury - Unknown return date; Borges Rodrigues: Has joined Burton Albion on loan for the rest of the season; Andrews: Has joined Oxford United on loan for the rest of the season; Wright: Lack of match fitness - Unknown return date; Markelo: Has joined Shabab Al-Ahli Dubai permanently; Bassette: Has joined KVC Westerlo on loan for the rest of the season; Awoniyi: Ankle injury - Unknown return date\", \"home\": \"Dennis: Has joined MK Dons permanently; J.Araujo: Thigh injury - Unknown return date; Tóth.A: Hamstring injury - Unknown return date; Enes Ünal: Has joined Getafe permanently; Sanchez: Ankle injury - Unknown return date\", \"teams\": \"Tuesday provisional review. Confirmed XIs, executable named-bookmaker quote and latest club press conferences remain pending.\", \"sources\": [{\"url\": \"https://fantasy.premierleague.com/api/bootstrap-static/\", \"label\": \"Official FPL availability\"}, {\"url\": \"https://fantasy.premierleague.com/api/fixtures/\", \"label\": \"Official FPL fixtures\"}], \"schedule\": \"No midweek fixture identified in fetched public schedules; absence is not confirmed clearance.. Recheck minutes, injuries and rotation after Europe. No probability adjustment.\", \"checkedAt\": \"2026-12-15T12:22:45.376773+00:00\", \"availability\": [\"AFC Bournemouth — Dennis: Has joined MK Dons permanently; J.Araujo: Thigh injury - Unknown return date; Tóth.A: Hamstring injury - Unknown return date; Enes Ünal: Has joined Getafe permanently; Sanchez: Ankle injury - Unknown return date\", \"Coventry City — Dovin: not included in squad.; Kitching: Has joined Sheffield United on loan for the rest of the season; Woolfenden: Knee injury - Unknown return date; Brau: Has joined Academico de Viseu on loan for the rest of the season; Eccles: Ankle injury - Unknown return date; Borges Rodrigues: Has joined Burton Albion on loan for the rest of the season; Andrews: Has joined Oxford United on loan for the rest of the season; Wright: Lack of match fitness - Unknown return date; Markelo: Has joined Shabab Al-Ahli Dubai permanently; Bassette: Has joined KVC Westerlo on loan for the rest of the season; Awoniyi: Ankle injury - Unknown return date\"]}",
+      "season": "2026/27",
+      "snapshot": {
+        "away_n8": 7,
+        "home_n8": 8,
+        "away_n30": 15,
+        "home_n30": 30,
+        "away_vga8": 2.2857142857142856,
+        "away_vgf8": 0.5714285714285714,
+        "away_vn18": 7,
+        "home_vga8": 0.75,
+        "home_vgf8": 1.125,
+        "home_vn18": 18,
+        "away_ppg30": 1,
+        "away_vppg8": 0.42857142857142855,
+        "away_vxga8": 1.8337558222774948,
+        "away_vxgf8": 0.965248204735773,
+        "fixture_id": 142,
+        "home_ppg30": 1.6333333333333333,
+        "home_vppg8": 1.5,
+        "home_vxga8": 1.0953943689819425,
+        "home_vxgf8": 2.167068260256201,
+        "away_vppg18": 0.42857142857142855,
+        "away_vxga18": 1.8337558222774948,
+        "away_vxgf18": 0.965248204735773,
+        "home_vppg18": 1.5,
+        "home_vxga18": 1.0718419417697522,
+        "home_vxgf18": 1.9951692267805339,
+        "calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "league_away_xg": 1.3523646712979533,
+        "league_home_xg": 1.6372801069012959,
+        "away_vga8_capped": 2.0410431823027984,
+        "away_vgf8_capped": 0.5714285714285714,
+        "home_vga8_capped": 0.7005297405924648,
+        "home_vgf8_capped": 1.125,
+        "league_away_goals": 1.2619047619047619,
+        "league_home_goals": 1.5071428571428571,
+        "candidate_away_n10": 10,
+        "candidate_away_n24": 15,
+        "candidate_home_n10": 10,
+        "candidate_home_n24": 24,
+        "candidate_away_prob": 0.138083897751376,
+        "candidate_draw_prob": 0.212562109011724,
+        "candidate_home_prob": 0.649353993236901,
+        "candidate_away_ppg10": 1.2,
+        "candidate_home_ppg10": 1.9,
+        "goal_xg_residual_cap": 1,
+        "candidate_away_lambda": 0.740760488762638,
+        "candidate_home_lambda": 1.9040343189966822,
+        "candidate_calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "candidate_model_version": "v3_24_venue8_50_noppg"
+      },
+      "away_team": "Coventry City",
+      "home_team": "AFC Bournemouth",
+      "fixture_id": 142,
+      "kickoff_time": "2026-12-19T15:00:00+00:00",
+      "market_source": null,
+      "market_away_odds": null,
+      "market_draw_odds": null,
+      "market_home_odds": null,
+      "market_snapshot_at": null,
+      "current": {
+        "h": 0.6544541629305984,
+        "d": 0.22652552381175736,
+        "a": 0.11902031325764423
+      },
+      "diagnostics": {
+        "venue8": {
+          "h": 0.6639781934624895,
+          "d": 0.19863769700333025,
+          "a": 0.1373841095341802
+        },
+        "venue18": null
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.13522437449862706,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 0,
+          "probability": 0.12873592490512284,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.10016887374622498,
+          "tied": false
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.649353993236901
+      }
+    },
+    {
+      "notes": "Official FPL fixture 156; verified permanent fixture identity.\nWEEKEND_NEWS_JSON:{\"away\": \"Lecomte: Achilles injury - Unknown return date; McNally: Has joined York City on loan for the rest of the season; Smith Rowe: Hip injury - Unknown return date; Bobb: Groin injury - Expected back 16 Jan; King: Ankle injury - Expected back 16 Jan; Sessegnon: Thigh injury - Unknown return date; De Fougerolles: has joined  Real Salt Lake on loan for the rest of the seaon.; Larsson: Muscular injury - Expected back 26 Dec\", \"home\": \"Perri: Has joined Torino on loan for the rest of the season; Bornauw: Has joined Hamburg SV on loan for the rest of the season; Okafor: Thigh injury - Expected back 1 Jan; Aaronson: Foot injury - Unknown return date; Gnonto: Has joined ACF Fiorentina on loan for the rest of the season; Harrison: Has joined New England Revolution permanently; Piroe: Has joined West Ham United on loan for the rest of the season; Mateo Joseph: Knee injury - Unknown return date\", \"teams\": \"Tuesday provisional review. Confirmed XIs, executable named-bookmaker quote and latest club press conferences remain pending.\", \"sources\": [{\"url\": \"https://fantasy.premierleague.com/api/bootstrap-static/\", \"label\": \"Official FPL availability\"}, {\"url\": \"https://fantasy.premierleague.com/api/fixtures/\", \"label\": \"Official FPL fixtures\"}], \"schedule\": \"No midweek fixture identified in fetched public schedules; absence is not confirmed clearance.. Recheck minutes, injuries and rotation after Europe. No probability adjustment.\", \"checkedAt\": \"2026-12-15T12:22:45.376833+00:00\", \"availability\": [\"Leeds United — Perri: Has joined Torino on loan for the rest of the season; Bornauw: Has joined Hamburg SV on loan for the rest of the season; Okafor: Thigh injury - Expected back 1 Jan; Aaronson: Foot injury - Unknown return date; Gnonto: Has joined ACF Fiorentina on loan for the rest of the season; Harrison: Has joined New England Revolution permanently; Piroe: Has joined West Ham United on loan for the rest of the season; Mateo Joseph: Knee injury - Unknown return date\", \"Fulham — Lecomte: Achilles injury - Unknown return date; McNally: Has joined York City on loan for the rest of the season; Smith Rowe: Hip injury - Unknown return date; Bobb: Groin injury - Expected back 16 Jan; King: Ankle injury - Expected back 16 Jan; Sessegnon: Thigh injury - Unknown return date; De Fougerolles: has joined  Real Salt Lake on loan for the rest of the seaon.; Larsson: Muscular injury - Expected back 26 Dec\"]}",
+      "season": "2026/27",
+      "snapshot": {
+        "away_n8": 8,
+        "home_n8": 8,
+        "away_n30": 30,
+        "home_n30": 30,
+        "away_vga8": 1,
+        "away_vgf8": 0.875,
+        "away_vn18": 18,
+        "home_vga8": 0.5,
+        "home_vgf8": 1.625,
+        "home_vn18": 18,
+        "away_ppg30": 1.0333333333333332,
+        "away_vppg8": 1,
+        "away_vxga8": 1.5182791018066928,
+        "away_vxgf8": 1.2330223071854562,
+        "fixture_id": 143,
+        "home_ppg30": 1.5,
+        "home_vppg8": 2.25,
+        "home_vxga8": 1.2050659980414435,
+        "home_vxgf8": 1.5365192477125675,
+        "away_vppg18": 0.8333333333333334,
+        "away_vxga18": 1.620162934136308,
+        "away_vxgf18": 1.2263432476379805,
+        "home_vppg18": 1.9444444444444444,
+        "home_vxga18": 1.1763682213517528,
+        "home_vxgf18": 1.5362307767611412,
+        "calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "league_away_xg": 1.3523646712979533,
+        "league_home_xg": 1.6372801069012959,
+        "away_vga8_capped": 1,
+        "away_vgf8_capped": 0.875,
+        "home_vga8_capped": 0.5,
+        "home_vgf8_capped": 1.5362755495589226,
+        "league_away_goals": 1.2619047619047619,
+        "league_home_goals": 1.5071428571428571,
+        "candidate_away_n10": 10,
+        "candidate_away_n24": 24,
+        "candidate_home_n10": 10,
+        "candidate_home_n24": 24,
+        "candidate_away_prob": 0.239294455357664,
+        "candidate_draw_prob": 0.297871316220511,
+        "candidate_home_prob": 0.462834228421825,
+        "candidate_away_ppg10": 1.1,
+        "candidate_home_ppg10": 1.5,
+        "goal_xg_residual_cap": 1,
+        "candidate_away_lambda": 0.7884180281125696,
+        "candidate_home_lambda": 1.2198370061457164,
+        "candidate_calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "candidate_model_version": "v3_24_venue8_50_noppg"
+      },
+      "away_team": "Fulham",
+      "home_team": "Leeds United",
+      "fixture_id": 143,
+      "kickoff_time": "2026-12-19T15:00:00+00:00",
+      "market_source": null,
+      "market_away_odds": null,
+      "market_draw_odds": null,
+      "market_home_odds": null,
+      "market_snapshot_at": null,
+      "current": {
+        "h": 0.46408728717754777,
+        "d": 0.30935441544293646,
+        "a": 0.22655829737951583
+      },
+      "diagnostics": {
+        "venue8": {
+          "h": 0.43137912989186733,
+          "d": 0.2720982635670449,
+          "a": 0.29652260654108775
+        },
+        "venue18": {
+          "h": 0.4565032649915197,
+          "d": 0.2664443880292648,
+          "a": 0.2770523469792153
+        }
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.16372979752706085,
+          "tied": false
+        },
+        {
+          "home": 0,
+          "away": 0,
+          "probability": 0.13422268442600632,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.1290875241095556,
+          "tied": false
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.462834228421825
+      }
+    },
+    {
+      "notes": "Official FPL fixture 158; verified permanent fixture identity.\nWEEKEND_NEWS_JSON:{\"away\": \"Iroegbunam: Hamstring injury - Unknown return date; Cartwright: Has joined Grimsby Town on loan for the rest of the season; Lo-Tutala: Has joined Colchester United on loan for the rest of the season; Drameh: Has joined Genoa permanently; Jacob: Has joined Newport County on loan until January; Millar: Has joined Birmingham on loan for the rest of the season; Matazo: Knee injury - Unknown return date; Kamara: Has joined Portsmouth permanently; McBurnie: Thigh injury - 75% chance of playing; Akintola: Has joined Omonoia FC permanently; Gyabi: Thigh injury - 75% chance of playing; Destan: Has joined Konyaspor permanently; Burstow: Has joined Sheffield Wednesday on loan for the rest of the season; Targett: Ankle injury - Unknown return date; Morita: Groin injury - Unknown return date; Stroud: Calf injury - Unknown return date\", \"home\": \"Alleyne: Has joined Burnley on loan for the rest of the season; Rodrigo: Has joined Barcelona permanently; Reijnders: Has joined Al Qadsiah permanently; Kovačić: Unspecified injury - 75% chance of playing; Echeverri: Has joined Benfica on loan for the rest of the season; Phillips: Has joined Sheffield United on loan for the rest of the season; Mukasa: has joined West Ham on loan for the rest of the seaon.; Monga: Has joined Swansea City on loan for the rest of the season\", \"teams\": \"Tuesday provisional review. Confirmed XIs, executable named-bookmaker quote and latest club press conferences remain pending.\", \"sources\": [{\"url\": \"https://fantasy.premierleague.com/api/bootstrap-static/\", \"label\": \"Official FPL availability\"}, {\"url\": \"https://fantasy.premierleague.com/api/fixtures/\", \"label\": \"Official FPL fixtures\"}], \"schedule\": \"No midweek fixture identified in fetched public schedules; absence is not confirmed clearance.. Recheck minutes, injuries and rotation after Europe. No probability adjustment.\", \"checkedAt\": \"2026-12-15T12:22:45.376892+00:00\", \"availability\": [\"Manchester City — Alleyne: Has joined Burnley on loan for the rest of the season; Rodrigo: Has joined Barcelona permanently; Reijnders: Has joined Al Qadsiah permanently; Kovačić: Unspecified injury - 75% chance of playing; Echeverri: Has joined Benfica on loan for the rest of the season; Phillips: Has joined Sheffield United on loan for the rest of the season; Mukasa: has joined West Ham on loan for the rest of the seaon.; Monga: Has joined Swansea City on loan for the rest of the season\", \"Hull City — Iroegbunam: Hamstring injury - Unknown return date; Cartwright: Has joined Grimsby Town on loan for the rest of the season; Lo-Tutala: Has joined Colchester United on loan for the rest of the season; Drameh: Has joined Genoa permanently; Jacob: Has joined Newport County on loan until January; Millar: Has joined Birmingham on loan for the rest of the season; Matazo: Knee injury - Unknown return date; Kamara: Has joined Portsmouth permanently; McBurnie: Thigh injury - 75% chance of playing; Akintola: Has joined Omonoia FC permanently; Gyabi: Thigh injury - 75% chance of playing; Destan: Has joined Konyaspor permanently; Burstow: Has joined Sheffield Wednesday on loan for the rest of the season; Targett: Ankle injury - Unknown return date; Morita: Groin injury - Unknown return date; Stroud: Calf injury - Unknown return date\"]}",
+      "season": "2026/27",
+      "snapshot": {
+        "away_n8": 7,
+        "home_n8": 8,
+        "away_n30": 15,
+        "home_n30": 30,
+        "away_vga8": 1.1428571428571428,
+        "away_vgf8": 1.2857142857142858,
+        "away_vn18": 7,
+        "home_vga8": 1.375,
+        "home_vgf8": 2.125,
+        "home_vn18": 18,
+        "away_ppg30": 1.6,
+        "away_vppg8": 1.4285714285714286,
+        "away_vxga8": 1.4198409385287336,
+        "away_vxgf8": 0.9176223656907677,
+        "fixture_id": 144,
+        "home_ppg30": 2,
+        "home_vppg8": 2.125,
+        "home_vxga8": 1.3541396133881063,
+        "home_vxgf8": 2.3932849463261663,
+        "away_vppg18": 1.4285714285714286,
+        "away_vxga18": 1.4198409385287336,
+        "away_vxgf18": 0.9176223656907677,
+        "home_vppg18": 2.111111111111111,
+        "home_vxga18": 1.2202676059502695,
+        "home_vxgf18": 1.9892377539227406,
+        "calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "league_away_xg": 1.3523646712979533,
+        "league_home_xg": 1.6372801069012959,
+        "away_vga8_capped": 1.1428571428571428,
+        "away_vgf8_capped": 1.1585714285714286,
+        "home_vga8_capped": 1.315,
+        "home_vgf8_capped": 1.9585701003670692,
+        "league_away_goals": 1.2619047619047619,
+        "league_home_goals": 1.5071428571428571,
+        "candidate_away_n10": 10,
+        "candidate_away_n24": 15,
+        "candidate_home_n10": 10,
+        "candidate_home_n24": 24,
+        "candidate_away_prob": 0.206563309735875,
+        "candidate_draw_prob": 0.240013788504206,
+        "candidate_home_prob": 0.553422901759919,
+        "candidate_away_ppg10": 1.6,
+        "candidate_home_ppg10": 1.3,
+        "goal_xg_residual_cap": 1,
+        "candidate_away_lambda": 0.9356327304785425,
+        "candidate_home_lambda": 1.698605258699641,
+        "candidate_calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "candidate_model_version": "v3_24_venue8_50_noppg"
+      },
+      "away_team": "Hull City",
+      "home_team": "Manchester City",
+      "fixture_id": 144,
+      "kickoff_time": "2026-12-19T15:00:00+00:00",
+      "market_source": null,
+      "market_away_odds": null,
+      "market_draw_odds": null,
+      "market_home_odds": null,
+      "market_snapshot_at": null,
+      "current": {
+        "h": 0.49959697550386767,
+        "d": 0.2542768573090706,
+        "a": 0.2461261671870618
+      },
+      "diagnostics": {
+        "venue8": {
+          "h": 0.5845165150428728,
+          "d": 0.22725819345624151,
+          "a": 0.18822529150088563
+        },
+        "venue18": null
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.1219150838125114,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.1140677427540204,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 0,
+          "probability": 0.10354280123936967,
+          "tied": false
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.553422901759919
+      }
+    },
+    {
+      "notes": "Official FPL fixture 157; verified permanent fixture identity.\nWEEKEND_NEWS_JSON:{\"away\": \"Van Hecke: Illness - 75% chance of playing; Tosin: Unspecified injury - 75% chance of playing; Sávio: Hamstring injury - Unknown return date; Tonali: Unspecified injury - 75% chance of playing; Vicario: Has joined Juventus on loan for the rest of the season; Romero: Has joined Atletico Madrid permanently; Spence: Has joined Internazionale permanently; Phillips: Has joined Middlesbrough permanently; Souza: Has joined FC Porto on loan for the rest of the season; Xavi: Knee injury - Unknown return date; Odobert: Knee injury - Unknown return date; P.M.Sarr: Has joined Juventus on loan for the rest of the season; Moore: Has joined FC Köln on loan for the rest of the season; Richarlison: not included in squad.; Scarlett: Has joined Leyton Orient permanently; Mudryk: Ankle injury - Unknown return date\", \"home\": \"Pecsi: Has joined TSV Hartberg on loan for the rest of the season; Jaros: Knee injury - Unknown return date; Virgil: Knee injury - 50% chance of playing; Bradley: Knee injury - Unknown return date; Leoni: Knee injury - Unknown return date; Ramsay: Has joined St Mirren on loan for the rest of the season; Gravenberch: Foot injury - Unknown return date; C.Jones: Has joined Internazionale permanently; Bajcetic: Has joined Celta Vigo permanently; Ekitiké: Achilles injury - Unknown return date; Elliott: Has joined Valencia on loan for the rest of the season\", \"teams\": \"Tuesday provisional review. Confirmed XIs, executable named-bookmaker quote and latest club press conferences remain pending.\", \"sources\": [{\"url\": \"https://fantasy.premierleague.com/api/bootstrap-static/\", \"label\": \"Official FPL availability\"}, {\"url\": \"https://fantasy.premierleague.com/api/fixtures/\", \"label\": \"Official FPL fixtures\"}], \"schedule\": \"No midweek fixture identified in fetched public schedules; absence is not confirmed clearance.. Recheck minutes, injuries and rotation after Europe. No probability adjustment.\", \"checkedAt\": \"2026-12-15T12:22:45.376950+00:00\", \"availability\": [\"Liverpool — Pecsi: Has joined TSV Hartberg on loan for the rest of the season; Jaros: Knee injury - Unknown return date; Virgil: Knee injury - 50% chance of playing; Bradley: Knee injury - Unknown return date; Leoni: Knee injury - Unknown return date; Ramsay: Has joined St Mirren on loan for the rest of the season; Gravenberch: Foot injury - Unknown return date; C.Jones: Has joined Internazionale permanently; Bajcetic: Has joined Celta Vigo permanently; Ekitiké: Achilles injury - Unknown return date; Elliott: Has joined Valencia on loan for the rest of the season\", \"Tottenham Hotspur — Van Hecke: Illness - 75% chance of playing; Tosin: Unspecified injury - 75% chance of playing; Sávio: Hamstring injury - Unknown return date; Tonali: Unspecified injury - 75% chance of playing; Vicario: Has joined Juventus on loan for the rest of the season; Romero: Has joined Atletico Madrid permanently; Spence: Has joined Internazionale permanently; Phillips: Has joined Middlesbrough permanently; Souza: Has joined FC Porto on loan for the rest of the season; Xavi: Knee injury - Unknown return date; Odobert: Knee injury - Unknown return date; P.M.Sarr: Has joined Juventus on loan for the rest of the season; Moore: Has joined FC Köln on loan for the rest of the season; Richarlison: not included in squad.; Scarlett: Has joined Leyton Orient permanently; Mudryk: Ankle injury - Unknown return date\"]}",
+      "season": "2026/27",
+      "snapshot": {
+        "away_n8": 8,
+        "home_n8": 8,
+        "away_n30": 30,
+        "home_n30": 30,
+        "away_vga8": 1.125,
+        "away_vgf8": 0.75,
+        "away_vn18": 18,
+        "home_vga8": 0.875,
+        "home_vgf8": 1.25,
+        "home_vn18": 18,
+        "away_ppg30": 1.1,
+        "away_vppg8": 1,
+        "away_vxga8": 1.3312184513593093,
+        "away_vxgf8": 1.270650303354487,
+        "fixture_id": 145,
+        "home_ppg30": 1.6666666666666667,
+        "home_vppg8": 1.5,
+        "home_vxga8": 1.239648650875315,
+        "home_vxgf8": 1.9389992643427103,
+        "away_vppg18": 1.1111111111111112,
+        "away_vxga18": 1.3261582006041375,
+        "away_vxgf18": 1.137844579268661,
+        "home_vppg18": 1.6111111111111112,
+        "home_vxga18": 1.2544771781668067,
+        "home_vxgf18": 1.8967385619300936,
+        "calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "league_away_xg": 1.3523646712979533,
+        "league_home_xg": 1.6372801069012959,
+        "away_vga8_capped": 1.07875,
+        "away_vgf8_capped": 0.7451707780919969,
+        "home_vga8_capped": 0.8240848938003182,
+        "home_vgf8_capped": 1.25,
+        "league_away_goals": 1.2619047619047619,
+        "league_home_goals": 1.5071428571428571,
+        "candidate_away_n10": 10,
+        "candidate_away_n24": 24,
+        "candidate_home_n10": 10,
+        "candidate_home_n24": 24,
+        "candidate_away_prob": 0.286149775493086,
+        "candidate_draw_prob": 0.303943002427797,
+        "candidate_home_prob": 0.409907222079117,
+        "candidate_away_ppg10": 1.8,
+        "candidate_home_ppg10": 1.7,
+        "goal_xg_residual_cap": 1,
+        "candidate_away_lambda": 0.8895562108324996,
+        "candidate_home_lambda": 1.1273084543195182,
+        "candidate_calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "candidate_model_version": "v3_24_venue8_50_noppg"
+      },
+      "away_team": "Tottenham Hotspur",
+      "home_team": "Liverpool",
+      "fixture_id": 145,
+      "kickoff_time": "2026-12-19T17:30:00+00:00",
+      "market_source": null,
+      "market_away_odds": null,
+      "market_draw_odds": null,
+      "market_home_odds": null,
+      "market_snapshot_at": null,
+      "current": {
+        "h": 0.4393579027417783,
+        "d": 0.30574110663363724,
+        "a": 0.25490099062458454
+      },
+      "diagnostics": {
+        "venue8": {
+          "h": 0.44988224138441435,
+          "d": 0.2603638060903973,
+          "a": 0.2897539525251884
+        },
+        "venue18": {
+          "h": 0.46179277416879266,
+          "d": 0.26557609954818456,
+          "a": 0.27263112628302283
+        }
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.15001323244245718,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.1334452026262472,
+          "tied": false
+        },
+        {
+          "home": 0,
+          "away": 0,
+          "probability": 0.1330720370876756,
+          "tied": false
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.409907222079117
+      }
+    },
+    {
+      "notes": "Official FPL fixture 154; verified permanent fixture identity.\nWEEKEND_NEWS_JSON:{\"away\": \"Johnson: Has joined Stoke City on loan for the rest of the season; Furlong: Knee injury - Unknown return date; Burns: Has joined Leicester City permanently; Ogbene: Has joined Lincoln City on loan until January; Hirst: Has joined Stoke City permanently; Szmodics: Has joined Derby County on loan for the rest of the season; Al-Hamadi: Has joined Sheffield Wednesday on loan for the rest of the season; Van Oevelen: Has joined Valencia on loan for the rest of the season; Humphreys: Has joined Huddersfield Town on loan for the rest of the season; Palacios: Hamstring injury - Unknown return date\", \"home\": \"Dunk: Hip injury - Unknown return date; Igor: Has joined Burnley permanently; Mitoma: Hamstring injury - Unknown return date; Buonanotte: Has joined Elche on loan for the rest of the season; Howell: Has joined Leicester City on loan for the rest of the season; Watson: Has joined Leicester City on loan for the rest of the season; Yohanna: Unspecified injury - Unknown return date; Tzimas: Lack of match fitness - 50% chance of playing; Ferguson: Ankle injury - Unknown return date; Yalcouyé: Knee injury - Unknown return date; Cozier-Duberry: Has joined Middlesbrough on loan for the rest of the season\", \"teams\": \"Tuesday provisional review. Confirmed XIs, executable named-bookmaker quote and latest club press conferences remain pending.\", \"sources\": [{\"url\": \"https://fantasy.premierleague.com/api/bootstrap-static/\", \"label\": \"Official FPL availability\"}, {\"url\": \"https://fantasy.premierleague.com/api/fixtures/\", \"label\": \"Official FPL fixtures\"}, {\"url\": \"https://www.fotmob.com/matches/panathinaikos-vs-brighton-hove-albion/3fy29q#6112414\", \"label\": \"Public European fixture schedule\"}], \"schedule\": \"Panathinaikos v Brighton & Hove Albion 2026-12-17T20:00:00Z. Recheck minutes, injuries and rotation after Europe. No probability adjustment.\", \"checkedAt\": \"2026-12-15T12:22:45.377029+00:00\", \"availability\": [\"Brighton & Hove Albion — Dunk: Hip injury - Unknown return date; Igor: Has joined Burnley permanently; Mitoma: Hamstring injury - Unknown return date; Buonanotte: Has joined Elche on loan for the rest of the season; Howell: Has joined Leicester City on loan for the rest of the season; Watson: Has joined Leicester City on loan for the rest of the season; Yohanna: Unspecified injury - Unknown return date; Tzimas: Lack of match fitness - 50% chance of playing; Ferguson: Ankle injury - Unknown return date; Yalcouyé: Knee injury - Unknown return date; Cozier-Duberry: Has joined Middlesbrough on loan for the rest of the season\", \"Ipswich Town — Johnson: Has joined Stoke City on loan for the rest of the season; Furlong: Knee injury - Unknown return date; Burns: Has joined Leicester City permanently; Ogbene: Has joined Lincoln City on loan until January; Hirst: Has joined Stoke City permanently; Szmodics: Has joined Derby County on loan for the rest of the season; Al-Hamadi: Has joined Sheffield Wednesday on loan for the rest of the season; Van Oevelen: Has joined Valencia on loan for the rest of the season; Humphreys: Has joined Huddersfield Town on loan for the rest of the season; Palacios: Hamstring injury - Unknown return date\"]}",
+      "season": "2026/27",
+      "snapshot": {
+        "away_n8": 8,
+        "home_n8": 8,
+        "away_n30": 15,
+        "home_n30": 30,
+        "away_vga8": 2.375,
+        "away_vgf8": 1.25,
+        "away_vn18": 8,
+        "home_vga8": 0.75,
+        "home_vgf8": 2.125,
+        "home_vn18": 18,
+        "away_ppg30": 0.8,
+        "away_vppg8": 0.5,
+        "away_vxga8": 2.407341314125806,
+        "away_vxgf8": 1.2813429559394718,
+        "fixture_id": 146,
+        "home_ppg30": 1.6666666666666667,
+        "home_vppg8": 2,
+        "home_vxga8": 1.1502522669872268,
+        "home_vxgf8": 2.1784067549757657,
+        "away_vppg18": 0.5,
+        "away_vxga18": 2.407341314125806,
+        "away_vxgf18": 1.2813429559394718,
+        "home_vppg18": 1.8888888888888888,
+        "home_vxga18": 0.9849621186609897,
+        "home_vxgf18": 1.7408196688781181,
+        "calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "league_away_xg": 1.3523646712979533,
+        "league_home_xg": 1.6372801069012959,
+        "away_vga8_capped": 2.3325658837426455,
+        "away_vgf8_capped": 1.2146606904035435,
+        "home_vga8_capped": 0.7075,
+        "home_vgf8_capped": 1.9419334790110587,
+        "league_away_goals": 1.2619047619047619,
+        "league_home_goals": 1.5071428571428571,
+        "candidate_away_n10": 10,
+        "candidate_away_n24": 15,
+        "candidate_home_n10": 10,
+        "candidate_home_n24": 24,
+        "candidate_away_prob": 0.119940030830966,
+        "candidate_draw_prob": 0.176288749021023,
+        "candidate_home_prob": 0.703771220148011,
+        "candidate_away_ppg10": 0.6,
+        "candidate_home_ppg10": 1.7,
+        "goal_xg_residual_cap": 1,
+        "candidate_away_lambda": 0.8379758838203994,
+        "candidate_home_lambda": 2.3076146132860065,
+        "candidate_calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "candidate_model_version": "v3_24_venue8_50_noppg"
+      },
+      "away_team": "Ipswich Town",
+      "home_team": "Brighton & Hove Albion",
+      "fixture_id": 146,
+      "kickoff_time": "2026-12-20T14:00:00+00:00",
+      "market_source": null,
+      "market_away_odds": null,
+      "market_draw_odds": null,
+      "market_home_odds": null,
+      "market_snapshot_at": null,
+      "current": {
+        "h": 0.7166314248866712,
+        "d": 0.16723771680461405,
+        "a": 0.11613085830871478
+      },
+      "diagnostics": {
+        "venue8": {
+          "h": 0.699692673008704,
+          "d": 0.1653669578116898,
+          "a": 0.13494036917960625
+        },
+        "venue18": null
+      },
+      "scores": [
+        {
+          "home": 2,
+          "away": 0,
+          "probability": 0.11459982914880044,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.09932319590021327,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 1,
+          "probability": 0.09603189311663282,
+          "tied": false
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.703771220148011
+      }
+    },
+    {
+      "notes": "Official FPL fixture 159; verified permanent fixture identity.\nWEEKEND_NEWS_JSON:{\"away\": \"Nørgaard: Achilles injury - Unknown return date; Patterson: Has joined Torino permanently; Aznou: Has joined Malaga on loan for the rest of the season; Beto: Has joined Fiorentina permanently\", \"home\": \"Morato: Has joined West Ham on loan for the rest of the season; Murillo: Suspended until 27 Dec; Savona: Knee injury - Unknown return date; Abbott: Has joined Southampton on loan for the rest of the season; Bindon: Has joined Charlton Athletic on loan for the rest of the season; Hutchinson: Has joined AC Milan on loan for the rest of the season; Bakwa: Has joined Lille on loan for the rest of the season; McAtee: Hamstring injury - Expected back 2 Jan; Dominguez: Muscular injury - Expected back 30 Dec; Igor Jesus: Illness - 75% chance of playing\", \"teams\": \"Tuesday provisional review. Confirmed XIs, executable named-bookmaker quote and latest club press conferences remain pending.\", \"sources\": [{\"url\": \"https://fantasy.premierleague.com/api/bootstrap-static/\", \"label\": \"Official FPL availability\"}, {\"url\": \"https://fantasy.premierleague.com/api/fixtures/\", \"label\": \"Official FPL fixtures\"}], \"schedule\": \"No midweek fixture identified in fetched public schedules; absence is not confirmed clearance.. Recheck minutes, injuries and rotation after Europe. No probability adjustment.\", \"checkedAt\": \"2026-12-15T12:22:45.377083+00:00\", \"availability\": [\"Nottingham Forest — Morato: Has joined West Ham on loan for the rest of the season; Murillo: Suspended until 27 Dec; Savona: Knee injury - Unknown return date; Abbott: Has joined Southampton on loan for the rest of the season; Bindon: Has joined Charlton Athletic on loan for the rest of the season; Hutchinson: Has joined AC Milan on loan for the rest of the season; Bakwa: Has joined Lille on loan for the rest of the season; McAtee: Hamstring injury - Expected back 2 Jan; Dominguez: Muscular injury - Expected back 30 Dec; Igor Jesus: Illness - 75% chance of playing\", \"Everton — Nørgaard: Achilles injury - Unknown return date; Patterson: Has joined Torino permanently; Aznou: Has joined Malaga on loan for the rest of the season; Beto: Has joined Fiorentina permanently\"]}",
+      "season": "2026/27",
+      "snapshot": {
+        "away_n8": 8,
+        "home_n8": 8,
+        "away_n30": 30,
+        "home_n30": 30,
+        "away_vga8": 1.625,
+        "away_vgf8": 0.75,
+        "away_vn18": 18,
+        "home_vga8": 0.875,
+        "home_vgf8": 0.875,
+        "home_vn18": 18,
+        "away_ppg30": 1.1333333333333333,
+        "away_vppg8": 0.75,
+        "away_vxga8": 1.81154109694995,
+        "away_vxgf8": 1.557330486131832,
+        "fixture_id": 147,
+        "home_ppg30": 1.1333333333333333,
+        "home_vppg8": 1.125,
+        "home_vxga8": 1.1358939471714198,
+        "home_vxgf8": 1.2010522492183373,
+        "away_vppg18": 1.1666666666666667,
+        "away_vxga18": 1.8032571541999778,
+        "away_vxgf18": 1.426169104947481,
+        "home_vppg18": 1,
+        "home_vxga18": 1.218763976520631,
+        "home_vxgf18": 1.1549898885414833,
+        "calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "league_away_xg": 1.3523646712979533,
+        "league_home_xg": 1.6372801069012959,
+        "away_vga8_capped": 1.57,
+        "away_vgf8_capped": 0.75,
+        "home_vga8_capped": 0.875,
+        "home_vgf8_capped": 0.6775,
+        "league_away_goals": 1.2619047619047619,
+        "league_home_goals": 1.5071428571428571,
+        "candidate_away_n10": 10,
+        "candidate_away_n24": 24,
+        "candidate_home_n10": 10,
+        "candidate_home_n24": 24,
+        "candidate_away_prob": 0.282477883452919,
+        "candidate_draw_prob": 0.280544773840113,
+        "candidate_home_prob": 0.436977342706967,
+        "candidate_away_ppg10": 0.9,
+        "candidate_home_ppg10": 1,
+        "goal_xg_residual_cap": 1,
+        "candidate_away_lambda": 0.9842987825690556,
+        "candidate_home_lambda": 1.2973815408416245,
+        "candidate_calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "candidate_model_version": "v3_24_venue8_50_noppg"
+      },
+      "away_team": "Everton",
+      "home_team": "Nottingham Forest",
+      "fixture_id": 147,
+      "kickoff_time": "2026-12-20T14:00:00+00:00",
+      "market_source": null,
+      "market_away_odds": null,
+      "market_draw_odds": null,
+      "market_home_odds": null,
+      "market_snapshot_at": null,
+      "current": {
+        "h": 0.37049846698935096,
+        "d": 0.3207694526090669,
+        "a": 0.3087320804015822
+      },
+      "diagnostics": {
+        "venue8": {
+          "h": 0.37626551992887897,
+          "d": 0.26969962297540284,
+          "a": 0.35403485709571814
+        },
+        "venue18": {
+          "h": 0.36796188131749225,
+          "d": 0.27371256774300357,
+          "a": 0.3583255509395041
+        }
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.13247884727293988,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.13039876808690656,
+          "tied": false
+        },
+        {
+          "home": 0,
+          "away": 0,
+          "probability": 0.10211248048665739,
+          "tied": false
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.436977342706967
+      }
+    },
+    {
+      "notes": "Official FPL fixture 160; verified permanent fixture identity.\nWEEKEND_NEWS_JSON:{\"away\": \"Mitchell: Knee injury - 75% chance of playing; Sosa: Has joined FC Cologne on loan for the rest of the season; Chadi Riad: Knee injury - Unknown return date; Mingueza: Unspecified injury - 75% chance of playing; Sarr: Groin injury - Expected back 13 Dec; Devenny: Has joined Stoke City permanently; Esse: Has joined Millwall on loan for the rest of the season; M.França: Has joined Alverca on loan for the rest of the season; J.Rak-Sakyi: has joined  Kasimpasa on loan for the rest of the seaon.; Cardines: Has joined Bristol City on loan for the rest of the season; Uche: has returned to Getafe CF\", \"home\": \"Patterson: Has joined Wrexham permanently; Ballard: Hamstring injury - Unknown return date; Alderete: Illness - 75% chance of playing; Seelt: Has joined Swansea City on loan for the rest of the season; Hjelde: Has joined KV Mechelen on loan for the rest of the season; Masuaku: Has joined Konyaspor permanently; E.Le Fée: Knee injury - Unknown return date; Xhaka: Calf injury - Unknown return date; Sadiki: Calf injury - 75% chance of playing; Adingra: Has joined Ajax on loan for the rest of the season; Mundle: Knee injury - Unknown return date; Talbi: Hamstring injury - 75% chance of playing; Isidor: Hamstring injury - 75% chance of playing\", \"teams\": \"Tuesday provisional review. Confirmed XIs, executable named-bookmaker quote and latest club press conferences remain pending.\", \"sources\": [{\"url\": \"https://fantasy.premierleague.com/api/bootstrap-static/\", \"label\": \"Official FPL availability\"}, {\"url\": \"https://fantasy.premierleague.com/api/fixtures/\", \"label\": \"Official FPL fixtures\"}], \"schedule\": \"No midweek fixture identified in fetched public schedules; absence is not confirmed clearance.. Recheck minutes, injuries and rotation after Europe. No probability adjustment.\", \"checkedAt\": \"2026-12-15T12:22:45.377137+00:00\", \"availability\": [\"Sunderland — Patterson: Has joined Wrexham permanently; Ballard: Hamstring injury - Unknown return date; Alderete: Illness - 75% chance of playing; Seelt: Has joined Swansea City on loan for the rest of the season; Hjelde: Has joined KV Mechelen on loan for the rest of the season; Masuaku: Has joined Konyaspor permanently; E.Le Fée: Knee injury - Unknown return date; Xhaka: Calf injury - Unknown return date; Sadiki: Calf injury - 75% chance of playing; Adingra: Has joined Ajax on loan for the rest of the season; Mundle: Knee injury - Unknown return date; Talbi: Hamstring injury - 75% chance of playing; Isidor: Hamstring injury - 75% chance of playing\", \"Crystal Palace — Mitchell: Knee injury - 75% chance of playing; Sosa: Has joined FC Cologne on loan for the rest of the season; Chadi Riad: Knee injury - Unknown return date; Mingueza: Unspecified injury - 75% chance of playing; Sarr: Groin injury - Expected back 13 Dec; Devenny: Has joined Stoke City permanently; Esse: Has joined Millwall on loan for the rest of the season; M.França: Has joined Alverca on loan for the rest of the season; J.Rak-Sakyi: has joined  Kasimpasa on loan for the rest of the seaon.; Cardines: Has joined Bristol City on loan for the rest of the season; Uche: has returned to Getafe CF\"]}",
+      "season": "2026/27",
+      "snapshot": {
+        "away_n8": 8,
+        "home_n8": 8,
+        "away_n30": 30,
+        "home_n30": 30,
+        "away_vga8": 2.375,
+        "away_vgf8": 1.125,
+        "away_vn18": 18,
+        "home_vga8": 1.125,
+        "home_vgf8": 0.75,
+        "home_vn18": 18,
+        "away_ppg30": 0.9333333333333333,
+        "away_vppg8": 0.625,
+        "away_vxga8": 2.166556181171909,
+        "away_vxgf8": 1.2680400935560465,
+        "fixture_id": 148,
+        "home_ppg30": 1.1333333333333333,
+        "home_vppg8": 1.375,
+        "home_vxga8": 1.3158484836816788,
+        "home_vxgf8": 1.5950378117332236,
+        "away_vppg18": 0.7222222222222222,
+        "away_vxga18": 1.8033694138541818,
+        "away_vxgf18": 1.241778930469354,
+        "home_vppg18": 1.277777777777778,
+        "home_vxga18": 1.3515659927474128,
+        "home_vxgf18": 1.336955694103655,
+        "calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "league_away_xg": 1.3523646712979533,
+        "league_home_xg": 1.6372801069012959,
+        "away_vga8_capped": 2.1922170569654553,
+        "away_vgf8_capped": 0.9499623468425125,
+        "home_vga8_capped": 1.125,
+        "home_vgf8_capped": 0.75,
+        "league_away_goals": 1.2619047619047619,
+        "league_home_goals": 1.5071428571428571,
+        "candidate_away_n10": 10,
+        "candidate_away_n24": 24,
+        "candidate_home_n10": 10,
+        "candidate_home_n24": 24,
+        "candidate_away_prob": 0.273009636289761,
+        "candidate_draw_prob": 0.257518398846013,
+        "candidate_home_prob": 0.469471964864226,
+        "candidate_away_ppg10": 0.7,
+        "candidate_home_ppg10": 0.9,
+        "goal_xg_residual_cap": 1,
+        "candidate_away_lambda": 1.0842610886109136,
+        "candidate_home_lambda": 1.5060485720418129,
+        "candidate_calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "candidate_model_version": "v3_24_venue8_50_noppg"
+      },
+      "away_team": "Crystal Palace",
+      "home_team": "Sunderland",
+      "fixture_id": 148,
+      "kickoff_time": "2026-12-20T14:00:00+00:00",
+      "market_source": null,
+      "market_away_odds": null,
+      "market_draw_odds": null,
+      "market_home_odds": null,
+      "market_snapshot_at": null,
+      "current": {
+        "h": 0.47692711514955366,
+        "d": 0.26493764563584743,
+        "a": 0.25813523921459886
+      },
+      "diagnostics": {
+        "venue8": {
+          "h": 0.531354752985537,
+          "d": 0.2276777747939675,
+          "a": 0.24096747222049555
+        },
+        "venue18": {
+          "h": 0.41636139206849554,
+          "d": 0.2644539034082825,
+          "a": 0.31918470452322206
+        }
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.12246603548662763,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.11294884301669751,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 1,
+          "probability": 0.09221989893412877,
+          "tied": false
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.469471964864226
+      }
+    },
+    {
+      "notes": "Official FPL fixture 151; verified permanent fixture identity.\nWEEKEND_NEWS_JSON:{\"away\": \"Baleba: Hamstring injury - Expected back 1 Feb; Bayindir: Has joined Celta Vigo on loan for the rest of the season; De Ligt: Unspecified injury - 75% chance of playing; Martinez: Unspecified injury - 25% chance of playing; Yoro: Hamstring injury - Unknown return date; Fredricson: Has joined Lausanne-Sport permanently; Cunha: Unspecified injury - 75% chance of playing; Ugarte: Knee injury - Unknown return date; Collyer: Has joined West Brom permanently; Šeško: Shin injury - Unknown return date; Obi: Has joined Willem II on loan for the rest of the season\", \"home\": \"Saka: Thigh injury - Expected back 27 Dec; Martinelli: Has joined Al Hilal permanently; Zubimendi: Hamstring injury - 75% chance of playing; Nwaneri: Has joined Borussia Dortmund on loan for the rest of the season; Fábio Vieira: Has joined Hamburger SV permanently; Nelson: has departed the club as a free agent.; G.Jesus: Has joined FC Barcelona permanently\", \"teams\": \"Tuesday provisional review. Confirmed XIs, executable named-bookmaker quote and latest club press conferences remain pending.\", \"sources\": [{\"url\": \"https://fantasy.premierleague.com/api/bootstrap-static/\", \"label\": \"Official FPL availability\"}, {\"url\": \"https://fantasy.premierleague.com/api/fixtures/\", \"label\": \"Official FPL fixtures\"}], \"schedule\": \"No midweek fixture identified in fetched public schedules; absence is not confirmed clearance.. Recheck minutes, injuries and rotation after Europe. No probability adjustment.\", \"checkedAt\": \"2026-12-15T12:22:45.377191+00:00\", \"availability\": [\"Arsenal — Saka: Thigh injury - Expected back 27 Dec; Martinelli: Has joined Al Hilal permanently; Zubimendi: Hamstring injury - 75% chance of playing; Nwaneri: Has joined Borussia Dortmund on loan for the rest of the season; Fábio Vieira: Has joined Hamburger SV permanently; Nelson: has departed the club as a free agent.; G.Jesus: Has joined FC Barcelona permanently\", \"Manchester United — Baleba: Hamstring injury - Expected back 1 Feb; Bayindir: Has joined Celta Vigo on loan for the rest of the season; De Ligt: Unspecified injury - 75% chance of playing; Martinez: Unspecified injury - 25% chance of playing; Yoro: Hamstring injury - Unknown return date; Fredricson: Has joined Lausanne-Sport permanently; Cunha: Unspecified injury - 75% chance of playing; Ugarte: Knee injury - Unknown return date; Collyer: Has joined West Brom permanently; Šeško: Shin injury - Unknown return date; Obi: Has joined Willem II on loan for the rest of the season\"]}",
+      "season": "2026/27",
+      "snapshot": {
+        "away_n8": 8,
+        "home_n8": 8,
+        "away_n30": 30,
+        "home_n30": 30,
+        "away_vga8": 2,
+        "away_vgf8": 0.75,
+        "away_vn18": 18,
+        "home_vga8": 0.625,
+        "home_vgf8": 2.125,
+        "home_vn18": 18,
+        "away_ppg30": 1.4666666666666668,
+        "away_vppg8": 0.375,
+        "away_vxga8": 2.149713658518158,
+        "away_vxgf8": 1.4820373289799318,
+        "fixture_id": 149,
+        "home_ppg30": 2.3,
+        "home_vppg8": 2.75,
+        "home_vxga8": 0.7826503646373749,
+        "home_vxgf8": 2.2012993924692275,
+        "away_vppg18": 1.1111111111111112,
+        "away_vxga18": 1.6212449593414036,
+        "away_vxgf18": 1.3520165906577475,
+        "home_vppg18": 2.444444444444444,
+        "home_vxga18": 0.9056723842832777,
+        "home_vxgf18": 2.063027507764101,
+        "calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "league_away_xg": 1.3523646712979533,
+        "league_home_xg": 1.6372801069012959,
+        "away_vga8_capped": 2,
+        "away_vgf8_capped": 0.7163156282575801,
+        "home_vga8_capped": 0.625,
+        "home_vgf8_capped": 2.10677943774499,
+        "league_away_goals": 1.2619047619047619,
+        "league_home_goals": 1.5071428571428571,
+        "candidate_away_n10": 10,
+        "candidate_away_n24": 24,
+        "candidate_home_n10": 10,
+        "candidate_home_n24": 24,
+        "candidate_away_prob": 0.1368652388271,
+        "candidate_draw_prob": 0.198101458881725,
+        "candidate_home_prob": 0.665033302291175,
+        "candidate_away_ppg10": 0.6,
+        "candidate_home_ppg10": 2.2,
+        "goal_xg_residual_cap": 1,
+        "candidate_away_lambda": 0.8138671584965851,
+        "candidate_home_lambda": 2.06966551201825,
+        "candidate_calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "candidate_model_version": "v3_24_venue8_50_noppg"
+      },
+      "away_team": "Manchester United",
+      "home_team": "Arsenal",
+      "fixture_id": 149,
+      "kickoff_time": "2026-12-20T16:30:00+00:00",
+      "market_source": null,
+      "market_away_odds": null,
+      "market_draw_odds": null,
+      "market_home_odds": null,
+      "market_snapshot_at": null,
+      "current": {
+        "h": 0.7448679767204998,
+        "d": 0.1672672748634357,
+        "a": 0.08786474841606452
+      },
+      "diagnostics": {
+        "venue8": {
+          "h": 0.7063623993485734,
+          "d": 0.17250300062465207,
+          "a": 0.12113460002677455
+        },
+        "venue18": {
+          "h": 0.5819598849361418,
+          "d": 0.2293947486630939,
+          "a": 0.18864536640076426
+        }
+      },
+      "scores": [
+        {
+          "home": 2,
+          "away": 0,
+          "probability": 0.11980308535371255,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 0,
+          "probability": 0.11577048045496556,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 1,
+          "probability": 0.0975037966559499,
+          "tied": false
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "home"
+        ],
+        "probability": 0.665033302291175
+      }
+    },
+    {
+      "notes": "Official FPL fixture 155; verified permanent fixture identity.\nWEEKEND_NEWS_JSON:{\"away\": \"Digne: Has joined Paris Saint-Germain permanently; Lindelöf: Hamstring injury - 75% chance of playing; A.García: Has joined Getafe on loan for the rest of the season; Nedeljkovic: Has joined Rangers on loan for the rest of the season; Bailey: Has joined Olympiakos permanently; Onana: Knee injury - Unknown return date; Iling Jr: Has joined Bolton Wanderers on loan for the rest of the season; Watkins: Has joined Al Hilal permanently; Garnacho: Ineligible to face parent club - Expected back 21 Dec; Lynch: Has joined Oxford United on loan until January; Goretzka: Unspecified injury - 75% chance of playing\", \"home\": \"Sánchez: Has joined Como on loan for the rest of the season; Jörgensen: Has joined RC Strasbourg on loan for the rest of the season; James: Knee injury - Unknown return date; Chalobah: Has joined Como permanently; B.Badiashile: Has joined Napoli on loan for the rest of the season; Hato: Back injury - Unknown return date; M.Sarr: Has joined Real Sociedad on loan for the rest of the season; Caicedo: Back injury - 75% chance of playing; D.Essugo: Has joined RC Strasbourg on loan for the rest of the season; João Pedro: Thigh injury - Unknown return date; Marc Guiu: Has joined RB Leipzig permanently; Emegha: Hamstring injury - 50% chance of playing; Anselmino: Thigh injury - Unknown return date\", \"teams\": \"Tuesday provisional review. Confirmed XIs, executable named-bookmaker quote and latest club press conferences remain pending.\", \"sources\": [{\"url\": \"https://fantasy.premierleague.com/api/bootstrap-static/\", \"label\": \"Official FPL availability\"}, {\"url\": \"https://fantasy.premierleague.com/api/fixtures/\", \"label\": \"Official FPL fixtures\"}], \"schedule\": \"No midweek fixture identified in fetched public schedules; absence is not confirmed clearance.. Recheck minutes, injuries and rotation after Europe. No probability adjustment.\", \"checkedAt\": \"2026-12-15T12:22:45.377259+00:00\", \"availability\": [\"Chelsea — Sánchez: Has joined Como on loan for the rest of the season; Jörgensen: Has joined RC Strasbourg on loan for the rest of the season; James: Knee injury - Unknown return date; Chalobah: Has joined Como permanently; B.Badiashile: Has joined Napoli on loan for the rest of the season; Hato: Back injury - Unknown return date; M.Sarr: Has joined Real Sociedad on loan for the rest of the season; Caicedo: Back injury - 75% chance of playing; D.Essugo: Has joined RC Strasbourg on loan for the rest of the season; João Pedro: Thigh injury - Unknown return date; Marc Guiu: Has joined RB Leipzig permanently; Emegha: Hamstring injury - 50% chance of playing; Anselmino: Thigh injury - Unknown return date\", \"Aston Villa — Digne: Has joined Paris Saint-Germain permanently; Lindelöf: Hamstring injury - 75% chance of playing; A.García: Has joined Getafe on loan for the rest of the season; Nedeljkovic: Has joined Rangers on loan for the rest of the season; Bailey: Has joined Olympiakos permanently; Onana: Knee injury - Unknown return date; Iling Jr: Has joined Bolton Wanderers on loan for the rest of the season; Watkins: Has joined Al Hilal permanently; Garnacho: Ineligible to face parent club - Expected back 21 Dec; Lynch: Has joined Oxford United on loan until January; Goretzka: Unspecified injury - 75% chance of playing\"]}",
+      "season": "2026/27",
+      "snapshot": {
+        "away_n8": 8,
+        "home_n8": 8,
+        "away_n30": 30,
+        "home_n30": 30,
+        "away_vga8": 1.625,
+        "away_vgf8": 2.25,
+        "away_vn18": 18,
+        "home_vga8": 1.625,
+        "home_vgf8": 2.375,
+        "home_vn18": 18,
+        "away_ppg30": 1.3666666666666667,
+        "away_vppg8": 1.875,
+        "away_vxga8": 1.7150495764566585,
+        "away_vxgf8": 1.8825232582796365,
+        "fixture_id": 150,
+        "home_ppg30": 1.2666666666666666,
+        "home_vppg8": 2,
+        "home_vxga8": 1.5131616602977738,
+        "home_vxgf8": 1.922105194167234,
+        "away_vppg18": 1.3888888888888888,
+        "away_vxga18": 1.7105775895362927,
+        "away_vxgf18": 1.5752547814576163,
+        "home_vppg18": 1.5555555555555556,
+        "home_vxga18": 1.515294071243455,
+        "home_vxgf18": 1.9141411974076596,
+        "calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "league_away_xg": 1.3523646712979533,
+        "league_home_xg": 1.6372801069012959,
+        "away_vga8_capped": 1.6025,
+        "away_vgf8_capped": 1.9460288186743855,
+        "home_vga8_capped": 1.575861599864438,
+        "home_vgf8_capped": 2.0469879559241235,
+        "league_away_goals": 1.2619047619047619,
+        "league_home_goals": 1.5071428571428571,
+        "candidate_away_n10": 10,
+        "candidate_away_n24": 24,
+        "candidate_home_n10": 10,
+        "candidate_home_n24": 24,
+        "candidate_away_prob": 0.408390620573744,
+        "candidate_draw_prob": 0.240077007913565,
+        "candidate_home_prob": 0.351532371512691,
+        "candidate_away_ppg10": 1.8,
+        "candidate_home_ppg10": 1.6,
+        "goal_xg_residual_cap": 1,
+        "candidate_away_lambda": 1.591333628537188,
+        "candidate_home_lambda": 1.4609680175773898,
+        "candidate_calculated_at": "2026-12-15T12:23:22.433585+00:00",
+        "candidate_model_version": "v3_24_venue8_50_noppg"
+      },
+      "away_team": "Aston Villa",
+      "home_team": "Chelsea",
+      "fixture_id": 150,
+      "kickoff_time": "2026-12-21T20:00:00+00:00",
+      "market_source": null,
+      "market_away_odds": null,
+      "market_draw_odds": null,
+      "market_home_odds": null,
+      "market_snapshot_at": null,
+      "current": {
+        "h": 0.37538393184627367,
+        "d": 0.21825973953172204,
+        "a": 0.40635632862200416
+      },
+      "diagnostics": {
+        "venue8": {
+          "h": 0.3857621874780325,
+          "d": 0.22015978676557507,
+          "a": 0.3940780257563925
+        },
+        "venue18": {
+          "h": 0.42942736596154735,
+          "d": 0.22787891620790549,
+          "a": 0.3426937178305471
+        }
+      },
+      "scores": [
+        {
+          "home": 1,
+          "away": 1,
+          "probability": 0.10985104363998158,
+          "tied": false
+        },
+        {
+          "home": 1,
+          "away": 2,
+          "probability": 0.08740482993710444,
+          "tied": false
+        },
+        {
+          "home": 2,
+          "away": 1,
+          "probability": 0.08024443072775561,
+          "tied": false
+        }
+      ],
+      "favourite": {
+        "outcomes": [
+          "away"
+        ],
+        "probability": 0.408390620573744
+      }
+    }
+  ],
+  "coverage_gaps": [
+    "Brentford v Newcastle United: current comparison prices unavailable",
+    "AFC Bournemouth v Coventry City: current comparison prices unavailable",
+    "Leeds United v Fulham: current comparison prices unavailable",
+    "Manchester City v Hull City: current comparison prices unavailable",
+    "Liverpool v Tottenham Hotspur: current comparison prices unavailable",
+    "Brighton & Hove Albion v Ipswich Town: current comparison prices unavailable",
+    "Nottingham Forest v Everton: current comparison prices unavailable",
+    "Sunderland v Crystal Palace: current comparison prices unavailable",
+    "Arsenal v Manchester United: current comparison prices unavailable",
+    "Chelsea v Aston Villa: current comparison prices unavailable",
+    "Official club press conferences and confirmed XIs pending; FPL flags can lag announcements.",
+    "Understat/Transfermarkt historical mapping backlogs not changed by weekly worker; unresolved identities remain excluded.",
+    "European public schedules require official club/UEFA confirmation before any paper selection."
+  ]
+}

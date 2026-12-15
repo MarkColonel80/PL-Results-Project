@@ -690,3 +690,8 @@ See WEEKEND_REVIEW_2026-12-01.md, DATA_REFRESH_2026-12-01.md and data/full-refre
 ## Weekly cloud refresh 2026-12-08
 
 See WEEKEND_REVIEW_2026-12-08.md, DATA_REFRESH_2026-12-08.md and data/full-refresh-2026-12-08-checkpoint.json. Full round reviewed before append-only source imports; future-only snapshots refreshed. Production verification is retained in the worker receipt and Actions log.
+
+
+## Weekly cloud refresh 2026-12-15
+
+See WEEKEND_REVIEW_2026-12-15.md, DATA_REFRESH_2026-12-15.md and data/full-refresh-2026-12-15-checkpoint.json. Full round reviewed before append-only source imports; future-only snapshots refreshed. Production verification is retained in the worker receipt and Actions log.
