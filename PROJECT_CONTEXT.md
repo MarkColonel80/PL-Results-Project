@@ -1,6 +1,10 @@
 # PL Results Project — Persistent Project Context
 
-_Last updated: 2026-12-15_
+_Last updated: 2026-12-18_
+
+## GW16 Friday refresh · 18 December 2026
+
+[Weekend report](WEEKEND_GW16_2026-12-18.md) and [price and news record](data/weekend-2026-12-18-update.json). All ten upcoming fixtures now have source-linked news and best comparison odds from 17–18 named sportsbooks at 09:09 GMT. The temporary Latest odds view compares Friday’s 80/20 model with Tuesday’s probabilities at the same Friday prices. It expires per fixture at kick-off. City–Hull to draw at 7.00 is the only Friday 80/20 qualifier. No confirmed teams or approved paper bets. The original prospective trials, forecasts, paper ledger and schedule are unchanged. Settle only the original trials. Keep Friday’s review separate.
 
 ## Prospective strategy tracker from GW16
 

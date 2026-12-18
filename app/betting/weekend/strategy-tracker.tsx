@@ -3,7 +3,8 @@
 import {useState} from "react";
 import data from "../../../data/forward-trial.json";
 import comparisonData from "../../../data/forward-best.json";
-import {keys,names,summary,actual,net,type Entry,type Trial,type Strategy,type BestBook,type BestQuote} from "../../../lib/strategy-trial";
+import update from "../../../data/weekend-2026-12-18-update.json";
+import {keys,names,summary,actual,net,decide,type Entry,type Trial,type Strategy,type BestBook,type BestQuote} from "../../../lib/strategy-trial";
 import styles from "./strategy-tracker.module.css";
 
 const trial=data as unknown as Trial;
@@ -24,6 +25,10 @@ const descriptions={
  draw:"Increase the bookmaker’s draw probability by 10% relative to its starting value, then rescale all three probabilities to 100%."
 };
 
+type Review=typeof update.entries[number];
+const minPrice=(p:number)=>p>0?(Math.ceil(105/p-1e-10)/100).toFixed(2):"—";
+const resultPct=(v:number)=>(v>0?"+":"")+(100*v).toFixed(2)+"%";
+const originalBest=new Map(comparison.entries.map(e=>[e.id,e]));
 function BookTable({q,side}:{q:BestQuote;side:number}){
  const ordered=[...q.offers].sort((a,b)=>b.odds[side]-a.odds[side]);
  return <details className={styles.books}>
@@ -34,47 +39,107 @@ function BookTable({q,side}:{q:BestQuote;side:number}){
     {row.odds.map((v,i)=><td key={i}>{v===q.odds[i]?<b className={styles.flag}>{v.toFixed(2)}</b>:v.toFixed(2)}</td>)}
    </tr>)}</tbody>
   </table></div>
-  <p>Highest prices in bold. For ties we prefer William Hill, then a fixed order with Betfair last. *Betfair terms and any commission are unverified.</p>
+  <p>Highest prices in bold. For ties we prefer William Hill, then a fixed order with Betfair last. {q.book==="BettingScout"?"Sportsbook prices only. Exchanges excluded.":"*Betfair terms and any commission are unverified."}</p>
  </details>;
 }
 
-function Match({e,k,now}:{e:Entry;k:Strategy;now:number|null}){
+function Match({e,k,now,review,fixed}:{e:Entry;k:Strategy;now:number|null;review?:Review;fixed?:boolean}){
  const r=scores.get(e.id),f=e.forecasts[k],q=e.quote;
  const panel=q&&"offers" in q?q as BestQuote:null;
  const ref=reference.get(e.id),original=ref?.forecasts[k];
  const label=[e.home,"Draw",e.away];
+ const old=originalBest.get(e.id);
+ const was=old?.forecasts[k];
+ const wh=review?.quote.offers.find(o=>o.book==="William Hill");
+ const same=original&&review?decide(original.p,review.quote.odds):null;
  const book=f&&q?panel?.books[f.side]??q.book:"";
  const qualifiedOnlyHere=panel&&f?.take&&original&&!original.take;
  const newPick=panel&&f?.take&&original?.take&&f.side!==original.side;
  const ended=!!r||(now!==null&&now>=Date.parse(e.kickoff));
  const outcome=r? r.hg+"–"+r.ag : ended?"Awaiting result":"";
- const pick=f&&q&&f.take?label[f.side]+" @ "+q.odds[f.side].toFixed(2):f?"Pass":"No entry";
- return <details className={styles.match}>
+ const pick=f&&q&&(f.take||review)?label[f.side]+" @ "+q.odds[f.side].toFixed(2):f?"Pass":"No entry";
+ return <details className={styles.match+(review?" "+styles.preview:"")}>
   <summary>
    <span><b>{e.home} v {e.away}</b><small>{time(e.kickoff)}{outcome&&" · "+outcome}</small></span>
-   <span className={f?.take?styles.flag:styles.quiet}>{pick}{f?.take&&<small>{fmtBook(book)}{qualifiedOnlyHere?" · New qualifier":newPick?" · Pick changed":""}</small>}</span>
-   <span>{f?(f.ev>0?"+":"")+pct(f.ev):"—"}</span>
-   <span>{!f?.take?"—":r?<b className={actual(r)===f.side?"positive":"negative"}>{units(net(e,k,r))}</b>:ended?"Pending":"Open"}</span>
+   <span className={f?.take?styles.flag:styles.quiet}>{pick}{review&&f?<small>{f.take?"Qualifies":"Pass"} · {fmtBook(book)}</small>:f?.take&&<small>{fmtBook(book)}{qualifiedOnlyHere?" · New qualifier":newPick?" · Pick changed":""}</small>}</span>
+   <span>{f?resultPct(f.ev):"—"}</span>
+   <span>{review&&f?minPrice(f.p[f.side]):!f?.take?"—":r?<b className={actual(r)===f.side?"positive":"negative"}>{units(net(e,k,r))}</b>:ended?"Pending":"Open"}</span>
   </summary>
   <div className={styles.body}>
    {f&&q&&e.market?<><div className={styles.grid}>
     <b>Outcome</b><b>Home</b><b>Draw</b><b>Away</b>
     <span>Model</span>{f.p.map((p,i)=><span key={i}>{pct(p)}</span>)}
-    <span>WH fair</span>{e.market.map((p,i)=><span key={i}>{pct(p)}</span>)}
+    {review&&original&&<><span>Tue model</span>{original.p.map((p,i)=><span key={i}>{pct(p)}</span>)}</>}
+    {wh&&<><span>WH latest</span>{wh.odds.map((v,i)=><span key={i}>{v.toFixed(2)}</span>)}</>}
+    <span>{review?(fixed?"WH initial fair":"WH latest fair"):"WH fair"}</span>{e.market.map((p,i)=><span key={i}>{pct(p)}</span>)}
     {panel&&ref?.quote&&<><span>WH initial</span>{ref.quote.odds.map((v,i)=><span key={i}>{v.toFixed(2)}</span>)}</>}
     <span>{panel?"Best price":"Price"}</span>{q.odds.map((v,i)=><span key={i}>{v.toFixed(2)}</span>)}
+    {review&&old?.quote&&<><span>Tue best</span>{old.quote.odds.map((v,i)=><span key={i}>{v.toFixed(2)}</span>)}</>}
+    {review&&<><span>Min for 5%</span>{f.p.map((p,i)=><span key={i}>{minPrice(p)}</span>)}</>}
     {panel&&<><span>Offered by</span>{panel.books.map((v,i)=><span key={i} className={styles.provider}>{fmtBook(v)}</span>)}</>}
     <span>Est. return</span>{q.odds.map((v,i)=><span key={i}>{pct(f.p[i]*v-1)}</span>)}
     {r&&<><span>Avg close</span>{[0,1,2].map(i=><span key={i}>{r.close?.[i]?.toFixed(2)??"—"}</span>)}</>}
    </div>
-   {panel&&<><BookTable q={panel} side={f.side}/>
-    {ref?.quote&&original&&<p>William Hill at {time(ref.quote.observedAt)} UK · {original.take?label[original.side]+" @ "+ref.quote.odds[original.side].toFixed(2):"Pass"} · Best estimated return {pct(original.ev)}</p>}
+   {review&&<><p><b>Tuesday’s simulation</b> · {was?.take&&old?.quote?label[was.side]+" @ "+old.quote.odds[was.side].toFixed(2):"Pass"}
+    {same&&<> · With Tuesday’s probabilities at the latest prices, {same.take?label[same.side]+" qualifies":"pass"} ({resultPct(same.ev)}).</>}</p>
+    <p><b>{e.home}</b> · {review.news.home}<br/><b>{e.away}</b> · {review.news.away}</p>
+    <p>{review.news.schedule}</p>
    </>}
-   <p><a href={q.source} target="_blank" rel="noreferrer">{q.book} comparison ↗</a> · Read {time(q.observedAt)} UK · Frozen {time(e.recorded)} UK</p>
+   {panel&&<><BookTable q={panel} side={f.side}/>
+    {!review&&ref?.quote&&original&&<p>William Hill at {time(ref.quote.observedAt)} UK · {original.take?label[original.side]+" @ "+ref.quote.odds[original.side].toFixed(2):"Pass"} · Best estimated return {pct(original.ev)}</p>}
+   </>}
+   <p><a href={q.source} target="_blank" rel="noreferrer">{q.book} comparison ↗</a> · Read {time(q.observedAt)} UK · {review?"News checked "+time(review.news.checkedAt):"Frozen "+time(e.recorded)} UK</p>
    {r&&<p>{r.source?<a href={r.source} target="_blank" rel="noreferrer">Football-Data closing averages ↗</a>:"Closing prices unavailable"} · Recorded {time(r.recorded)} UK</p>}
    {!ended&&<a href={"#fixture-"+e.id}>See full fixture review ↓</a>}</>:e.reason}
   </div>
  </details>;
+}
+
+function Latest({entries,k,setK,now}:{entries:Review[];k:Strategy;setK:(key:Strategy)=>void;now:number|null}){
+ const [fixed,setFixed]=useState(false),[only,setOnly]=useState(false);
+ const rows=entries.map(review=>{
+  const initial=reference.get(review.id)!;
+  const e:Entry={...review};
+  if(fixed){
+   e.market=initial.market;
+   e.forecasts={};
+   for(const key of keys){
+    const f=initial.forecasts[key];
+    if(f)e.forecasts[key]=decide(f.p,review.quote.odds);
+   }
+  }
+  return {e,review};
+ });
+ const ranked=rows.filter(({e})=>e.forecasts[k]).sort((a,b)=>b.e.forecasts[k]!.ev-a.e.forecasts[k]!.ev);
+ const qualified=ranked.filter(({e})=>e.forecasts[k]?.take);
+ const count=entries.map(e=>e.quote.offers.length);
+ const range=Math.min(...count)===Math.max(...count)?String(count[0]):Math.min(...count)+"–"+Math.max(...count);
+ return <>
+  <div className={styles.compare}>
+   <div className={styles.tabs} role="group" aria-label="Model probabilities">
+    <button aria-pressed={!fixed} onClick={()=>setFixed(false)}>Latest model</button>
+    <button aria-pressed={fixed} onClick={()=>setFixed(true)}>Tuesday model</button>
+   </div>
+   <span>GW{update.round} · {time(entries[0].quote.observedAt)} UK · {range} bookmakers</span>
+  </div>
+  <div className={styles.options}>{keys.map(key=>{
+   const n=rows.filter(({e})=>e.forecasts[key]?.take).length;
+   return <button key={key} aria-pressed={k===key} onClick={()=>setK(key)}>
+    <b>{names[key]}</b><strong>{n} qualifying</strong>
+    <small>{rows.filter(({e})=>e.forecasts[key]).length} matches priced</small>
+   </button>;
+  })}</div>
+  <p>{descriptions[k]} {fixed?"Tuesday’s probabilities are held fixed against the latest prices.":"The market input uses Friday’s William Hill prices. Team form and research probabilities are unchanged."} Team news is shown for context. These estimates do not change the recorded simulations.</p>
+  <div className={styles.note}><strong>One outcome per match · 5% minimum estimated return</strong><span>Line-ups pending · prices may change · no stakes recorded</span></div>
+  <div className={styles.tools}>
+   <strong aria-live="polite">{qualified.length} of {ranked.length} qualify</strong>
+   <label><input type="checkbox" checked={only} onChange={ev=>setOnly(ev.target.checked)}/> Qualifying only</label>
+  </div>
+  <div className={styles.labels}><span>Fixture · UK time</span><span>Best outcome by return</span><span>Est. return</span><span>Min odds</span></div>
+  {(only?qualified:ranked).map(({e,review})=><Match key={String(fixed)+k+e.id} e={e} review={review} fixed={fixed} k={k} now={now}/>)}
+  {only&&!qualified.length&&<p>No prices meet the cutoff for this strategy.</p>}
+  <small>Min odds is the lowest two-decimal price that meets 5% for the outcome shown. Open a match for all prices, team news and sources. The highest return can still be negative. A model edge remains unproven.</small>
+ </>;
 }
 
 function Backtest(){
@@ -90,10 +155,15 @@ function Backtest(){
  </div>;
 }
 
-export default function StrategyTracker({now}:{now:number|null}){
+export default function StrategyTracker({now,active}:{now:number|null;active?:{fixture_id:number;kickoff_time:string;market_snapshot_at:string|null;home_team:string;away_team:string}[]}){
  const [k,setK]=useState<Strategy>("blend"),[round,setRound]=useState(rounds[0]);
  const [history,setHistory]=useState(false),[only,setOnly]=useState(false);
  const [best,setBest]=useState(true);
+ const [latest,setLatest]=useState(true);
+ const upcoming=update.entries.filter(e=>now!==null&&now<Date.parse(e.kickoff)&&!scores.has(e.id)&&reference.has(e.id)&&
+  active?.some(f=>f.fixture_id===e.id&&f.home_team===e.home&&f.away_team===e.away&&
+   Date.parse(f.kickoff_time)===Date.parse(e.kickoff)&&Date.parse(f.market_snapshot_at??"")===Date.parse(e.quote.observedAt)));
+ const showLatest=latest&&upcoming.length>0&&!history;
  const stats=best?bestStats:benchmarkStats;
  const rows=(best?bestTrial:trial).entries.filter(e=>e.round===round);
  const baseline=trial.entries.filter(e=>e.round===round&&e.forecasts[k]?.take).length;
@@ -103,9 +173,11 @@ export default function StrategyTracker({now}:{now:number|null}){
  const s=stats.find(x=>x.k===k)!;
  return <section className={"card "+styles.trial} id="strategies" aria-label="Strategy tracker">
   <div className={styles.top}><div><small>2026/27 · SIMULATIONS ONLY</small><h2>Strategy tracker</h2></div>
-   <div className={styles.tabs}><button aria-pressed={!history} onClick={()=>setHistory(false)}>From GW16</button><button aria-pressed={history} onClick={()=>setHistory(true)}>Backtest</button></div>
+   <div className={styles.tabs}>
+    {upcoming.length>0&&<button aria-pressed={showLatest} onClick={()=>{setLatest(true);setHistory(false)}}>Latest odds</button>}
+    <button aria-pressed={!history&&!showLatest} onClick={()=>{setLatest(false);setHistory(false)}}>From GW16</button><button aria-pressed={history} onClick={()=>setHistory(true)}>Backtest</button></div>
   </div>
-  {history?<Backtest/>:<>
+  {history?<Backtest/>:showLatest?<Latest entries={upcoming} k={k} setK={setK} now={now}/>:<>
    <div className={styles.compare}>
     <div className={styles.tabs} role="group" aria-label="Price comparison">
      <button aria-pressed={best} onClick={()=>setBest(true)}>Best prices</button>
