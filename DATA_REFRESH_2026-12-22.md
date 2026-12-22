@@ -1,0 +1,63 @@
+# Cloud refresh — 2026-12-22
+
+{
+  "reviewedRound": 16,
+  "imports": {
+    "matches": 10,
+    "canonical_matches": 10,
+    "match_source_ids": 20,
+    "player_match_stats": 399,
+    "lineups": 399,
+    "goals": 34,
+    "fpl_player_match_stats": 686,
+    "historical_market_odds": 10
+  },
+  "coverage_gaps": [
+    "Aston Villa v Leeds United: current comparison prices unavailable",
+    "Everton v Sunderland: current comparison prices unavailable",
+    "Fulham v Brighton & Hove Albion: current comparison prices unavailable",
+    "Ipswich Town v Brentford: current comparison prices unavailable",
+    "Tottenham Hotspur v AFC Bournemouth: current comparison prices unavailable",
+    "Hull City v Liverpool: current comparison prices unavailable",
+    "Newcastle United v Manchester City: current comparison prices unavailable",
+    "Coventry City v Chelsea: current comparison prices unavailable",
+    "Manchester United v Nottingham Forest: current comparison prices unavailable",
+    "Crystal Palace v Arsenal: current comparison prices unavailable",
+    "Official club press conferences and confirmed XIs pending; FPL flags can lag announcements.",
+    "Understat/Transfermarkt historical mapping backlogs not changed by weekly worker; unresolved identities remain excluded.",
+    "European public schedules require official club/UEFA confirmation before any paper selection.",
+    "Aston Villa v Leeds United: optional William Hill comparison unavailable (ValueError)",
+    "Everton v Sunderland: optional William Hill comparison unavailable (HTTPError)",
+    "Fulham v Brighton & Hove Albion: optional William Hill comparison unavailable (HTTPError)",
+    "Ipswich Town v Brentford: optional William Hill comparison unavailable (HTTPError)",
+    "Tottenham Hotspur v AFC Bournemouth: optional William Hill comparison unavailable (HTTPError)",
+    "Hull City v Liverpool: optional William Hill comparison unavailable (HTTPError)",
+    "Newcastle United v Manchester City: optional William Hill comparison unavailable (HTTPError)",
+    "Coventry City v Chelsea: optional William Hill comparison unavailable (HTTPError)",
+    "Manchester United v Nottingham Forest: optional William Hill comparison unavailable (HTTPError)",
+    "Crystal Palace v Arsenal: optional William Hill comparison unavailable (HTTPError)",
+    "Hull City v Liverpool — No verified William Hill prices at capture",
+    "Aston Villa v Leeds United — No verified William Hill prices at capture",
+    "Everton v Sunderland — No verified William Hill prices at capture",
+    "Fulham v Brighton & Hove Albion — No verified William Hill prices at capture",
+    "Ipswich Town v Brentford — No verified William Hill prices at capture",
+    "Tottenham Hotspur v AFC Bournemouth — No verified William Hill prices at capture",
+    "Newcastle United v Manchester City — No verified William Hill prices at capture",
+    "Coventry City v Chelsea — No verified William Hill prices at capture",
+    "Manchester United v Nottingham Forest — No verified William Hill prices at capture",
+    "Crystal Palace v Arsenal — No verified William Hill prices at capture",
+    "Hull City v Liverpool — No verified William Hill prices at capture",
+    "Aston Villa v Leeds United — No verified William Hill prices at capture",
+    "Everton v Sunderland — No verified William Hill prices at capture",
+    "Fulham v Brighton & Hove Albion — No verified William Hill prices at capture",
+    "Ipswich Town v Brentford — No verified William Hill prices at capture",
+    "Tottenham Hotspur v AFC Bournemouth — No verified William Hill prices at capture",
+    "Newcastle United v Manchester City — No verified William Hill prices at capture",
+    "Coventry City v Chelsea — No verified William Hill prices at capture",
+    "Manchester United v Nottingham Forest — No verified William Hill prices at capture",
+    "Crystal Palace v Arsenal — No verified William Hill prices at capture"
+  ],
+  "run": "https://github.com/MarkColonel80/PL-Results-Project/actions/runs/51017047262"
+}
+
+Production verification is recorded in the durable run receipts; publication is not success until that probe passes.

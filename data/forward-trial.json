@@ -571,7 +571,258 @@
           "take": false
         }
       }
+    },
+    {
+      "id": 156,
+      "round": 17,
+      "home": "Hull City",
+      "away": "Liverpool",
+      "kickoff": "2026-12-26T17:30:00+00:00",
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "calculated": "2026-12-22T09:19:46.247146+00:00",
+      "reason": "No verified William Hill prices at capture",
+      "quote": null,
+      "market": null,
+      "forecasts": {}
+    },
+    {
+      "id": 151,
+      "round": 17,
+      "home": "Aston Villa",
+      "away": "Leeds United",
+      "kickoff": "2026-12-26T12:30:00+00:00",
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "calculated": "2026-12-22T09:19:46.247146+00:00",
+      "reason": "No verified William Hill prices at capture",
+      "quote": null,
+      "market": null,
+      "forecasts": {}
+    },
+    {
+      "id": 152,
+      "round": 17,
+      "home": "Everton",
+      "away": "Sunderland",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "calculated": "2026-12-22T09:19:46.247146+00:00",
+      "reason": "No verified William Hill prices at capture",
+      "quote": null,
+      "market": null,
+      "forecasts": {}
+    },
+    {
+      "id": 153,
+      "round": 17,
+      "home": "Fulham",
+      "away": "Brighton & Hove Albion",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "calculated": "2026-12-22T09:19:46.247146+00:00",
+      "reason": "No verified William Hill prices at capture",
+      "quote": null,
+      "market": null,
+      "forecasts": {}
+    },
+    {
+      "id": 154,
+      "round": 17,
+      "home": "Ipswich Town",
+      "away": "Brentford",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "calculated": "2026-12-22T09:19:46.247146+00:00",
+      "reason": "No verified William Hill prices at capture",
+      "quote": null,
+      "market": null,
+      "forecasts": {}
+    },
+    {
+      "id": 155,
+      "round": 17,
+      "home": "Tottenham Hotspur",
+      "away": "AFC Bournemouth",
+      "kickoff": "2026-12-26T15:00:00+00:00",
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "calculated": "2026-12-22T09:19:46.247146+00:00",
+      "reason": "No verified William Hill prices at capture",
+      "quote": null,
+      "market": null,
+      "forecasts": {}
+    },
+    {
+      "id": 157,
+      "round": 17,
+      "home": "Newcastle United",
+      "away": "Manchester City",
+      "kickoff": "2026-12-26T20:00:00+00:00",
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "calculated": "2026-12-22T09:19:46.247146+00:00",
+      "reason": "No verified William Hill prices at capture",
+      "quote": null,
+      "market": null,
+      "forecasts": {}
+    },
+    {
+      "id": 158,
+      "round": 17,
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "kickoff": "2026-12-27T14:00:00+00:00",
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "calculated": "2026-12-22T09:19:46.247146+00:00",
+      "reason": "No verified William Hill prices at capture",
+      "quote": null,
+      "market": null,
+      "forecasts": {}
+    },
+    {
+      "id": 159,
+      "round": 17,
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "kickoff": "2026-12-27T16:30:00+00:00",
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "calculated": "2026-12-22T09:19:46.247146+00:00",
+      "reason": "No verified William Hill prices at capture",
+      "quote": null,
+      "market": null,
+      "forecasts": {}
+    },
+    {
+      "id": 160,
+      "round": 17,
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "kickoff": "2026-12-27T19:00:00+00:00",
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "calculated": "2026-12-22T09:19:46.247146+00:00",
+      "reason": "No verified William Hill prices at capture",
+      "quote": null,
+      "market": null,
+      "forecasts": {}
     }
   ],
-  "results": []
+  "results": [
+    {
+      "id": 141,
+      "hg": 1,
+      "ag": 4,
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "close": [
+        1.98,
+        3.69,
+        3.52
+      ],
+      "source": "https://www.football-data.co.uk/mmz4281/2627/E0.csv"
+    },
+    {
+      "id": 142,
+      "hg": 1,
+      "ag": 1,
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "close": [
+        1.39,
+        5.01,
+        7.06
+      ],
+      "source": "https://www.football-data.co.uk/mmz4281/2627/E0.csv"
+    },
+    {
+      "id": 143,
+      "hg": 3,
+      "ag": 0,
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "close": [
+        1.87,
+        3.28,
+        4.43
+      ],
+      "source": "https://www.football-data.co.uk/mmz4281/2627/E0.csv"
+    },
+    {
+      "id": 144,
+      "hg": 2,
+      "ag": 1,
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "close": [
+        1.2,
+        7.28,
+        11.38
+      ],
+      "source": "https://www.football-data.co.uk/mmz4281/2627/E0.csv"
+    },
+    {
+      "id": 145,
+      "hg": 2,
+      "ag": 1,
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "close": [
+        1.81,
+        4.01,
+        3.86
+      ],
+      "source": "https://www.football-data.co.uk/mmz4281/2627/E0.csv"
+    },
+    {
+      "id": 146,
+      "hg": 4,
+      "ag": 0,
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "close": [
+        1.28,
+        5.82,
+        9.34
+      ],
+      "source": "https://www.football-data.co.uk/mmz4281/2627/E0.csv"
+    },
+    {
+      "id": 147,
+      "hg": 2,
+      "ag": 1,
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "close": [
+        2.36,
+        3.2,
+        3.1
+      ],
+      "source": "https://www.football-data.co.uk/mmz4281/2627/E0.csv"
+    },
+    {
+      "id": 148,
+      "hg": 2,
+      "ag": 2,
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "close": [
+        2.56,
+        3.07,
+        2.9
+      ],
+      "source": "https://www.football-data.co.uk/mmz4281/2627/E0.csv"
+    },
+    {
+      "id": 149,
+      "hg": 3,
+      "ag": 2,
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "close": [
+        1.39,
+        5.33,
+        6.59
+      ],
+      "source": "https://www.football-data.co.uk/mmz4281/2627/E0.csv"
+    },
+    {
+      "id": 150,
+      "hg": 0,
+      "ag": 2,
+      "recorded": "2026-12-22T09:20:07.669Z",
+      "close": [
+        2.01,
+        3.71,
+        3.4
+      ],
+      "source": "https://www.football-data.co.uk/mmz4281/2627/E0.csv"
+    }
+  ]
 }
