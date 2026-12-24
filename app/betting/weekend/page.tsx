@@ -2,7 +2,7 @@
 
 import {useEffect,useMemo,useState} from "react";
 import StrategyTracker from "./strategy-tracker";
-import update from "../../../data/weekend-2026-12-18-update.json";
+import update from "../../../data/weekend-2026-12-24-update.json";
 import Link from "next/link";
 import {supabase} from "../../../lib/supabase";
 import {defaultWeekend,groupWeekendFixtures,weekendLabel} from "../../../lib/weekend-rounds";

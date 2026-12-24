@@ -1,0 +1,2389 @@
+{
+ "season": "2026/27",
+ "round": 17,
+ "formThrough": "2026-12-21",
+ "entries": [
+  {
+   "id": 151,
+   "round": 17,
+   "home": "Aston Villa",
+   "away": "Leeds United",
+   "kickoff": "2026-12-26T12:30:00+00:00",
+   "recorded": "2026-12-24T15:50:40.229Z",
+   "calculated": "2026-12-22T09:19:46.247146+00:00",
+   "reason": null,
+   "quote": {
+    "source": "https://bettingscout.co.uk/football/premier-league/aston-villa-v-leeds-united-2026-12-26",
+    "book": "BettingScout",
+    "observedAt": "2026-12-24T15:46:58Z",
+    "offers": [
+     {
+      "book": "William Hill",
+      "odds": [
+       2.15,
+       3.25,
+       3.1
+      ]
+     },
+     {
+      "book": "888sport",
+      "odds": [
+       2.2,
+       3.3,
+       3.1
+      ]
+     },
+     {
+      "book": "Betway",
+      "odds": [
+       2.15,
+       3.4,
+       3.2
+      ]
+     },
+     {
+      "book": "Coral",
+      "odds": [
+       2.2,
+       3.5,
+       3.2
+      ]
+     },
+     {
+      "book": "Grosvenor Sport",
+      "odds": [
+       2.14,
+       3.45,
+       3.35
+      ]
+     },
+     {
+      "book": "Ladbrokes",
+      "odds": [
+       2.2,
+       3.5,
+       3.2
+      ]
+     },
+     {
+      "book": "LiveScore Bet",
+      "odds": [
+       2.08,
+       3.35,
+       3.25
+      ]
+     },
+     {
+      "book": "Paddy Power",
+      "odds": [
+       2.1,
+       3.3,
+       3.3
+      ]
+     },
+     {
+      "book": "Sky Bet",
+      "odds": [
+       2.1,
+       3.3,
+       3.3
+      ]
+     },
+     {
+      "book": "Unibet",
+      "odds": [
+       2.2,
+       3.5,
+       3.25
+      ]
+     },
+     {
+      "book": "Virgin Bet",
+      "odds": [
+       2.08,
+       3.35,
+       3.25
+      ]
+     },
+     {
+      "book": "Betano",
+      "odds": [
+       2,
+       3.4,
+       2.9
+      ]
+     },
+     {
+      "book": "Betfred",
+      "odds": [
+       2.2,
+       3.4,
+       3.25
+      ]
+     },
+     {
+      "book": "BetVictor",
+      "odds": [
+       2,
+       3.4,
+       2.9
+      ]
+     },
+     {
+      "book": "BoyleSports",
+      "odds": [
+       2.15,
+       3.5,
+       3.3
+      ]
+     },
+     {
+      "book": "Casumo",
+      "odds": [
+       2.1,
+       3.4,
+       3.1
+      ]
+     },
+     {
+      "book": "LeoVegas",
+      "odds": [
+       2.25,
+       3.35,
+       2.95
+      ]
+     },
+     {
+      "book": "Betfair Sportsbook",
+      "odds": [
+       2.15,
+       3.4,
+       3.4
+      ]
+     }
+    ],
+    "odds": [
+     2.25,
+     3.5,
+     3.4
+    ],
+    "books": [
+     "LeoVegas",
+     "Coral",
+     "Betfair Sportsbook"
+    ]
+   },
+   "market": [
+    0.4246127910652197,
+    0.2808976925508377,
+    0.2944895163839427
+   ],
+   "forecasts": {
+    "research": {
+     "p": [
+      0.347882482937303,
+      0.285362283403049,
+      0.366755233659648
+     ],
+     "side": 2,
+     "ev": 0.24696779444280326,
+     "take": true
+    },
+    "blend": {
+     "p": [
+      0.4196734430814196,
+      0.27857007126646305,
+      0.30175648565211755
+     ],
+     "side": 2,
+     "ev": 0.0259720512171997,
+     "take": false
+    },
+    "draw": {
+     "p": [
+      0.41301139624497823,
+      0.30054521603673034,
+      0.28644338771829136
+     ],
+     "side": 1,
+     "ev": 0.05190825612855621,
+     "take": true
+    }
+   },
+   "news": {
+    "checkedAt": "2026-12-24T15:50:15Z",
+    "home": "Gomes is suspended and Goretzka, Onana and Lindelöf remain out.",
+    "away": "Ampadu is suspended. Stach and Gudmundsson are doubts. Okafor is back in training.",
+    "schedule": "Villa played on Monday night. Leeds last played on Saturday. Check both midfields before the early kick-off.",
+    "availability": [],
+    "teams": "Starting line-ups are unconfirmed. Prices are for comparison only. No paper stake has been recorded.",
+    "sources": [
+     {
+      "label": "Premier League preview",
+      "url": "https://www.premierleague.com/en/news/4803742"
+     },
+     {
+      "label": "Thursday press conferences",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/fpl-gameweek-17-team-news-xmas-eves-live-injury-updates"
+     },
+     {
+      "label": "Leeds",
+      "url": "https://www.leedsunited.com/en/news/daniel-farke-reveals-fresh-injury-doubts-along-with-possible-good-news-for-aston-villa-clash"
+     },
+     {
+      "label": "Compare prices",
+      "url": "https://bettingscout.co.uk/football/premier-league/aston-villa-v-leeds-united-2026-12-26"
+     }
+    ]
+   },
+   "team": [
+    0.39991605114621886,
+    0.26925958612896445,
+    0.33082436272481675
+   ]
+  },
+  {
+   "id": 152,
+   "round": 17,
+   "home": "Everton",
+   "away": "Sunderland",
+   "kickoff": "2026-12-26T15:00:00+00:00",
+   "recorded": "2026-12-24T15:50:40.232Z",
+   "calculated": "2026-12-22T09:19:46.247146+00:00",
+   "reason": null,
+   "quote": {
+    "source": "https://bettingscout.co.uk/football/premier-league/everton-v-sunderland-2026-12-26",
+    "book": "BettingScout",
+    "observedAt": "2026-12-24T15:46:58Z",
+    "offers": [
+     {
+      "book": "William Hill",
+      "odds": [
+       1.85,
+       3.3,
+       4.2
+      ]
+     },
+     {
+      "book": "888sport",
+      "odds": [
+       1.85,
+       3.3,
+       4.2
+      ]
+     },
+     {
+      "book": "Betway",
+      "odds": [
+       1.85,
+       3.4,
+       4.33
+      ]
+     },
+     {
+      "book": "Coral",
+      "odds": [
+       1.85,
+       3.5,
+       4.33
+      ]
+     },
+     {
+      "book": "Grosvenor Sport",
+      "odds": [
+       1.81,
+       3.5,
+       4.6
+      ]
+     },
+     {
+      "book": "Ladbrokes",
+      "odds": [
+       1.83,
+       3.5,
+       4.33
+      ]
+     },
+     {
+      "book": "LiveScore Bet",
+      "odds": [
+       1.77,
+       3.4,
+       4.5
+      ]
+     },
+     {
+      "book": "Paddy Power",
+      "odds": [
+       1.85,
+       3.4,
+       4.33
+      ]
+     },
+     {
+      "book": "Sky Bet",
+      "odds": [
+       1.85,
+       3.3,
+       4.33
+      ]
+     },
+     {
+      "book": "Unibet",
+      "odds": [
+       1.88,
+       3.5,
+       4.35
+      ]
+     },
+     {
+      "book": "Virgin Bet",
+      "odds": [
+       1.77,
+       3.4,
+       4.5
+      ]
+     },
+     {
+      "book": "Betano",
+      "odds": [
+       1.77,
+       3.4,
+       3.9
+      ]
+     },
+     {
+      "book": "Betfred",
+      "odds": [
+       1.83,
+       3.4,
+       4.5
+      ]
+     },
+     {
+      "book": "BetVictor",
+      "odds": [
+       1.77,
+       3.4,
+       3.9
+      ]
+     },
+     {
+      "book": "BoyleSports",
+      "odds": [
+       1.87,
+       3.4,
+       4.33
+      ]
+     },
+     {
+      "book": "Casumo",
+      "odds": [
+       1.83,
+       3.4,
+       4.2
+      ]
+     },
+     {
+      "book": "LeoVegas",
+      "odds": [
+       1.85,
+       3.4,
+       4.1
+      ]
+     },
+     {
+      "book": "Betfair Sportsbook",
+      "odds": [
+       1.87,
+       3.4,
+       4.5
+      ]
+     }
+    ],
+    "odds": [
+     1.88,
+     3.5,
+     4.6
+    ],
+    "books": [
+     "Unibet",
+     "Coral",
+     "Grosvenor Sport"
+    ]
+   },
+   "market": [
+    0.4997295835586803,
+    0.280151433207139,
+    0.2201189832341806
+   ],
+   "forecasts": {
+    "research": {
+     "p": [
+      0.432777219640852,
+      0.270945947238346,
+      0.296276833120802
+     ],
+     "side": 2,
+     "ev": 0.36287343235568903,
+     "take": true
+    },
+    "blend": {
+     "p": [
+      0.49410502253629635,
+      0.27082172416522116,
+      0.2350732532984825
+     ],
+     "side": 2,
+     "ev": 0.08133696517301936,
+     "take": true
+    },
+    "draw": {
+     "p": [
+      0.48611111111111105,
+      0.29976851851851855,
+      0.21412037037037035
+     ],
+     "side": 1,
+     "ev": 0.04918981481481488,
+     "take": false
+    }
+   },
+   "news": {
+    "checkedAt": "2026-12-24T15:50:15Z",
+    "home": "Garner is suspended and Nørgaard remains out. Moyes gave no clear update on Hackney.",
+    "away": "Brobbey has suffered a fresh injury. Xhaka and Le Fée remain out. Isidor has resumed training, with his role still uncertain.",
+    "schedule": "Check who leads Sunderland’s attack and who replaces Garner. The away price is sensitive to both decisions.",
+    "availability": [],
+    "teams": "Starting line-ups are unconfirmed. Prices are for comparison only. No paper stake has been recorded.",
+    "sources": [
+     {
+      "label": "Premier League preview",
+      "url": "https://www.premierleague.com/en/news/4803742"
+     },
+     {
+      "label": "Thursday press conferences",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/fpl-gameweek-17-team-news-xmas-eves-live-injury-updates"
+     },
+     {
+      "label": "Sunderland update",
+      "url": "https://www.premierleague.com/en/news/4803824/le-bris-offers-huge-update-on-brobbey-injury"
+     },
+     {
+      "label": "Guardian team news",
+      "url": "https://www.theguardian.com/football/2026/dec/23/premier-league-news-mikel-arteta-arsenal-bukayo-saka-injury-return-date-sunderland-liverpool"
+     },
+     {
+      "label": "Compare prices",
+      "url": "https://bettingscout.co.uk/football/premier-league/everton-v-sunderland-2026-12-26"
+     }
+    ]
+   },
+   "team": [
+    0.47160677844676036,
+    0.2335028879975497,
+    0.29489033355568994
+   ]
+  },
+  {
+   "id": 153,
+   "round": 17,
+   "home": "Fulham",
+   "away": "Brighton & Hove Albion",
+   "kickoff": "2026-12-26T15:00:00+00:00",
+   "recorded": "2026-12-24T15:50:40.233Z",
+   "calculated": "2026-12-22T09:19:46.247146+00:00",
+   "reason": null,
+   "quote": {
+    "source": "https://bettingscout.co.uk/football/premier-league/fulham-v-brighton-2026-12-26",
+    "book": "BettingScout",
+    "observedAt": "2026-12-24T15:46:58Z",
+    "offers": [
+     {
+      "book": "William Hill",
+      "odds": [
+       3.8,
+       3.4,
+       1.85
+      ]
+     },
+     {
+      "book": "888sport",
+      "odds": [
+       3.8,
+       3.5,
+       1.91
+      ]
+     },
+     {
+      "book": "Betway",
+      "odds": [
+       3.8,
+       3.6,
+       1.85
+      ]
+     },
+     {
+      "book": "Coral",
+      "odds": [
+       3.9,
+       3.6,
+       1.85
+      ]
+     },
+     {
+      "book": "Grosvenor Sport",
+      "odds": [
+       4.1,
+       3.7,
+       1.85
+      ]
+     },
+     {
+      "book": "Ladbrokes",
+      "odds": [
+       3.9,
+       3.6,
+       1.85
+      ]
+     },
+     {
+      "book": "LiveScore Bet",
+      "odds": [
+       3.95,
+       3.6,
+       1.82
+      ]
+     },
+     {
+      "book": "Paddy Power",
+      "odds": [
+       4,
+       3.6,
+       1.87
+      ]
+     },
+     {
+      "book": "Sky Bet",
+      "odds": [
+       3.9,
+       3.6,
+       1.85
+      ]
+     },
+     {
+      "book": "Unibet",
+      "odds": [
+       3.9,
+       3.6,
+       1.93
+      ]
+     },
+     {
+      "book": "Virgin Bet",
+      "odds": [
+       3.95,
+       3.6,
+       1.82
+      ]
+     },
+     {
+      "book": "Betano",
+      "odds": [
+       3.5,
+       3.6,
+       1.77
+      ]
+     },
+     {
+      "book": "Betfred",
+      "odds": [
+       3.75,
+       3.75,
+       1.9
+      ]
+     },
+     {
+      "book": "BetVictor",
+      "odds": [
+       3.5,
+       3.6,
+       1.77
+      ]
+     },
+     {
+      "book": "BoyleSports",
+      "odds": [
+       4,
+       3.6,
+       1.87
+      ]
+     },
+     {
+      "book": "Casumo",
+      "odds": [
+       3.9,
+       3.4,
+       1.85
+      ]
+     },
+     {
+      "book": "LeoVegas",
+      "odds": [
+       3.7,
+       3.6,
+       1.88
+      ]
+     },
+     {
+      "book": "Betfair Sportsbook",
+      "odds": [
+       4,
+       3.7,
+       1.91
+      ]
+     }
+    ],
+    "odds": [
+     4.1,
+     3.75,
+     1.93
+    ],
+    "books": [
+     "Grosvenor Sport",
+     "Betfred",
+     "Unibet"
+    ]
+   },
+   "market": [
+    0.2397103658536585,
+    0.2679115853658537,
+    0.49237804878048774
+   ],
+   "forecasts": {
+    "research": {
+     "p": [
+      0.274589706447988,
+      0.263241660040901,
+      0.462168633511111
+     ],
+     "side": 0,
+     "ev": 0.12581779643675084,
+     "take": true
+    },
+    "blend": {
+     "p": [
+      0.23998299109480664,
+      0.2763735991801925,
+      0.48364340972500086
+     ],
+     "side": 1,
+     "ev": 0.03640099692572196,
+     "take": false
+    },
+    "draw": {
+     "p": [
+      0.23345581412611807,
+      0.2870133244256393,
+      0.4795308614482425
+     ],
+     "side": 1,
+     "ev": 0.07629996659614746,
+     "take": true
+    }
+   },
+   "news": {
+    "checkedAt": "2026-12-24T15:50:15Z",
+    "home": "Robinson and Charles are suspended. Smith Rowe and Larsson could return after training this week.",
+    "away": "Dunk remains out. Mitoma is due back in training after Boxing Day.",
+    "schedule": "Fulham may change shape in Robinson’s absence. Check how Brighton rotate their wide players.",
+    "availability": [],
+    "teams": "Starting line-ups are unconfirmed. Prices are for comparison only. No paper stake has been recorded.",
+    "sources": [
+     {
+      "label": "Premier League preview",
+      "url": "https://www.premierleague.com/en/news/4803742"
+     },
+     {
+      "label": "Thursday press conferences",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/fpl-gameweek-17-team-news-xmas-eves-live-injury-updates"
+     },
+     {
+      "label": "Brighton",
+      "url": "https://www.brightonandhovealbion.com/media-article/fulham-team-news-update-on-dunk-mitoma-and-tzimas-december-2026"
+     },
+     {
+      "label": "Compare prices",
+      "url": "https://bettingscout.co.uk/football/premier-league/fulham-v-brighton-2026-12-26"
+     }
+    ]
+   },
+   "team": [
+    0.24107349205939907,
+    0.3102216544375477,
+    0.44870485350305334
+   ]
+  },
+  {
+   "id": 154,
+   "round": 17,
+   "home": "Ipswich Town",
+   "away": "Brentford",
+   "kickoff": "2026-12-26T15:00:00+00:00",
+   "recorded": "2026-12-24T15:50:40.234Z",
+   "calculated": "2026-12-22T09:19:46.247146+00:00",
+   "reason": null,
+   "quote": {
+    "source": "https://bettingscout.co.uk/football/premier-league/ipswich-town-v-brentford-2026-12-26",
+    "book": "BettingScout",
+    "observedAt": "2026-12-24T15:46:58Z",
+    "offers": [
+     {
+      "book": "William Hill",
+      "odds": [
+       4.2,
+       3.9,
+       1.7
+      ]
+     },
+     {
+      "book": "888sport",
+      "odds": [
+       4.33,
+       3.9,
+       1.7
+      ]
+     },
+     {
+      "book": "Betway",
+      "odds": [
+       4.33,
+       4.2,
+       1.67
+      ]
+     },
+     {
+      "book": "Coral",
+      "odds": [
+       4.4,
+       4.2,
+       1.7
+      ]
+     },
+     {
+      "book": "Grosvenor Sport",
+      "odds": [
+       4.6,
+       4.1,
+       1.68
+      ]
+     },
+     {
+      "book": "Ladbrokes",
+      "odds": [
+       4.4,
+       4.2,
+       1.7
+      ]
+     },
+     {
+      "book": "LiveScore Bet",
+      "odds": [
+       4.5,
+       4,
+       1.65
+      ]
+     },
+     {
+      "book": "Paddy Power",
+      "odds": [
+       4.5,
+       4,
+       1.67
+      ]
+     },
+     {
+      "book": "Sky Bet",
+      "odds": [
+       4.5,
+       4,
+       1.67
+      ]
+     },
+     {
+      "book": "Unibet",
+      "odds": [
+       4.5,
+       4.25,
+       1.7
+      ]
+     },
+     {
+      "book": "Virgin Bet",
+      "odds": [
+       4.5,
+       4,
+       1.65
+      ]
+     },
+     {
+      "book": "Betano",
+      "odds": [
+       3.9,
+       4,
+       1.6
+      ]
+     },
+     {
+      "book": "Betfred",
+      "odds": [
+       4.5,
+       4.2,
+       1.67
+      ]
+     },
+     {
+      "book": "BetVictor",
+      "odds": [
+       3.9,
+       4,
+       1.6
+      ]
+     },
+     {
+      "book": "BoyleSports",
+      "odds": [
+       4.5,
+       4.2,
+       1.67
+      ]
+     },
+     {
+      "book": "Casumo",
+      "odds": [
+       4.33,
+       4,
+       1.67
+      ]
+     },
+     {
+      "book": "LeoVegas",
+      "odds": [
+       4.3,
+       3.9,
+       1.7
+      ]
+     },
+     {
+      "book": "Betfair Sportsbook",
+      "odds": [
+       4.6,
+       4.2,
+       1.7
+      ]
+     }
+    ],
+    "odds": [
+     4.6,
+     4.25,
+     1.7
+    ],
+    "books": [
+     "Grosvenor Sport",
+     "Unibet",
+     "William Hill"
+    ]
+   },
+   "market": [
+    0.21990049751243776,
+    0.23681592039800994,
+    0.5432835820895522
+   ],
+   "forecasts": {
+    "research": {
+     "p": [
+      0.26137895657503,
+      0.241922494898622,
+      0.496698548526348
+     ],
+     "side": 0,
+     "ev": 0.20234320024513797,
+     "take": true
+    },
+    "blend": {
+     "p": [
+      0.21998224496559993,
+      0.23299469976467527,
+      0.5470230552697248
+     ],
+     "side": 0,
+     "ev": 0.01191832684175953,
+     "take": false
+    },
+    "draw": {
+     "p": [
+      0.2148133748055987,
+      0.25447122861586313,
+      0.5307153965785381
+     ],
+     "side": 1,
+     "ev": 0.08150272161741823,
+     "take": true
+    }
+   },
+   "news": {
+    "checkedAt": "2026-12-24T15:50:15Z",
+    "home": "Caretaker Sone Aluko says Lukić is fit again. Palacios and Furlong remain out.",
+    "away": "Kelleher is suspended. Valdimarsson is expected to replace him in goal.",
+    "schedule": "Uncertainty over Ipswich’s formation and the goalkeeper change make both starting teams important.",
+    "availability": [],
+    "teams": "Starting line-ups are unconfirmed. Prices are for comparison only. No paper stake has been recorded.",
+    "sources": [
+     {
+      "label": "Premier League preview",
+      "url": "https://www.premierleague.com/en/news/4803742"
+     },
+     {
+      "label": "Thursday press conferences",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/24/fpl-gameweek-17-team-news-xmas-eves-live-injury-updates"
+     },
+     {
+      "label": "Wednesday press conferences",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates?hc_page=-1"
+     },
+     {
+      "label": "Brentford",
+      "url": "https://www.brentfordfc.com/en/news/match-previews-ipswich-town-v-brentford-premier-league-26-12-2026"
+     },
+     {
+      "label": "Compare prices",
+      "url": "https://bettingscout.co.uk/football/premier-league/ipswich-town-v-brentford-2026-12-26"
+     }
+    ]
+   },
+   "team": [
+    0.22030923477824849,
+    0.21770981723133645,
+    0.5619809479904151
+   ]
+  },
+  {
+   "id": 155,
+   "round": 17,
+   "home": "Tottenham Hotspur",
+   "away": "AFC Bournemouth",
+   "kickoff": "2026-12-26T15:00:00+00:00",
+   "recorded": "2026-12-24T15:50:40.235Z",
+   "calculated": "2026-12-22T09:19:46.247146+00:00",
+   "reason": null,
+   "quote": {
+    "source": "https://bettingscout.co.uk/football/premier-league/tottenham-hotspur-v-bournemouth-2026-12-26",
+    "book": "BettingScout",
+    "observedAt": "2026-12-24T15:46:58Z",
+    "offers": [
+     {
+      "book": "William Hill",
+      "odds": [
+       2.15,
+       3.3,
+       3
+      ]
+     },
+     {
+      "book": "888sport",
+      "odds": [
+       2.2,
+       3.4,
+       3
+      ]
+     },
+     {
+      "book": "Betway",
+      "odds": [
+       2.2,
+       3.5,
+       3
+      ]
+     },
+     {
+      "book": "Coral",
+      "odds": [
+       2.25,
+       3.5,
+       3.1
+      ]
+     },
+     {
+      "book": "Grosvenor Sport",
+      "odds": [
+       2.14,
+       3.6,
+       3.2
+      ]
+     },
+     {
+      "book": "Ladbrokes",
+      "odds": [
+       2.2,
+       3.5,
+       3
+      ]
+     },
+     {
+      "book": "LiveScore Bet",
+      "odds": [
+       2.1,
+       3.5,
+       3.1
+      ]
+     },
+     {
+      "book": "Paddy Power",
+      "odds": [
+       2.2,
+       3.4,
+       3
+      ]
+     },
+     {
+      "book": "Sky Bet",
+      "odds": [
+       2.2,
+       3.4,
+       3
+      ]
+     },
+     {
+      "book": "Unibet",
+      "odds": [
+       2.3,
+       3.5,
+       3.1
+      ]
+     },
+     {
+      "book": "Virgin Bet",
+      "odds": [
+       2.1,
+       3.5,
+       3.1
+      ]
+     },
+     {
+      "book": "Betano",
+      "odds": [
+       2.05,
+       3.5,
+       2.75
+      ]
+     },
+     {
+      "book": "Betfred",
+      "odds": [
+       2.25,
+       3.5,
+       3.1
+      ]
+     },
+     {
+      "book": "BetVictor",
+      "odds": [
+       2.05,
+       3.5,
+       2.75
+      ]
+     },
+     {
+      "book": "BoyleSports",
+      "odds": [
+       2.2,
+       3.5,
+       3.2
+      ]
+     },
+     {
+      "book": "Casumo",
+      "odds": [
+       2.2,
+       3.4,
+       2.9
+      ]
+     },
+     {
+      "book": "LeoVegas",
+      "odds": [
+       2.18,
+       3.45,
+       3.05
+      ]
+     },
+     {
+      "book": "Betfair Sportsbook",
+      "odds": [
+       2.25,
+       3.5,
+       3.1
+      ]
+     }
+    ],
+    "odds": [
+     2.3,
+     3.6,
+     3.2
+    ],
+    "books": [
+     "Unibet",
+     "Grosvenor Sport",
+     "Grosvenor Sport"
+    ]
+   },
+   "market": [
+    0.4222648752399232,
+    0.2751119641714651,
+    0.3026231605886116
+   ],
+   "forecasts": {
+    "research": {
+     "p": [
+      0.382931306022112,
+      0.29183230841559,
+      0.325236385562298
+     ],
+     "side": 1,
+     "ev": 0.05059631029612399,
+     "take": true
+    },
+    "blend": {
+     "p": [
+      0.41468152052830054,
+      0.2739235591101674,
+      0.31139492036153205
+     ],
+     "side": 2,
+     "ev": -0.003536254843097386,
+     "take": false
+    },
+    "draw": {
+     "p": [
+      0.410958904109589,
+      0.29452054794520555,
+      0.2945205479452055
+     ],
+     "side": 1,
+     "ev": 0.06027397260273992,
+     "take": true
+    }
+   },
+   "news": {
+    "checkedAt": "2026-12-24T15:50:15Z",
+    "home": "Williams-Barnett is available again. Tosin, Mudryk, Simons and Savio remain out.",
+    "away": "Scott is fit to play after leaving the last match with blurred vision.",
+    "schedule": "Check whether Solanke or Marmoush starts up front. Spurs play again on Tuesday.",
+    "availability": [],
+    "teams": "Starting line-ups are unconfirmed. Prices are for comparison only. No paper stake has been recorded.",
+    "sources": [
+     {
+      "label": "Premier League preview",
+      "url": "https://www.premierleague.com/en/news/4803742"
+     },
+     {
+      "label": "Wednesday press conferences",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates?hc_page=-1"
+     },
+     {
+      "label": "Compare prices",
+      "url": "https://bettingscout.co.uk/football/premier-league/tottenham-hotspur-v-bournemouth-2026-12-26"
+     }
+    ]
+   },
+   "team": [
+    0.3843481016818097,
+    0.26916993886497653,
+    0.34648195945321375
+   ]
+  },
+  {
+   "id": 156,
+   "round": 17,
+   "home": "Hull City",
+   "away": "Liverpool",
+   "kickoff": "2026-12-26T17:30:00+00:00",
+   "recorded": "2026-12-24T15:50:40.236Z",
+   "calculated": "2026-12-22T09:19:46.247146+00:00",
+   "reason": null,
+   "quote": {
+    "source": "https://bettingscout.co.uk/football/premier-league/hull-city-v-liverpool-2026-12-26",
+    "book": "BettingScout",
+    "observedAt": "2026-12-24T15:46:58Z",
+    "offers": [
+     {
+      "book": "William Hill",
+      "odds": [
+       5,
+       4.2,
+       1.5
+      ]
+     },
+     {
+      "book": "888sport",
+      "odds": [
+       5,
+       4.33,
+       1.53
+      ]
+     },
+     {
+      "book": "Betway",
+      "odds": [
+       5.5,
+       4.33,
+       1.5
+      ]
+     },
+     {
+      "book": "Coral",
+      "odds": [
+       5.25,
+       4.5,
+       1.5
+      ]
+     },
+     {
+      "book": "Grosvenor Sport",
+      "odds": [
+       6,
+       4.5,
+       1.5
+      ]
+     },
+     {
+      "book": "Ladbrokes",
+      "odds": [
+       5.25,
+       4.4,
+       1.5
+      ]
+     },
+     {
+      "book": "LiveScore Bet",
+      "odds": [
+       5.75,
+       4.4,
+       1.48
+      ]
+     },
+     {
+      "book": "Paddy Power",
+      "odds": [
+       5.5,
+       4.4,
+       1.5
+      ]
+     },
+     {
+      "book": "Sky Bet",
+      "odds": [
+       5.5,
+       4.33,
+       1.53
+      ]
+     },
+     {
+      "book": "Unibet",
+      "odds": [
+       5.25,
+       4.5,
+       1.54
+      ]
+     },
+     {
+      "book": "Virgin Bet",
+      "odds": [
+       5.75,
+       4.4,
+       1.48
+      ]
+     },
+     {
+      "book": "Betano",
+      "odds": [
+       4.75,
+       4.33,
+       1.47
+      ]
+     },
+     {
+      "book": "Betfred",
+      "odds": [
+       5.5,
+       4.5,
+       1.53
+      ]
+     },
+     {
+      "book": "BetVictor",
+      "odds": [
+       4.75,
+       4.33,
+       1.47
+      ]
+     },
+     {
+      "book": "BoyleSports",
+      "odds": [
+       5.5,
+       4.33,
+       1.55
+      ]
+     },
+     {
+      "book": "Casumo",
+      "odds": [
+       5.25,
+       4.33,
+       1.5
+      ]
+     },
+     {
+      "book": "LeoVegas",
+      "odds": [
+       5.25,
+       4.4,
+       1.5
+      ]
+     },
+     {
+      "book": "Betfair Sportsbook",
+      "odds": [
+       5.5,
+       4.5,
+       1.55
+      ]
+     }
+    ],
+    "odds": [
+     6,
+     4.5,
+     1.55
+    ],
+    "books": [
+     "Grosvenor Sport",
+     "Coral",
+     "BoyleSports"
+    ]
+   },
+   "market": [
+    0.1810344827586207,
+    0.21551724137931033,
+    0.6034482758620688
+   ],
+   "forecasts": {
+    "research": {
+     "p": [
+      0.341058702274135,
+      0.275320711565443,
+      0.383620586160422
+     ],
+     "side": 0,
+     "ev": 1.04635221364481,
+     "take": true
+    },
+    "blend": {
+     "p": [
+      0.18948736988683546,
+      0.22768914105649743,
+      0.582823489056667
+     ],
+     "side": 0,
+     "ev": 0.13692421932101273,
+     "take": true
+    },
+    "draw": {
+     "p": [
+      0.17721518987341772,
+      0.2320675105485232,
+      0.590717299578059
+     ],
+     "side": 0,
+     "ev": 0.06329113924050622,
+     "take": true
+    }
+   },
+   "news": {
+    "checkedAt": "2026-12-24T15:50:15Z",
+    "home": "McBurnie and captain Coyle are out. Giles is doubtful, leaving limited cover at full-back.",
+    "away": "Araújo is suspended. Van Dijk had yet to train with the team on Wednesday. Gravenberch is unlikely to return in time.",
+    "schedule": "Both sides last played on Saturday. Check Hull’s full-backs and striker as well as Liverpool’s central defence.",
+    "availability": [],
+    "teams": "Starting line-ups are unconfirmed. Prices are for comparison only. No paper stake has been recorded.",
+    "sources": [
+     {
+      "label": "Premier League preview",
+      "url": "https://www.premierleague.com/en/news/4803742"
+     },
+     {
+      "label": "Liverpool team news",
+      "url": "https://www.liverpoolfc.com/news/hull-city-v-liverpool-team-news-boxing-day"
+     },
+     {
+      "label": "Compare prices",
+      "url": "https://bettingscout.co.uk/football/premier-league/hull-city-v-liverpool-2026-12-26"
+     }
+    ]
+   },
+   "team": [
+    0.22329891839969437,
+    0.27637673976524574,
+    0.5003243418350599
+   ]
+  },
+  {
+   "id": 157,
+   "round": 17,
+   "home": "Newcastle United",
+   "away": "Manchester City",
+   "kickoff": "2026-12-26T20:00:00+00:00",
+   "recorded": "2026-12-24T15:50:40.237Z",
+   "calculated": "2026-12-22T09:19:46.247146+00:00",
+   "reason": null,
+   "quote": {
+    "source": "https://bettingscout.co.uk/football/premier-league/newcastle-united-v-manchester-city-2026-12-26",
+    "book": "BettingScout",
+    "observedAt": "2026-12-24T15:46:58Z",
+    "offers": [
+     {
+      "book": "William Hill",
+      "odds": [
+       3.6,
+       3.8,
+       1.85
+      ]
+     },
+     {
+      "book": "888sport",
+      "odds": [
+       3.7,
+       3.8,
+       1.85
+      ]
+     },
+     {
+      "book": "Betway",
+      "odds": [
+       3.6,
+       4,
+       1.83
+      ]
+     },
+     {
+      "book": "Coral",
+      "odds": [
+       3.75,
+       4,
+       1.85
+      ]
+     },
+     {
+      "book": "Grosvenor Sport",
+      "odds": [
+       3.85,
+       4,
+       1.82
+      ]
+     },
+     {
+      "book": "Ladbrokes",
+      "odds": [
+       3.7,
+       3.9,
+       1.85
+      ]
+     },
+     {
+      "book": "LiveScore Bet",
+      "odds": [
+       3.75,
+       3.9,
+       1.79
+      ]
+     },
+     {
+      "book": "Paddy Power",
+      "odds": [
+       3.7,
+       4,
+       1.85
+      ]
+     },
+     {
+      "book": "Sky Bet",
+      "odds": [
+       3.6,
+       3.9,
+       1.83
+      ]
+     },
+     {
+      "book": "Unibet",
+      "odds": [
+       3.75,
+       4,
+       1.88
+      ]
+     },
+     {
+      "book": "Virgin Bet",
+      "odds": [
+       3.75,
+       3.9,
+       1.79
+      ]
+     },
+     {
+      "book": "Betano",
+      "odds": [
+       3.25,
+       3.9,
+       1.73
+      ]
+     },
+     {
+      "book": "Betfred",
+      "odds": [
+       3.75,
+       4,
+       1.83
+      ]
+     },
+     {
+      "book": "BetVictor",
+      "odds": [
+       3.25,
+       3.9,
+       1.73
+      ]
+     },
+     {
+      "book": "BoyleSports",
+      "odds": [
+       3.75,
+       4,
+       1.87
+      ]
+     },
+     {
+      "book": "Casumo",
+      "odds": [
+       3.6,
+       3.9,
+       1.83
+      ]
+     },
+     {
+      "book": "LeoVegas",
+      "odds": [
+       3.6,
+       3.9,
+       1.83
+      ]
+     },
+     {
+      "book": "Betfair Sportsbook",
+      "odds": [
+       3.8,
+       4,
+       1.87
+      ]
+     }
+    ],
+    "odds": [
+     3.85,
+     4,
+     1.88
+    ],
+    "books": [
+     "Grosvenor Sport",
+     "Betway",
+     "Unibet"
+    ]
+   },
+   "market": [
+    0.2568505663134819,
+    0.24333211545487757,
+    0.4998173182316404
+   ],
+   "forecasts": {
+    "research": {
+     "p": [
+      0.24442044958223,
+      0.245701501297506,
+      0.509878049120264
+     ],
+     "side": 1,
+     "ev": -0.017193994809975965,
+     "take": false
+    },
+    "blend": {
+     "p": [
+      0.24740352209326671,
+      0.2502516294087916,
+      0.5023448484979417
+     ],
+     "side": 1,
+     "ev": 0.0010065176351663485,
+     "take": false
+    },
+    "draw": {
+     "p": [
+      0.25074903695248973,
+      0.2613068911399629,
+      0.48794407190754746
+     ],
+     "side": 1,
+     "ev": 0.04522756455985166,
+     "take": false
+    }
+   },
+   "news": {
+    "checkedAt": "2026-12-24T15:50:15Z",
+    "home": "Burn is a major doubt. Wissa is suspended and Livramento is still out.",
+    "away": "Maresca plans to rest Haaland during the festive period. He has yet to specify the game.",
+    "schedule": "City play Everton three days later. Check the starting striker and Newcastle’s centre-backs.",
+    "availability": [],
+    "teams": "Starting line-ups are unconfirmed. Prices are for comparison only. No paper stake has been recorded.",
+    "sources": [
+     {
+      "label": "Premier League preview",
+      "url": "https://www.premierleague.com/en/news/4803742"
+     },
+     {
+      "label": "Wednesday press conferences",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates?hc_page=-1"
+     },
+     {
+      "label": "Manchester City",
+      "url": "https://live.mancity.com/news/mens/newcastle-v-man-city-enzo-maresca-on-erling-haaland-and-elliot-anderson-63933622"
+     },
+     {
+      "label": "Compare prices",
+      "url": "https://bettingscout.co.uk/football/premier-league/newcastle-united-v-manchester-city-2026-12-26"
+     }
+    ]
+   },
+   "team": [
+    0.20961534521240574,
+    0.2779296852244475,
+    0.5124549695631467
+   ]
+  },
+  {
+   "id": 158,
+   "round": 17,
+   "home": "Coventry City",
+   "away": "Chelsea",
+   "kickoff": "2026-12-27T14:00:00+00:00",
+   "recorded": "2026-12-24T15:50:40.237Z",
+   "calculated": "2026-12-22T09:19:46.247146+00:00",
+   "reason": null,
+   "quote": {
+    "source": "https://bettingscout.co.uk/football/premier-league/coventry-city-v-chelsea-2026-12-27",
+    "book": "BettingScout",
+    "observedAt": "2026-12-24T15:46:58Z",
+    "offers": [
+     {
+      "book": "William Hill",
+      "odds": [
+       4.4,
+       4,
+       1.65
+      ]
+     },
+     {
+      "book": "888sport",
+      "odds": [
+       4.4,
+       4,
+       1.65
+      ]
+     },
+     {
+      "book": "Betway",
+      "odds": [
+       4.33,
+       4.33,
+       1.61
+      ]
+     },
+     {
+      "book": "Coral",
+      "odds": [
+       4.6,
+       4.2,
+       1.6
+      ]
+     },
+     {
+      "book": "Grosvenor Sport",
+      "odds": [
+       4.8,
+       4.4,
+       1.61
+      ]
+     },
+     {
+      "book": "Ladbrokes",
+      "odds": [
+       4.6,
+       4.2,
+       1.6
+      ]
+     },
+     {
+      "book": "LiveScore Bet",
+      "odds": [
+       4.6,
+       4.25,
+       1.58
+      ]
+     },
+     {
+      "book": "Paddy Power",
+      "odds": [
+       4.75,
+       4.2,
+       1.62
+      ]
+     },
+     {
+      "book": "Sky Bet",
+      "odds": [
+       4.6,
+       4.2,
+       1.62
+      ]
+     },
+     {
+      "book": "Unibet",
+      "odds": [
+       4.75,
+       4.35,
+       1.62
+      ]
+     },
+     {
+      "book": "Virgin Bet",
+      "odds": [
+       4.6,
+       4.25,
+       1.58
+      ]
+     },
+     {
+      "book": "Betano",
+      "odds": [
+       4,
+       4.2,
+       1.55
+      ]
+     },
+     {
+      "book": "Betfred",
+      "odds": [
+       4.6,
+       4.33,
+       1.67
+      ]
+     },
+     {
+      "book": "BetVictor",
+      "odds": [
+       4,
+       4.2,
+       1.55
+      ]
+     },
+     {
+      "book": "BoyleSports",
+      "odds": [
+       4.5,
+       4.33,
+       1.62
+      ]
+     },
+     {
+      "book": "Casumo",
+      "odds": [
+       4.5,
+       4,
+       1.57
+      ]
+     },
+     {
+      "book": "LeoVegas",
+      "odds": [
+       4.5,
+       4.1,
+       1.62
+      ]
+     },
+     {
+      "book": "Betfair Sportsbook",
+      "odds": [
+       4.75,
+       4.2,
+       1.62
+      ]
+     }
+    ],
+    "odds": [
+     4.8,
+     4.4,
+     1.67
+    ],
+    "books": [
+     "Grosvenor Sport",
+     "Grosvenor Sport",
+     "Betfred"
+    ]
+   },
+   "market": [
+    0.20979020979020976,
+    0.23076923076923073,
+    0.5594405594405594
+   ],
+   "forecasts": {
+    "research": {
+     "p": [
+      0.354581322102864,
+      0.261071940101362,
+      0.384346737795774
+     ],
+     "side": 0,
+     "ev": 0.7019903460937473,
+     "take": true
+    },
+    "blend": {
+     "p": [
+      0.21959385696113484,
+      0.23237636798685418,
+      0.5480297750520109
+     ],
+     "side": 0,
+     "ev": 0.05405051341344724,
+     "take": true
+    },
+    "draw": {
+     "p": [
+      0.20505809979494188,
+      0.2481203007518797,
+      0.5468215994531784
+     ],
+     "side": 1,
+     "ev": 0.09172932330827077,
+     "take": true
+    }
+   },
+   "news": {
+    "checkedAt": "2026-12-24T15:50:15Z",
+    "home": "Rudoni faces a shoulder check. Wright is training but remains unavailable, as do Awoniyi and Eccles.",
+    "away": "Colwill is suspended. Alonso will decide on Boxing Day whether João Pedro is ready to start.",
+    "schedule": "Chelsea played on Monday, two days after Coventry. Check Rudoni and the Chelsea attack before kick-off.",
+    "availability": [],
+    "teams": "Starting line-ups are unconfirmed. Prices are for comparison only. No paper stake has been recorded.",
+    "sources": [
+     {
+      "label": "Premier League preview",
+      "url": "https://www.premierleague.com/en/news/4803742"
+     },
+     {
+      "label": "Wednesday press conferences",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates?hc_page=-1"
+     },
+     {
+      "label": "Chelsea",
+      "url": "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-coventry"
+     },
+     {
+      "label": "Compare prices",
+      "url": "https://bettingscout.co.uk/football/premier-league/coventry-city-v-chelsea-2026-12-27"
+     }
+    ]
+   },
+   "team": [
+    0.25880844564483513,
+    0.23880491685734784,
+    0.502386637497817
+   ]
+  },
+  {
+   "id": 159,
+   "round": 17,
+   "home": "Manchester United",
+   "away": "Nottingham Forest",
+   "kickoff": "2026-12-27T16:30:00+00:00",
+   "recorded": "2026-12-24T15:50:40.238Z",
+   "calculated": "2026-12-22T09:19:46.247146+00:00",
+   "reason": null,
+   "quote": {
+    "source": "https://bettingscout.co.uk/football/premier-league/manchester-united-v-nottingham-forest-2026-12-27",
+    "book": "BettingScout",
+    "observedAt": "2026-12-24T15:46:58Z",
+    "offers": [
+     {
+      "book": "William Hill",
+      "odds": [
+       2,
+       3.5,
+       3.3
+      ]
+     },
+     {
+      "book": "888sport",
+      "odds": [
+       2,
+       3.6,
+       3.3
+      ]
+     },
+     {
+      "book": "Betway",
+      "odds": [
+       1.95,
+       3.6,
+       3.3
+      ]
+     },
+     {
+      "book": "Coral",
+      "odds": [
+       2,
+       3.7,
+       3.2
+      ]
+     },
+     {
+      "book": "Grosvenor Sport",
+      "odds": [
+       2.06,
+       3.75,
+       3.3
+      ]
+     },
+     {
+      "book": "Ladbrokes",
+      "odds": [
+       2,
+       3.7,
+       3.2
+      ]
+     },
+     {
+      "book": "LiveScore Bet",
+      "odds": [
+       2.02,
+       3.65,
+       3.2
+      ]
+     },
+     {
+      "book": "Paddy Power",
+      "odds": [
+       1.95,
+       3.6,
+       3.5
+      ]
+     },
+     {
+      "book": "Sky Bet",
+      "odds": [
+       2,
+       3.6,
+       3.4
+      ]
+     },
+     {
+      "book": "Unibet",
+      "odds": [
+       2.05,
+       3.6,
+       3.4
+      ]
+     },
+     {
+      "book": "Virgin Bet",
+      "odds": [
+       2.02,
+       3.65,
+       3.2
+      ]
+     },
+     {
+      "book": "Betano",
+      "odds": [
+       1.87,
+       3.7,
+       3
+      ]
+     },
+     {
+      "book": "Betfred",
+      "odds": [
+       2.05,
+       3.6,
+       3.4
+      ]
+     },
+     {
+      "book": "BetVictor",
+      "odds": [
+       1.87,
+       3.7,
+       3.1
+      ]
+     },
+     {
+      "book": "BoyleSports",
+      "odds": [
+       2,
+       3.75,
+       3.5
+      ]
+     },
+     {
+      "book": "Casumo",
+      "odds": [
+       1.95,
+       3.5,
+       3.3
+      ]
+     },
+     {
+      "book": "LeoVegas",
+      "odds": [
+       2.12,
+       3.5,
+       3.1
+      ]
+     },
+     {
+      "book": "Betfair Sportsbook",
+      "odds": [
+       1.95,
+       3.6,
+       3.5
+      ]
+     }
+    ],
+    "odds": [
+     2.12,
+     3.75,
+     3.5
+    ],
+    "books": [
+     "LeoVegas",
+     "Grosvenor Sport",
+     "Paddy Power"
+    ]
+   },
+   "market": [
+    0.4592445328031809,
+    0.26242544731610334,
+    0.2783300198807157
+   ],
+   "forecasts": {
+    "research": {
+     "p": [
+      0.395460366228113,
+      0.232427416232618,
+      0.37211221753927
+     ],
+     "side": 2,
+     "ev": 0.30239276138744486,
+     "take": true
+    },
+    "blend": {
+     "p": [
+      0.4573391161106196,
+      0.255901676430698,
+      0.2867592074586824
+     ],
+     "side": 2,
+     "ev": 0.0036572261053884336,
+     "take": false
+    },
+    "draw": {
+     "p": [
+      0.44750096861681515,
+      0.2812863231305695,
+      0.2712127082526153
+     ],
+     "side": 1,
+     "ev": 0.05482371173963574,
+     "take": true
+    }
+   },
+   "news": {
+    "checkedAt": "2026-12-24T15:50:15Z",
+    "home": "Pochettino’s press conference is due on Boxing Day. Martínez and De Ligt both missed the last game.",
+    "away": "Murillo is available after suspension. McAtee and Domínguez have returned to training. Wood remains out.",
+    "schedule": "Both clubs played on Sunday. Check the two central defensive partnerships after United’s press conference.",
+    "availability": [],
+    "teams": "Starting line-ups are unconfirmed. Prices are for comparison only. No paper stake has been recorded.",
+    "sources": [
+     {
+      "label": "Premier League preview",
+      "url": "https://www.premierleague.com/en/news/4803742"
+     },
+     {
+      "label": "Wednesday press conferences",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates?hc_page=-1"
+     },
+     {
+      "label": "Compare prices",
+      "url": "https://bettingscout.co.uk/football/premier-league/manchester-united-v-nottingham-forest-2026-12-27"
+     }
+    ]
+   },
+   "team": [
+    0.4497174493403744,
+    0.22980659288907662,
+    0.32047595777054905
+   ]
+  },
+  {
+   "id": 160,
+   "round": 17,
+   "home": "Crystal Palace",
+   "away": "Arsenal",
+   "kickoff": "2026-12-27T19:00:00+00:00",
+   "recorded": "2026-12-24T15:50:40.248Z",
+   "calculated": "2026-12-22T09:19:46.247146+00:00",
+   "reason": null,
+   "quote": {
+    "source": "https://bettingscout.co.uk/football/premier-league/crystal-palace-v-arsenal-2026-12-27",
+    "book": "BettingScout",
+    "observedAt": "2026-12-24T15:46:58Z",
+    "offers": [
+     {
+      "book": "William Hill",
+      "odds": [
+       6.5,
+       4.4,
+       1.44
+      ]
+     },
+     {
+      "book": "888sport",
+      "odds": [
+       6.5,
+       4.4,
+       1.44
+      ]
+     },
+     {
+      "book": "Betway",
+      "odds": [
+       6.5,
+       4.75,
+       1.43
+      ]
+     },
+     {
+      "book": "Coral",
+      "odds": [
+       6.5,
+       4.8,
+       1.4
+      ]
+     },
+     {
+      "book": "Grosvenor Sport",
+      "odds": [
+       7.5,
+       4.75,
+       1.4
+      ]
+     },
+     {
+      "book": "Ladbrokes",
+      "odds": [
+       6,
+       4.8,
+       1.4
+      ]
+     },
+     {
+      "book": "LiveScore Bet",
+      "odds": [
+       7.5,
+       4.6,
+       1.38
+      ]
+     },
+     {
+      "book": "Paddy Power",
+      "odds": [
+       7,
+       4.75,
+       1.4
+      ]
+     },
+     {
+      "book": "Sky Bet",
+      "odds": [
+       7,
+       4.75,
+       1.4
+      ]
+     },
+     {
+      "book": "Unibet",
+      "odds": [
+       6.5,
+       5,
+       1.45
+      ]
+     },
+     {
+      "book": "Virgin Bet",
+      "odds": [
+       7.5,
+       4.6,
+       1.38
+      ]
+     },
+     {
+      "book": "Betano",
+      "odds": [
+       5.75,
+       4.6,
+       1.36
+      ]
+     },
+     {
+      "book": "Betfred",
+      "odds": [
+       6.5,
+       4.6,
+       1.44
+      ]
+     },
+     {
+      "book": "BetVictor",
+      "odds": [
+       5.75,
+       4.6,
+       1.36
+      ]
+     },
+     {
+      "book": "BoyleSports",
+      "odds": [
+       7,
+       4.75,
+       1.4
+      ]
+     },
+     {
+      "book": "Casumo",
+      "odds": [
+       6,
+       4.5,
+       1.4
+      ]
+     },
+     {
+      "book": "LeoVegas",
+      "odds": [
+       6,
+       4.7,
+       1.44
+      ]
+     }
+    ],
+    "odds": [
+     7.5,
+     5,
+     1.45
+    ],
+    "books": [
+     "Grosvenor Sport",
+     "Unibet",
+     "Unibet"
+    ]
+   },
+   "market": [
+    0.1430377460718801,
+    0.21130576124255013,
+    0.6456564926855698
+   ],
+   "forecasts": {
+    "research": {
+     "p": [
+      0.203540750546864,
+      0.22877091192428,
+      0.567688337528856
+     ],
+     "side": 0,
+     "ev": 0.5265556291014799,
+     "take": true
+    },
+    "blend": {
+     "p": [
+      0.14222491774368506,
+      0.21972042267188766,
+      0.6380546595844274
+     ],
+     "side": 1,
+     "ev": 0.09860211335943836,
+     "take": true
+    },
+    "draw": {
+     "p": [
+      0.14007782101167318,
+      0.2276264591439689,
+      0.632295719844358
+     ],
+     "side": 1,
+     "ev": 0.13813229571984453,
+     "take": true
+    }
+   },
+   "news": {
+    "checkedAt": "2026-12-24T15:50:15Z",
+    "home": "Mateta and Chilwell are out. Mitchell and Strand Larsen could return, subject to fitness.",
+    "away": "Saka is nearing a return to full training. His availability for Selhurst Park remains uncertain.",
+    "schedule": "Both sides last played on Sunday. The choice of Palace striker and Arsenal’s attacking options matter for the draw.",
+    "availability": [],
+    "teams": "Starting line-ups are unconfirmed. Prices are for comparison only. No paper stake has been recorded.",
+    "sources": [
+     {
+      "label": "Premier League preview",
+      "url": "https://www.premierleague.com/en/news/4803742"
+     },
+     {
+      "label": "Palace injury update",
+      "url": "https://www.premierleague.com/en/news/4803842/mateta-out-for-some-weeks-while-strand-larsen-also-injured"
+     },
+     {
+      "label": "Wednesday press conferences",
+      "url": "https://www.fantasyfootballscout.co.uk/2026/12/23/fpl-gameweek-17-team-news-wednesdays-live-injury-updates?hc_page=-1"
+     },
+     {
+      "label": "Reuters on Saka",
+      "url": "https://www.reuters.com/sports/soccer/saka-closing-festive-return-arsenal-2026-12-23/"
+     },
+     {
+      "label": "Compare prices",
+      "url": "https://bettingscout.co.uk/football/premier-league/crystal-palace-v-arsenal-2026-12-27"
+     }
+    ]
+   },
+   "team": [
+    0.1389736044309048,
+    0.25337906838923774,
+    0.6076473271798574
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 import {useState} from "react";
 import data from "../../../data/forward-trial.json";
 import comparisonData from "../../../data/forward-best.json";
-import update from "../../../data/weekend-2026-12-18-update.json";
+import update from "../../../data/weekend-2026-12-24-update.json";
 import {keys,names,summary,actual,net,decide,type Entry,type Trial,type Strategy,type BestBook,type BestQuote} from "../../../lib/strategy-trial";
 import styles from "./strategy-tracker.module.css";
 
@@ -80,7 +80,7 @@ function Match({e,k,now,review,fixed}:{e:Entry;k:Strategy;now:number|null;review
     <span>Est. return</span>{q.odds.map((v,i)=><span key={i}>{pct(f.p[i]*v-1)}</span>)}
     {r&&<><span>Avg close</span>{[0,1,2].map(i=><span key={i}>{r.close?.[i]?.toFixed(2)??"—"}</span>)}</>}
    </div>
-   {review&&<><p><b>Tuesday’s simulation</b> · {was?.take&&old?.quote?label[was.side]+" @ "+old.quote.odds[was.side].toFixed(2):"Pass"}
+   {review&&<><p><b>Tuesday’s simulation</b> · {!was||!old?.quote?"No recorded price":was.take?label[was.side]+" @ "+old.quote.odds[was.side].toFixed(2):"Pass"}
     {same&&<> · With Tuesday’s probabilities at the latest prices, {same.take?label[same.side]+" qualifies":"pass"} ({resultPct(same.ev)}).</>}</p>
     <p><b>{e.home}</b> · {review.news.home}<br/><b>{e.away}</b> · {review.news.away}</p>
     <p>{review.news.schedule}</p>
@@ -97,10 +97,11 @@ function Match({e,k,now,review,fixed}:{e:Entry;k:Strategy;now:number|null;review
 
 function Latest({entries,k,setK,now}:{entries:Review[];k:Strategy;setK:(key:Strategy)=>void;now:number|null}){
  const [fixed,setFixed]=useState(false),[only,setOnly]=useState(false);
+ const hasBaseline=entries.every(e=>reference.get(e.id)?.market&&keys.every(key=>reference.get(e.id)?.forecasts[key]));
  const rows=entries.map(review=>{
   const initial=reference.get(review.id)!;
   const e:Entry={...review};
-  if(fixed){
+  if(fixed&&hasBaseline){
    e.market=initial.market;
    e.forecasts={};
    for(const key of keys){
@@ -116,10 +117,10 @@ function Latest({entries,k,setK,now}:{entries:Review[];k:Strategy;setK:(key:Stra
  const range=Math.min(...count)===Math.max(...count)?String(count[0]):Math.min(...count)+"–"+Math.max(...count);
  return <>
   <div className={styles.compare}>
-   <div className={styles.tabs} role="group" aria-label="Model probabilities">
+   {hasBaseline?<div className={styles.tabs} role="group" aria-label="Model probabilities">
     <button aria-pressed={!fixed} onClick={()=>setFixed(false)}>Latest model</button>
     <button aria-pressed={fixed} onClick={()=>setFixed(true)}>Tuesday model</button>
-   </div>
+   </div>:<b>Latest prices · Tuesday’s trial has no recorded odds</b>}
    <span>GW{update.round} · {time(entries[0].quote.observedAt)} UK · {range} bookmakers</span>
   </div>
   <div className={styles.options}>{keys.map(key=>{
@@ -129,14 +130,14 @@ function Latest({entries,k,setK,now}:{entries:Review[];k:Strategy;setK:(key:Stra
     <small>{rows.filter(({e})=>e.forecasts[key]).length} matches priced</small>
    </button>;
   })}</div>
-  <p>{descriptions[k]} {fixed?"Tuesday’s probabilities are held fixed against the latest prices.":"The market input uses Friday’s William Hill prices. Team form and research probabilities are unchanged."} Team news is shown for context. These estimates do not change the recorded simulations.</p>
+  <p>{descriptions[k]} {fixed&&hasBaseline?"Tuesday’s probabilities are held fixed against the latest prices.":"Market inputs use the latest William Hill prices shown here. Team form and research probabilities are unchanged."} Team news is shown for context. These estimates do not change the recorded simulations.</p>
   <div className={styles.note}><strong>One outcome per match · 5% minimum estimated return</strong><span>Line-ups pending · prices may change · no stakes recorded</span></div>
   <div className={styles.tools}>
    <strong aria-live="polite">{qualified.length} of {ranked.length} qualify</strong>
    <label><input type="checkbox" checked={only} onChange={ev=>setOnly(ev.target.checked)}/> Qualifying only</label>
   </div>
   <div className={styles.labels}><span>Fixture · UK time</span><span>Best outcome by return</span><span>Est. return</span><span>Min odds</span></div>
-  {(only?qualified:ranked).map(({e,review})=><Match key={String(fixed)+k+e.id} e={e} review={review} fixed={fixed} k={k} now={now}/>)}
+  {(only?qualified:ranked).map(({e,review})=><Match key={String(fixed&&hasBaseline)+k+e.id} e={e} review={review} fixed={fixed&&hasBaseline} k={k} now={now}/>)}
   {only&&!qualified.length&&<p>No prices meet the cutoff for this strategy.</p>}
   <small>Min odds is the lowest two-decimal price that meets 5% for the outcome shown. Open a match for all prices, team news and sources. The highest return can still be negative. A model edge remains unproven.</small>
  </>;

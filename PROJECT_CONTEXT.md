@@ -1,6 +1,10 @@
 # PL Results Project — Persistent Project Context
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-24_
+
+## GW17 Thursday review · 24 December 2026
+
+[Weekend review](WEEKEND_GW17_2026-12-24.md) and [dated prices and news](data/weekend-2026-12-24-update.json). The latest view covers all ten games with 179 sportsbook lines read at 15:46 GMT. Hull to win, Palace–Arsenal to draw, Sunderland to win and Coventry to win meet the 80/20 threshold. News checked at 15:50 GMT. No confirmed teams or new paper stakes. The original Tuesday trial was unpriced. Preserve the ten gaps in each price view and exclude this later comparison from all trial settlements. The latest view hides the Tuesday toggle when there is no recorded baseline. Form, weights, archived forecasts, the ledger and schedules are unchanged.
 
 ## GW16 Friday refresh · 18 December 2026
 
