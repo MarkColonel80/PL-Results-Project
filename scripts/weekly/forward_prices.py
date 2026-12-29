@@ -18,13 +18,13 @@ BOOKS = (BOOK, '888sport', 'Betway', 'Coral', 'Grosvenor Sport', 'Ladbrokes',
 COUPON = 'https://www.football-data.co.uk/fixtures.csv'
 BASE = 'https://www.oddsderby.co.uk/odds/match/'
 SLUGS = {
-    'Arsenal':'arsenal-fc', 'Aston Villa':'aston-villa', 'AFC Bournemouth':'afc-bournemouth',
-    'Brentford':'brentford-fc', 'Brighton & Hove Albion':'brighton-and-hove-albion',
-    'Chelsea':'chelsea-fc', 'Coventry City':'coventry-city', 'Crystal Palace':'crystal-palace',
-    'Everton':'everton-fc', 'Fulham':'fulham-fc', 'Hull City':'hull-city', 'Ipswich Town':'ipswich-town',
-    'Leeds United':'leeds-united', 'Liverpool':'liverpool-fc', 'Manchester City':'manchester-city',
+    'Arsenal':'arsenal', 'Aston Villa':'aston-villa', 'AFC Bournemouth':'bournemouth',
+    'Brentford':'brentford', 'Brighton & Hove Albion':'brighton',
+    'Chelsea':'chelsea', 'Coventry City':'coventry-city', 'Crystal Palace':'crystal-palace',
+    'Everton':'everton', 'Fulham':'fulham', 'Hull City':'hull-city', 'Ipswich Town':'ipswich-town',
+    'Leeds United':'leeds-united', 'Liverpool':'liverpool', 'Manchester City':'manchester-city',
     'Manchester United':'manchester-united', 'Newcastle United':'newcastle-united',
-    'Nottingham Forest':'nottingham-forest', 'Sunderland':'sunderland-afc',
+    'Nottingham Forest':'nottingham-forest', 'Sunderland':'sunderland',
     'Tottenham Hotspur':'tottenham-hotspur',
 }
 LABELS = {'AFC Bournemouth':'Bournemouth', 'Brighton & Hove Albion':'Brighton'}
@@ -177,11 +177,32 @@ def _coupon(prices, evidence, home, away, kickoff):
                and r.get('HomeTeam') == CSV_LABELS.get(home, home)
                and r.get('AwayTeam') == CSV_LABELS.get(away, away)]
     stamps = [e['fetched_at'] for e in evidence if e['url'] == COUPON]
-    if len(matches) != 1 or len(stamps) != 1:
-        return None
+    if len(matches) != 1:
+        raise ValueError('Coupon fixture missing or ambiguous')
+    if len(stamps) != 1:
+        raise ValueError('Coupon capture missing or ambiguous')
     if not dt.timedelta(0) <= _now()-_time(stamps[0]) < dt.timedelta(minutes=15):
-        return None
-    return _validate([matches[0]['WH'+side] for side in 'HDA']), stamps[0]
+        raise ValueError('Coupon capture stale')
+    columns = ['WH'+side for side in 'HDA']
+    if any(not matches[0].get(key) for key in columns):
+        raise ValueError('Coupon missing named William Hill 1X2 prices')
+    return _validate([matches[0][key] for key in columns]), stamps[0]
+
+
+def _failure(exc):
+    # Only emit controlled diagnostics, not raw third-party response data.
+    messages = {
+        'Missing or ambiguous William Hill benchmark', 'Fixture mismatch',
+        'Missing or ambiguous 1X2 table', 'Unexpected response', 'Oversize page',
+        'Coupon fixture missing or ambiguous', 'Coupon capture missing or ambiguous',
+        'Coupon capture stale', 'Coupon missing named William Hill 1X2 prices',
+        'Invalid odds', 'Invalid book margin',
+    }
+    if isinstance(exc, ValueError) and str(exc) in messages:
+        return str(exc)
+    if type(exc).__name__ == 'HTTPError' and isinstance(getattr(exc, 'code', None), int):
+        return 'HTTP '+str(exc.code)
+    return type(exc).__name__
 
 
 def collect_forward_prices(upcomingrows, prices, evidence, gaps):
@@ -200,12 +221,13 @@ def collect_forward_prices(upcomingrows, prices, evidence, gaps):
                 evidence.append({'url':url, 'fetched_at':observed,
                                  'sha256':hashlib.sha256(raw).hexdigest(), 'bytes':len(raw)})
                 by_book = parse_offers(raw.decode('utf-8'), home, away, kickoff)
-            except Exception:
+            except Exception as primary:
                 # Never combine a separate coupon with comparison-page offers.
-                fallback = _coupon(prices, evidence, home, away, kickoff)
-                if not fallback:
-                    raise
-                odds, observed = fallback
+                try:
+                    odds, observed = _coupon(prices, evidence, home, away, kickoff)
+                except Exception as backup:
+                    gaps.append(f'{home} v {away}: optional {BOOK} comparison unavailable (OddsDerby: {_failure(primary)}; Football-Data: {_failure(backup)})')
+                    continue
                 url = COUPON
                 by_book = {BOOK: odds}
             if _time(observed) < kickoff and _now() < kickoff:
@@ -218,5 +240,5 @@ def collect_forward_prices(upcomingrows, prices, evidence, gaps):
                                'odds':by_book[BOOK], 'book':BOOK, 'source':url, 'observedAt':observed,
                                'offers':offers})
         except Exception as exc:
-            gaps.append(f'{home} v {away}: optional {BOOK} comparison unavailable ({type(exc).__name__})')
+            gaps.append(f'{home} v {away}: optional {BOOK} comparison unavailable ({_failure(exc)})')
     return result

@@ -717,3 +717,7 @@ See WEEKEND_REVIEW_2026-12-22.md, DATA_REFRESH_2026-12-22.md and data/full-refre
 ## Weekly cloud refresh 2026-12-29
 
 See WEEKEND_REVIEW_2026-12-29.md, DATA_REFRESH_2026-12-29.md and data/full-refresh-2026-12-29-checkpoint.json. Full round reviewed before append-only source imports; future-only snapshots refreshed. Production verification is retained in the worker receipt and Actions log.
+
+## Weekly worker maintenance — 29 December 2026
+
+Approved narrow operational repair after the GW17 source identity stop. Exact unique FPL code/Opta and verified native FotMob Opta candidates now use a private insert-only reconciliation helper under the existing active lease, max 30, 2026/27 only. Conflicts and missing native proof still stop; no dates of birth, fuzzy matches, changes to existing player records, wider grants, new scheduler or model/staking changes. The William Hill source adapter uses current exact OddsDerby team slugs and reports the two source failure causes without replacing the named benchmark. See TUESDAY_CLOUD_RUNBOOK.md and scripts/test_weekly_identity_db.sql.

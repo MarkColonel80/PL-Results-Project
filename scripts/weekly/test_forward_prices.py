@@ -39,7 +39,7 @@ class Quotes(unittest.TestCase):
                          row('Best odds'), row('888sport',a='3.65'))
         with patch.object(p, '_page', return_value=html.encode()) as read:
             rows = p.collect_forward_prices([FIXTURE], [], evidence, gaps)
-        read.assert_called_once_with(p.BASE + 'chelsea-fc-vs-aston-villa-2026-12-21')
+        read.assert_called_once_with(p.BASE + 'chelsea-vs-aston-villa-2026-12-21')
         common = dict(source=evidence[0]['url'],observedAt=self.now.isoformat())
         offers = [dict(common, book='William Hill',odds=[1.91,3.75,3.5]),
                   dict(common, book='888sport',odds=[1.90,3.80,3.65]),
@@ -76,13 +76,32 @@ class Quotes(unittest.TestCase):
         read.assert_called_once()
         self.assertIn('TimeoutError',gaps[0])
 
+    def test_verified_current_provider_routes(self):
+        # Exact slugs from the public Premier League fixture index, Dec 29.
+        for team,slug in {'Arsenal':'arsenal','AFC Bournemouth':'bournemouth',
+                'Brentford':'brentford','Brighton & Hove Albion':'brighton',
+                'Chelsea':'chelsea','Everton':'everton','Fulham':'fulham',
+                'Liverpool':'liverpool','Sunderland':'sunderland'}.items():
+            self.assertEqual(p.SLUGS[team],slug)
+
+    def test_missing_anchor_does_not_replace_named_book(self):
+        gaps=[]
+        html=with_rows(row('Coral')).replace('William Hill','Other')
+        with patch.object(p,'_page',return_value=html.encode()):
+            self.assertEqual(p.collect_forward_prices([FIXTURE],[],[],gaps),[])
+        self.assertIn('Missing or ambiguous William Hill benchmark',gaps[0])
+        self.assertIn('Coupon fixture missing or ambiguous',gaps[0])
+
     def test_csv_requires_specific_book_and_timestamp(self):
         coupon = {'Div':'E0','Date':'21/12/2026','Time':'20:00','HomeTeam':HOME,'AwayTeam':AWAY,
                   'AvgH':'2', 'AvgD':'3.7','AvgA':'3.6'}
         at = (self.now-dt.timedelta(minutes=3)).isoformat()
         evidence = [{'url':p.COUPON,'fetched_at':at}]
         with patch.object(p, '_page', side_effect=TimeoutError()) as read:
-            self.assertEqual(p.collect_forward_prices([FIXTURE],[coupon],evidence,[]),[])
+            gaps=[]
+            self.assertEqual(p.collect_forward_prices([FIXTURE],[coupon],evidence,gaps),[])
+            self.assertIn('TimeoutError',gaps[0])
+            self.assertIn('Coupon missing named William Hill 1X2 prices',gaps[0])
             coupon.update(WHH='1.91',WHD='3.7',WHA='3.6')
             self.assertEqual(p.collect_forward_prices([FIXTURE],[coupon],[],[]),[])
             rows = p.collect_forward_prices([FIXTURE],[coupon],evidence,[])

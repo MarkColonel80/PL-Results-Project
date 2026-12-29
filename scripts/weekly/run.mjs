@@ -45,6 +45,7 @@ try{
  const lastRound=Math.max(0,...priorCheckpoints.filter(x=>["production_verified","validated_for_publication"].includes(x.stage)).map(x=>x.reviewed_round||0));
  const newResults=prepared.completed.filter(m=>!before.matches.some(x=>x.match_id===m.match_id));
  if(!newResults.length&&lastRound>=prepared.reviewed_gameweek&&prepared.upcoming.every(f=>before.fixtures.some(x=>x.home_team===f.home_team&&x.away_team===f.away_team&&Date.parse(x.kickoff_time)===Date.parse(f.kickoff_time)))){
+  assert.equal(prepared.identity_candidates.length,0,"No-new-round recovery cannot register new player identities");
   // A break does not justify re-importing an old round or publishing duplicate decisions.
   // Refresh provisional information; retain clearly timestamped existing prices if today's provider is missing.
   const informational=prepared.upcoming.map(f=>{const old=before.fixtures.find(x=>x.home_team===f.home_team&&x.away_team===f.away_team);return f.market_snapshot_at?f:{...f,...Object.fromEntries(["market_home_odds","market_draw_odds","market_away_odds","market_source","market_snapshot_at"].map(k=>[k,old[k]]))};});
@@ -54,6 +55,12 @@ try{
  }
  const frozenReview=review(before,prepared.completed,originalLedger,prepared.checked_at);
  await receipt("review_frozen",{gameweek:prepared.reviewed_gameweek,results:prepared.completed,scorecard:frozenReview.round,paper:frozenReview.paper});
+ if(prepared.identity_candidates.length){
+  // One atomic, explicitly allowlisted append before any source facts. Existing
+  // canonical identities and historical rows are never modified.
+  const identities=await broker("reconcile_verified_players",key,{rows:prepared.identity_candidates});
+  write(dir+"/identity-reconciliation.json",identities);
+ }
  for(const [table,rows] of Object.entries(prepared.imports)){
   for(let offset=0;offset<rows.length;offset+=100){
    const chunk=rows.slice(offset,offset+100);const stage="import_"+table+"_"+offset;const digest=hash(chunk);

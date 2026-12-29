@@ -72,11 +72,21 @@ def native_rows(d,f,teams,players):
  assert g['finished'] and g['leagueId']==47 and canon(g['homeTeam']['name'])==h and canon(g['awayTeam']['name'])==a
  assert date(g['matchTimeUTCDate'])==date(f['kickoff_time'])
  assert [x['score'] for x in d['header']['teams']]==[f['team_h_score'],f['team_a_score']]
- byopta={str(e['opta_code']).removeprefix('p'):e for e in players.values() if e.get('opta_code')}
+ byopta={};ambiguous_opta=set()
+ for e in players.values():
+  if not e.get('opta_code'):continue
+  code=str(e['opta_code']).removeprefix('p')
+  if code in byopta:ambiguous_opta.add(code)
+  byopta[code]=e
  mapid={}
+ mapped_fpl_ids=set()
  for pid,p in ps.items():
-  e=byopta.get(str(p.get('optaId','')))
+  native_opta=str(p.get('optaId',''))
+  if native_opta in ambiguous_opta:raise ValueError('Ambiguous official permanent Opta ID in completed match')
+  e=byopta.get(native_opta)
   if not e:raise ValueError('Unmapped permanent Opta player '+str(p.get('optaId'))+'; no name-based merge')
+  if e['id'] in mapped_fpl_ids:raise ValueError('Multiple native IDs resolve to one official FPL ID')
+  mapped_fpl_ids.add(e['id'])
   mapid[str(pid)]=e
  out={'player_match_stats':[],'lineups':[],'goals':[]}
  for side,team in [('home',h),('away',a)]:
@@ -99,6 +109,67 @@ def native_rows(d,f,teams,players):
   assist=x.get('assistPlayerId');ap=mapid.get(str(assist)) if assist else None
   out['goals'].append({'season':SEASON,'gameweek':f['event'],'match_id':mid,'home_team':h,'away_team':a,'minute':x['time'],'added_time':x.get('overloadTime'),'team_side':'home' if x['isHome'] else 'away','player_id':str(p['id']),'player_code':str(p['code']),'player_name':p['web_name'],'assist_player_id':str(ap['id']) if ap else None,'assist_player_code':str(ap['code']) if ap else None,'assist_player_name':ap['web_name'] if ap else None,'goal_type':('Own Goal' if x.get('ownGoal') else x.get('goalDescription')),'home_score':x['newScore'][0],'away_score':x['newScore'][1],'incident_index':x['eventId']})
  return out
+def _verified_sha(evidence,url):
+ hashes={e['sha256'] for e in evidence if e['url']==url}
+ if len(hashes)!=1 or not re.fullmatch(r'[0-9a-f]{64}',next(iter(hashes))):
+  raise ValueError('Missing or ambiguous source provenance')
+ return next(iter(hashes))
+
+def reconciliation_candidates(stats,known,players,teams,team_codes,native_index,evidence):
+ """Build only exact, non-conflicting dual-provider identities; never use birth dates or fuzzy names."""
+ by_code={}
+ for fid,old in known.items():
+  code=str(old['player_code'])
+  if code in by_code and by_code[code]!=fid:raise ValueError('Ambiguous existing season identity')
+  by_code[code]=fid
+ candidates={};source_ids={};candidate_codes={}
+ for row in stats:
+  fid,code,source_id=(str(row[k]) for k in ('player_id','player_code','source_player_id'))
+  old=known.get(fid)
+  if old:
+   if str(old['player_code'])!=code:raise ValueError('Existing FPL identity conflicts; manual review required')
+   continue
+  if code in by_code:raise ValueError('Permanent code has another current-season FPL ID; manual review required')
+  if any(not re.fullmatch(r'[1-9][0-9]{0,11}',v) for v in (fid,code,source_id)):
+   raise ValueError('Invalid permanent identity format')
+  e=players.get(int(fid))
+  if not e or str(e['code'])!=code or str(e.get('opta_code','')).removeprefix('p')!=code:
+   raise ValueError('Official FPL permanent-code/Opta mismatch')
+  if row.get('source')!='fotmob_native_verified_opta':
+   raise ValueError('Native permanent Opta evidence required')
+  sm=str(row['source_match_id'])
+  f,m=native_index[sm]
+  home,away=teams[f['team_h']],teams[f['team_a']]
+  team=teams[e['team']]
+  if team!=row['team_name'] or team not in (home,away) or row['match_id']!=match_id(home,away):
+   raise ValueError('New player team/fixture mismatch')
+  item={'season':SEASON,'fpl_id':fid,'permanent_code':code,'fpl_opta_code':code,'fotmob_opta_id':code,
+        'fotmob_player_id':source_id,'fotmob_match_id':sm,'fpl_fixture_id':str(f['id']),
+        'team_code':team_codes[e['team']],'team_name':team,
+        'position':{1:'Goalkeeper',2:'Defender',3:'Midfielder',4:'Forward'}[e['element_type']],
+        'first_name':e.get('first_name') or '', 'second_name':e.get('second_name') or '',
+        'web_name':e.get('web_name') or '', 'match_kickoff':f['kickoff_time'],
+        'home_team':home,'away_team':away,
+        'fpl_sha256':_verified_sha(evidence,API+'/bootstrap-static/'),
+        'fixtures_sha256':_verified_sha(evidence,API+'/fixtures/'),
+        'fotmob_sha256':_verified_sha(evidence,'https://www.fotmob.com'+m['pageUrl'])}
+  if source_id in source_ids and source_ids[source_id]!=code or code in candidate_codes and candidate_codes[code]!=fid:
+   raise ValueError('Non-unique new provider identity; manual review required')
+  source_ids[source_id]=code;candidate_codes[code]=fid
+  if fid in candidates:
+   prev=candidates[fid]
+   for k in ('permanent_code','fotmob_player_id','team_code','team_name','position','first_name','second_name','web_name'):
+    if item[k]!=prev[k]:raise ValueError('Conflicting new player observations; manual review required')
+  else:candidates[fid]=item
+ if len(candidates)>30:raise ValueError('New identity batch exceeds approved 30-player limit')
+ return list(candidates.values())
+
+def validate_history_identities(rows,known,candidates):
+ permitted={str(fid):str(row['player_code']) for fid,row in known.items()}
+ permitted.update({r['fpl_id']:r['permanent_code'] for r in candidates})
+ if any(permitted.get(str(r['player_id']))!=str(r['player_code']) for r in rows):
+  raise ValueError('Official FPL history has an identity without verified native match evidence; manual review required')
+
 def main():
  state=json.loads((OUT/'before.json').read_text())
  b,fx=pool(lambda u:fetch(u),[API+'/bootstrap-static/',API+'/fixtures/'],2)
@@ -149,20 +220,13 @@ def main():
   rows['canonical_matches'].append({'canonical_match_id':match['match_id'],'season':SEASON,'match_date':f['kickoff_time'][:10],'home_team':match['home_team'],'away_team':match['away_team'],'home_score':match['home_score'],'away_score':match['away_score']})
   for source,sid in [('fotmob',m['id']),('fpl_fixture',SEASON+':'+str(f['id']))]:rows['match_source_ids'].append({'source':source,'source_match_id':str(sid),'canonical_match_id':match['match_id'],'season':SEASON,'mapping_method':'exact_teams_date_verified','verified':True})
   for t,rr in stats.items():rows[t].extend(rr)
- known={x['player_id']:x for x in state['identities']}
- identity_candidates=[]
- for row in rows['player_match_stats']:
-  p=known.get(row['player_id'])
-  if not p or p['player_code']!=row['player_code']:
-   e=players.get(int(row['player_id']))
-   assert e and str(e['code'])==row['player_code'] and str(e.get('opta_code','')).removeprefix('p')==row['player_code'],'Official FPL permanent-code/Opta mismatch'
-   item={'fpl_id':row['player_id'],'permanent_code':row['player_code'],'official_opta_code':e.get('opta_code'),'fotmob_player_id':row['source_player_id'],'fotmob_match_id':row['source_match_id'],'team':row['team_name'],'first_name':e.get('first_name'),'second_name':e.get('second_name'),'web_name':e.get('web_name'),'birth_date':e.get('birth_date'),'element_type':e['element_type'],'fpl_team_id':e['team'],'existing_player_for_fpl_id':p,'existing_fpl_id_for_code':[x for x in known.values() if x['player_code']==row['player_code']]}
-   if item not in identity_candidates:identity_candidates.append(item)
+ known={str(x['player_id']):x for x in state['identities']}
+ native_index={str(m['id']):(f,m) for f,m in native}
+ team_codes={t['id']:str(t['code']) for t in b['teams']}
+ identity_candidates=reconciliation_candidates(rows['player_match_stats'],known,players,teams,team_codes,native_index,evidence)
  if identity_candidates:
-  report={'observedAt':stamp(),'identities':identity_candidates,'provenance':[x for x in evidence if '/bootstrap-static/' in x['url'] or '/matches/' in x['url']]}
-  (OUT/'identity-candidates.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
-  print('Unverified permanent identity candidates (official code/Opta matched to FotMob native provider): '+json.dumps(report,ensure_ascii=False),flush=True)
-  raise ValueError('New permanent FPL identity needs explicit reconciliation; see identity-candidates.json')
+  (OUT/'identity-candidates.json').write_text(json.dumps({'observedAt':stamp(),'identities':identity_candidates},ensure_ascii=False,indent=2))
+  print('Exact permanent identity candidates awaiting guarded append: '+str(len(identity_candidates)),flush=True)
  # Official per-fixture history supports double gameweeks without assigning aggregated stats twice.
  def history(e):
   d=fetch(API+'/element-summary/'+str(e['id'])+'/');return e,[r for r in d['history'] if r['round'] in reviewrounds]
@@ -180,6 +244,7 @@ def main():
    row.update(component_points(s,pos,'2026-27'));assert row['points_difference']==0
    rows['fpl_player_match_stats'].append(row)
  assert set(r['fixture_id'] for r in rows['fpl_player_match_stats'])==set(fixturebyid),'Incomplete FPL round'
+ validate_history_identities(rows['fpl_player_match_stats'],known,identity_candidates)
  closing=fetch('https://www.football-data.co.uk/mmz4281/2627/E0.csv',optional=True,as_json=False)
  if closing:
   for r in csv.DictReader(io.StringIO(closing)):
@@ -218,7 +283,7 @@ def main():
   if any(row['market_'+k+'_odds'] is None for k in ['home','draw','away']):gaps.append(h+' v '+a+': current comparison prices unavailable')
   upcomingrows.append(row)
  gaps.extend(['Official club press conferences and confirmed XIs pending; FPL flags can lag announcements.','Understat/Transfermarkt historical mapping backlogs not changed by weekly worker; unresolved identities remain excluded.','European public schedules require official club/UEFA confirmation before any paper selection.'])
- result={'checked_at':stamp(),'reviewed_gameweek':gw,'next_gameweek':nextgw,'completed':[{'official_fixture_id':f['id'],'gameweek':f['event'],'match_id':match_id(teams[f['team_h']],teams[f['team_a']]),'home_team':teams[f['team_h']],'away_team':teams[f['team_a']],'kickoff_time':f['kickoff_time'],'home_score':f['team_h_score'],'away_score':f['team_a_score'],'finished':True} for f in finished],'imports':rows,'upcoming':upcomingrows,'evidence':evidence,'coverage_gaps':gaps}
+ result={'checked_at':stamp(),'reviewed_gameweek':gw,'next_gameweek':nextgw,'completed':[{'official_fixture_id':f['id'],'gameweek':f['event'],'match_id':match_id(teams[f['team_h']],teams[f['team_a']]),'home_team':teams[f['team_h']],'away_team':teams[f['team_a']],'kickoff_time':f['kickoff_time'],'home_score':f['team_h_score'],'away_score':f['team_a_score'],'finished':True} for f in finished],'imports':rows,'identity_candidates':identity_candidates,'upcoming':upcomingrows,'evidence':evidence,'coverage_gaps':gaps}
  # Trial prices have no write path into reviewed paper decisions or market averages.
  from forward_prices import collect_forward_prices
  result['forward_prices']=collect_forward_prices(upcomingrows,prices,evidence,gaps)

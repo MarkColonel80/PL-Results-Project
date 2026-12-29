@@ -10,6 +10,67 @@ select jsonb_build_object(
 );
 $$;
 revoke all on function pl_weekly_private.protected_state(timestamptz) from public,anon,authenticated;
+-- Private, security-invoker helper. Only the existing capability-and-lease
+-- guarded worker may invoke this operation remotely; no new role grants.
+create or replace function pl_weekly_private.reconcile_verified_players(p_rows jsonb,p_run text) returns jsonb
+language plpgsql security invoker set search_path='' as $identity$
+declare
+ r jsonb; code text; fid text; sid text; team text; tc text; pos text;
+ required text[]:=array['season','fpl_id','permanent_code','fpl_opta_code','fotmob_opta_id','fotmob_player_id','fotmob_match_id','fpl_fixture_id','team_code','team_name','position','first_name','second_name','web_name','match_kickoff','home_team','away_team','fpl_sha256','fixtures_sha256','fotmob_sha256'];
+ pc int:=0; sc int:=0; fc int:=0; existing int; total int;
+begin
+ if p_run is null or p_run !~ '^[0-9]+$' then raise exception 'Invalid reconciliation run'; end if;
+ if jsonb_typeof(p_rows) is distinct from 'array' then raise exception 'Invalid identity batch'; end if;
+ total:=jsonb_array_length(p_rows);
+ if total not between 1 and 30 then raise exception 'Identity batch outside 1–30 player scope'; end if;
+ for r in select value from jsonb_array_elements(p_rows) loop
+  if jsonb_typeof(r) is distinct from 'object' then raise exception 'Invalid identity row'; end if;
+  if not (r ?& required) or exists(select 1 from jsonb_each(r) e where not e.key=any(required) or jsonb_typeof(e.value) is distinct from 'string') then raise exception 'Unexpected or missing identity field'; end if;
+  code:=r->>'permanent_code';fid:=r->>'fpl_id';sid:=r->>'fotmob_player_id';
+  team:=r->>'team_name';tc:=r->>'team_code';pos:=r->>'position';
+  if r->>'season'<>'2026/27' or r->>'fpl_opta_code'<>code or r->>'fotmob_opta_id'<>code then raise exception 'Dual-provider permanent Opta mismatch'; end if;
+  if exists(select 1 from unnest(array[code,fid,sid,r->>'fotmob_match_id',r->>'fpl_fixture_id',tc]) v where v !~ '^[1-9][0-9]{0,11}$') then raise exception 'Invalid provider identity format'; end if;
+  if exists(select 1 from unnest(array[r->>'fpl_sha256',r->>'fixtures_sha256',r->>'fotmob_sha256']) v where v !~ '^[0-9a-f]{64}$') then raise exception 'Missing source payload hash'; end if;
+  if (r->>'match_kickoff')::timestamptz not between now()-interval '21 days' and now() or r->>'home_team'=r->>'away_team' or team not in (r->>'home_team',r->>'away_team') then raise exception 'Completed match/team outside reconciliation scope'; end if;
+  if not exists(select 1 from public.player_seasons s where s.season='2026/27' and s.team_name=team and s.team_code=tc)
+   or exists(select 1 from public.player_seasons s where s.season='2026/27' and ((s.team_name=team and s.team_code is distinct from tc) or(s.team_code=tc and s.team_name is distinct from team)))
+   or not exists(select 1 from public.player_seasons s where s.season='2026/27' and s.team_name=r->>'home_team')
+   or not exists(select 1 from public.player_seasons s where s.season='2026/27' and s.team_name=r->>'away_team') then raise exception 'Unverified current-season team identity'; end if;
+  if pos not in ('Goalkeeper','Defender','Midfielder','Forward') or length(r->>'web_name') not between 1 and 120 or length(r->>'second_name') not between 1 and 120 or length(r->>'first_name')>120 or exists(select 1 from unnest(array[r->>'first_name',r->>'second_name',r->>'web_name']) v where v ~ '[[:cntrl:]]') then raise exception 'Invalid sporting display metadata'; end if;
+  if (select count(*) from jsonb_array_elements(p_rows) x where x->>'permanent_code'=code or x->>'fpl_id'=fid or x->>'fotmob_player_id'=sid)<>1 then raise exception 'Conflicting candidate identities'; end if;
+  -- Existing canonical records must match exactly by code; never merge by name,
+  -- change a historical mapping, or modify names/birth dates.
+  select count(*) into existing from public.players p where p.player_code=code or regexp_replace(coalesce(p.opta_code,''),'^p','')=code;
+  if existing=0 then
+   insert into public.players(player_code,first_name,second_name,web_name,opta_code,identity_origin_source,identity_origin_source_player_id,identity_created_method)
+   values(code,r->>'first_name',r->>'second_name',r->>'web_name','p'||code,'fpl_official',fid,'weekly_exact_dual_provider');
+   pc:=pc+1;
+  elsif existing<>1 or not exists(select 1 from public.players p where p.player_code=code and regexp_replace(coalesce(p.opta_code,''),'^p','')=code) then
+   raise exception 'Canonical permanent identity collision; explicit reconciliation required';
+  end if;
+  select count(*) into existing from public.player_seasons s where s.season='2026/27' and (s.player_code=code or s.player_id=fid);
+  if existing=0 then
+   insert into public.player_seasons(season,player_code,player_id,team_code,team_name,position)
+   values('2026/27',code,fid,tc,team,pos);
+   sc:=sc+1;
+  elsif existing<>1 or not exists(select 1 from public.player_seasons s where s.season='2026/27' and s.player_code=code and s.player_id=fid and s.team_code=tc and s.team_name=team and s.position=pos) then
+   raise exception 'Current-season identity collision; explicit reconciliation required';
+  end if;
+  select count(*) into existing from public.player_source_ids s where s.source='fotmob' and (s.player_code=code or s.source_player_id=sid);
+  if existing=0 then
+   insert into public.player_source_ids(source,source_player_id,player_code,mapping_method,verified,source_note)
+   values('fotmob',sid,code,'native_opta_id_equals_official_fpl_opta_code',true,
+    jsonb_build_object('run',p_run,'fpl_id',fid,'fpl_fixture_id',r->>'fpl_fixture_id','fotmob_match_id',r->>'fotmob_match_id','bootstrap_sha256',r->>'fpl_sha256','fixtures_sha256',r->>'fixtures_sha256','fotmob_sha256',r->>'fotmob_sha256')::text);
+   fc:=fc+1;
+  elsif existing<>1 or not exists(select 1 from public.player_source_ids s where s.source='fotmob' and s.player_code=code and s.source_player_id=sid and s.verified=true) then
+   raise exception 'Native source identity collision; explicit reconciliation required';
+  end if;
+ end loop;
+ return jsonb_build_object('candidates',total,'new_canonical',pc,'new_season_mappings',sc,'new_source_mappings',fc);
+end;
+$identity$;
+revoke all on function pl_weekly_private.reconcile_verified_players(jsonb,text) from public,anon,authenticated,service_role;
+
 create function public.pl_weekly_worker(p_capability text,p_run text,p_op text,p_key text,p_data jsonb default '{}'::jsonb) returns jsonb
 language plpgsql security definer set search_path='' set statement_timeout='240s' as $$
 declare rr pl_weekly_private.runs%rowtype; r jsonb; old jsonb; t text; cols text; vals text; predicates text; k text; keys text[]; n int:=0; answer jsonb; allowed text[]; before_at timestamptz; normalized jsonb;
@@ -43,6 +104,17 @@ begin
   update pl_weekly_private.runs set receipts=jsonb_set(receipts,array[p_data->>'stage'],p_data->'value'),updated_at=now(),lease_until=now()+interval '110 minutes' where run_key=p_key;
  elsif p_op='finish' then
   update pl_weekly_private.runs set status=case when p_data->>'success'='true' then 'complete' else 'failed' end,updated_at=now(),lease_until=now() where run_key=p_key;
+ elsif p_op='reconcile_verified_players' then
+  if jsonb_typeof(p_data) is distinct from 'object' or not (p_data ? 'rows') or exists(select 1 from jsonb_object_keys(p_data) x where x<>'rows') then raise exception 'Invalid reconciliation envelope'; end if;
+  answer:=pl_weekly_private.reconcile_verified_players(p_data->'rows',p_run);
+  normalized:=(select jsonb_agg(value-'first_name'-'second_name'-'web_name' order by value->>'permanent_code') from jsonb_array_elements(p_data->'rows'));
+  if rr.receipts ? 'identity_reconciliation' then
+   if rr.receipts->'identity_reconciliation'->'evidence' is distinct from normalized then raise exception 'Reconciliation receipt already exists; review changed evidence'; end if;
+  else
+   update pl_weekly_private.runs set receipts=jsonb_set(receipts,array['identity_reconciliation'],jsonb_build_object('result',answer,'evidence',normalized)),updated_at=now(),lease_until=now()+interval '110 minutes' where run_key=p_key;
+  end if;
+  if rr.protected_state<>pl_weekly_private.protected_state(rr.created_at) then raise exception 'Protected history violation'; end if;
+  return answer;
  elsif p_op='append' then
   t=p_data->>'table';
   keys=case t when 'matches' then array['match_id'] when 'canonical_matches' then array['canonical_match_id'] when 'match_source_ids' then array['source','source_match_id'] when 'player_match_stats' then array['season','match_id','player_id'] when 'fpl_player_match_stats' then array['season','fixture_id','player_code'] when 'lineups' then array['season','match_id','player_id'] when 'goals' then array['season','match_id','incident_index'] when 'historical_market_odds' then array['season','source','source_match_date','source_home_team','source_away_team'] else null end;
