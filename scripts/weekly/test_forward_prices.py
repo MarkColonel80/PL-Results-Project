@@ -32,6 +32,9 @@ class Quotes(unittest.TestCase):
         clock = patch.object(p, '_now', return_value=self.now)
         clock.start()
         self.addCleanup(clock.stop)
+        backup = patch.object(p, "_driver_page", side_effect=TimeoutError())
+        backup.start()
+        self.addCleanup(backup.stop)
 
     def test_decimal_right_hand_values(self):
         evidence, gaps = [], []
@@ -91,6 +94,41 @@ class Quotes(unittest.TestCase):
             self.assertEqual(p.collect_forward_prices([FIXTURE],[],[],gaps),[])
         self.assertIn('Missing or ambiguous William Hill benchmark',gaps[0])
         self.assertIn('Coupon fixture missing or ambiguous',gaps[0])
+
+    def test_driver_exact_fixture_fresh_current_and_header_order(self):
+        # Structure inspected in the actual provider DOM. Values are synthetic.
+        def cell(current, opening):
+            return f'<td class="o"><span data-odds-decimal="{current}">{current}</span><small><span data-odds-decimal="{opening}">{opening}</span><span>▲</span></small></td>'
+        def book(name,h,d,a,margin,stale=False):
+            status='CHECKED 2 HOURS AGO' if stale else '&nbsp;'
+            attrs=' style="opacity:.6"' if stale else ''
+            # Header order is deliberately away/home/draw, not assumed H/D/A.
+            return f'<tr{attrs}><td class="bk"><a>{name}</a><small>{status}</small></td>'+cell(a,"3.10")+cell(h,"2.05")+cell(d,"3.30")+f'<td>{margin}%</td></tr>'
+        anchor=book("William Hill","1.91","3.75","3.50","7.6")
+        coral=book("Coral","1.90","3.80","3.60","6.7")
+        stale=book("Sky Bet","1.90","3.80","3.60","6.7",True)
+        html=("<p>Premier League</p><h1>Chelsea v Aston Villa odds</h1>"
+              '<div class="meta"><span>Football</span><span>EPL</span><span data-until="2026-12-21T20:00:00+00:00">soon</span></div>'
+              '<h2>Odds at every bookie OPEN → NOW</h2><table><tr><th>Bookmaker</th><th>Aston Villa</th><th>Chelsea</th><th>Draw</th><th>Margin</th></tr>'
+              +anchor+coral+stale+"</table><p>Prices we haven't checked in the last half hour are at the bottom.</p>")
+        expected={'William Hill':[1.91,3.75,3.5],'Coral':[1.9,3.8,3.6]}
+        kickoff=p._time(FIXTURE['kickoff_time'])
+        self.assertEqual(p.parse_driver_offers(html,HOME,AWAY,kickoff),expected)
+        for bad in [html.replace(anchor,book("William Hill","1.91","3.75","3.50","7.6",True)),
+                    html.replace(anchor,anchor+anchor),html.replace('2026-12-21T20:00','2026-12-21T20:15'),
+                    html.replace('Chelsea v Aston Villa','Arsenal v Aston Villa'),html.replace('EPL','EFL'),
+                    html.replace("last half hour","last week"),html.replace('7.6%','99.0%')]:
+            with self.assertRaises(ValueError):p.parse_driver_offers(bad,HOME,AWAY,kickoff)
+        gaps,evidence=[],[]
+        with patch.object(p,'_page',side_effect=TimeoutError()), patch.object(p,'_driver_page',return_value=html.encode()) as fetch:
+            rows=p.collect_forward_prices([FIXTURE],[],evidence,gaps)
+        fetch.assert_called_once_with(p.DRIVER_BASE+'chelsea-v-aston-villa-odds-21-dec-2026')
+        self.assertEqual(rows[0]['odds'],expected['William Hill'])
+        self.assertEqual([v['book'] for v in rows[0]['offers']],['William Hill','Coral'])
+        self.assertTrue(all(v['source']==rows[0]['source'] for v in rows[0]['offers']))
+        self.assertEqual(gaps,[])
+        self.assertEqual(p._driver_url('Tottenham Hotspur','Brighton & Hove Albion',kickoff),
+                         p.DRIVER_BASE+'tottenham-hotspur-v-brighton-and-hove-albion-odds-21-dec-2026')
 
     def test_csv_requires_specific_book_and_timestamp(self):
         coupon = {'Div':'E0','Date':'21/12/2026','Time':'20:00','HomeTeam':HOME,'AwayTeam':AWAY,

@@ -17,6 +17,8 @@ BOOKS = (BOOK, '888sport', 'Betway', 'Coral', 'Grosvenor Sport', 'Ladbrokes',
          'LiveScore Bet', 'Paddy Power', 'Sky Bet', 'Unibet', 'Virgin Bet', 'Betfair')
 COUPON = 'https://www.football-data.co.uk/fixtures.csv'
 BASE = 'https://www.oddsderby.co.uk/odds/match/'
+DRIVER_BASE = 'https://oddsdriver.co.uk/odds/'
+DRIVER_LABELS = {'AFC Bournemouth':'Bournemouth','Brighton & Hove Albion':'Brighton and Hove Albion'}
 SLUGS = {
     'Arsenal':'arsenal', 'Aston Villa':'aston-villa', 'AFC Bournemouth':'bournemouth',
     'Brentford':'brentford', 'Brighton & Hove Albion':'brighton',
@@ -103,6 +105,117 @@ class _MatchPage(HTMLParser):
                 self.tables.append(self.table)
                 self.table = None
 
+
+
+class _DriverPage(_MatchPage):
+    """Parse the visible comparison table and the explicitly labelled current
+    decimal span. A nested <small> span is the opening price, not the quote.
+    """
+    def __init__(self):
+        super().__init__()
+        self.rich_tables, self.meta_times = [], []
+        self.rich_table = self.rich_row = self.rich_cell = None
+        self.meta_depth = self.small_depth = 0
+        self.row_attrs = {}
+
+    def handle_starttag(self, tag, attrs):
+        super().handle_starttag(tag, attrs)
+        if self.skip:
+            return
+        a = dict(attrs)
+        if tag == 'div' and (self.meta_depth or 'meta' in (a.get('class') or '').split()):
+            self.meta_depth += 1
+        if self.meta_depth and a.get('data-until'):
+            self.meta_times.append(a['data-until'])
+        if tag == 'table':
+            self.rich_table = []
+        elif tag == 'tr' and self.rich_table is not None:
+            self.rich_row = []
+            self.row_attrs = a
+        elif tag in ('td','th') and self.rich_row is not None:
+            self.rich_cell = {'prices':[], 'class':(a.get('class') or '').split()}
+            self.small_depth = 0
+        elif self.rich_cell is not None:
+            if tag == 'small':
+                self.small_depth += 1
+            if tag == 'span' and not self.small_depth and a.get('data-odds-decimal'):
+                self.rich_cell['prices'].append(a['data-odds-decimal'])
+
+    def handle_endtag(self, tag):
+        if not self.skip:
+            if tag == 'div' and self.meta_depth:
+                self.meta_depth -= 1
+            if tag == 'small' and self.small_depth:
+                self.small_depth -= 1
+            elif tag in ('th','td') and self.rich_cell is not None and self.cell is not None:
+                self.rich_cell['text'] = _clean(''.join(self.cell))
+                self.rich_row.append(self.rich_cell)
+                self.rich_cell = None
+            elif tag == 'tr' and self.rich_row is not None:
+                self.rich_table.append((self.row_attrs,self.rich_row))
+                self.rich_row = None
+            elif tag == 'table' and self.rich_table is not None:
+                self.rich_tables.append(self.rich_table)
+                self.rich_table = None
+        super().handle_endtag(tag)
+
+
+def _driver_label(team):
+    return DRIVER_LABELS.get(team,team)
+
+
+def _driver_url(home,away,kickoff):
+    local = kickoff.astimezone(ZoneInfo('Europe/London'))
+    slug = lambda t: re.sub(r'[^a-z0-9]+','-',_driver_label(t).casefold()).strip('-')
+    return DRIVER_BASE + f'{slug(home)}-v-{slug(away)}-odds-{local.day}-{local.strftime("%b").lower()}-{local.year}'
+
+
+def parse_driver_offers(html,home,away,kickoff):
+    page = _DriverPage()
+    page.feed(html); page.close()
+    h,a = (_driver_label(t) for t in (home,away))
+    text = _clean(''.join(page.text))
+    if (page.titles != [_clean(f'{h} v {a} odds')] or 'premierleague' not in text or 'footballepl' not in text
+            or len(page.meta_times)!=1 or _time(page.meta_times[0])!=kickoff):
+        raise ValueError('Backup fixture mismatch')
+    if "priceswehaven'tcheckedinthelasthalfhourareatthebottom" not in text or 'opennow' not in text.replace('→',''):
+        raise ValueError('Backup freshness contract missing')
+    expected = ['bookmaker',_clean(h),'draw',_clean(a),'margin']
+    tables=[]
+    for t in page.rich_tables:
+        if not t:continue
+        headings=[c['text'] for c in t[0][1]]
+        if len(headings)==5 and headings[0]=='bookmaker' and headings[-1]=='margin' and set(headings)==set(expected):
+            tables.append((headings,t))
+    if len(tables)!=1:
+        raise ValueError('Backup 1X2 table missing or ambiguous')
+    headings,table=tables[0]
+    indexes=[headings.index(label) for label in expected[1:4]]
+    by_book={}
+    for book in BOOKS:
+        label=_clean(book)
+        # Stale rows append CHECKED... to the explicit bookmaker name;
+        # duplicates, including stale+fresh, are ambiguous.
+        matches=[(attrs,row) for attrs,row in table[1:] if row and (row[0]['text']==label or row[0]['text'].startswith(label+'checked'))]
+        if len(matches)!=1:continue
+        attrs,row=matches[0]
+        if len(row)!=5 or row[0]['text']!=label or attrs.get('style') or 'hidden' in attrs:continue
+        cells=[row[i] for i in indexes]
+        if any('o' not in c['class'] or len(c['prices'])!=1 or not re.fullmatch(r'[0-9]+(?:[.][0-9]+)?',c['prices'][0]) for c in cells):continue
+        try:
+            odds=_validate([c['prices'][0] for c in cells])
+            margin=re.fullmatch(r'([0-9]+(?:[.][0-9]+)?)%',row[4]['text'])
+            if not margin or abs(100*(sum(1/x for x in odds)-1)-float(margin[1]))>.15:continue
+            by_book[book]=odds
+        except ValueError:
+            continue
+    if BOOK not in by_book:
+        raise ValueError('Backup William Hill quote missing, stale or ambiguous')
+    return by_book
+
+
+def _driver_page(url):
+    return _page(url)
 
 def _current_odds(row):
     if len(row) != 4:
@@ -196,7 +309,8 @@ def _failure(exc):
         'Missing or ambiguous 1X2 table', 'Unexpected response', 'Oversize page',
         'Coupon fixture missing or ambiguous', 'Coupon capture missing or ambiguous',
         'Coupon capture stale', 'Coupon missing named William Hill 1X2 prices',
-        'Invalid odds', 'Invalid book margin',
+        'Invalid odds', 'Invalid book margin', 'Backup fixture mismatch', 'Backup freshness contract missing',
+        'Backup 1X2 table missing or ambiguous', 'Backup William Hill quote missing, stale or ambiguous',
     }
     if isinstance(exc, ValueError) and str(exc) in messages:
         return str(exc)
@@ -226,10 +340,19 @@ def collect_forward_prices(upcomingrows, prices, evidence, gaps):
                 try:
                     odds, observed = _coupon(prices, evidence, home, away, kickoff)
                 except Exception as backup:
-                    gaps.append(f'{home} v {away}: optional {BOOK} comparison unavailable (OddsDerby: {_failure(primary)}; Football-Data: {_failure(backup)})')
-                    continue
-                url = COUPON
-                by_book = {BOOK: odds}
+                    try:
+                        url = _driver_url(home,away,kickoff)
+                        raw = _driver_page(url)
+                        observed = _now().isoformat()
+                        evidence.append({'url':url,'fetched_at':observed,
+                                         'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)})
+                        by_book = parse_driver_offers(raw.decode('utf-8'),home,away,kickoff)
+                    except Exception as alternate:
+                        gaps.append(f'{home} v {away}: optional {BOOK} comparison unavailable (OddsDerby: {_failure(primary)}; Football-Data: {_failure(backup)}; OddsDriver: {_failure(alternate)})')
+                        continue
+                else:
+                    url = COUPON
+                    by_book = {BOOK: odds}
             if _time(observed) < kickoff and _now() < kickoff:
                 offers = [{'book':book, 'odds':values, 'source':url, 'observedAt':observed,
                            **({'termsUnverified':True} if book == 'Betfair' else {})}

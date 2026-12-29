@@ -92,3 +92,18 @@ assert.equal(append([q,{...offers[1],source:"https://example.com/"}]).entries[0]
 assert.equal(append([q,{...offers[1],odds:[0,1,100]}]).entries[0].quote,null);
 assert.equal(append(offers,kickoff).entries.length,0);
 console.log("Matched price snapshots, ties, returns, one pick per match, snapshots and settlement checks passed.");
+
+// Public backup source uses exact fixture/date URL and the same reference
+// bookmaker, forecast, same-time and same-page comparison constraints.
+const driver={...q,source:"https://oddsdriver.co.uk/odds/chelsea-v-aston-villa-odds-21-dec-2026"};
+const alternate=play([driver]).entries[0];
+assert.deepEqual(alternate.forecasts,e.forecasts);
+assert.equal(alternate.quote.source,driver.source);
+for(const source of [driver.source.replace("21-dec","22-dec"),driver.source.replace("chelsea","arsenal"),driver.source.replace("oddsdriver.co.uk","other.example"),driver.source+"?other"])
+ assert.equal(play([{...driver,source}]).entries[0].quote,null);
+const panel={...driver,offers:offers.map(o=>({...o,source:driver.source}))};
+const bestAlternate=appendPrices(empty,[alternate],[panel],at);
+assert.deepEqual(bestAlternate.entries[0].quote.odds,rec.entries[0].quote.odds);
+assert.deepEqual(bestAlternate.entries[0].forecasts,rec.entries[0].forecasts);
+assert.equal(appendPrices(empty,[alternate],[{...panel,offers:[driver,offers[1]]}],at).entries[0].quote,null);
+console.log("Backup named source: exact fixture, date and domain; unchanged decisions and same-page comparison.");

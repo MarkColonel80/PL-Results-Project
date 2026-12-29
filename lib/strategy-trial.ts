@@ -64,13 +64,25 @@ export type BestEntry = Entry & {quote:BestQuote|null};
 export type BestBook = Pick<Trial,"season"|"version"> & {entries:BestEntry[]};
 const sources=["William Hill","888sport","Betway","Coral","Grosvenor Sport","Ladbrokes","LiveScore Bet","Paddy Power","Sky Bet","Unibet","Virgin Bet","Betfair"];
 
+// A last-resort public comparison provider; only an exact fixture URL is
+// permitted. Prices must still pass all existing same-source/market gates.
+export function verifiedDriverSource(source:string,home:string,away:string,kickoff:string){
+ if(!Number.isFinite(Date.parse(kickoff)))return false;
+ const aliases:Record<string,string>={"AFC Bournemouth":"Bournemouth","Brighton & Hove Albion":"Brighton and Hove Albion"};
+ const slug=(team:string)=>(aliases[team]??team).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date(kickoff));
+ const get=(type:string)=>parts.find(p=>p.type===type)?.value;
+ const month=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"][Number(get("month"))-1];
+ return source===`https://oddsdriver.co.uk/odds/${slug(home)}-v-${slug(away)}-odds-${Number(get("day"))}-${month}-${get("year")}`;
+}
+
 function pricePanel(e:Entry,q:Panel,at:string):BestQuote|null{
  const observed=Date.parse(q.observedAt),recorded=Date.parse(at);
  if(q.book!=="William Hill"||q.home!==e.home||q.away!==e.away||
     Date.parse(q.kickoff_time)!==Date.parse(e.kickoff)||
     !(observed<=recorded&&observed>=recorded-86400000)||
-    !/^https:\/\/www\.oddsderby\.co\.uk\/odds\/match\/[a-z0-9-]+\/?$/.test(q.source)||
-    !q.source.endsWith(e.kickoff.slice(0,10))||!Array.isArray(q.offers))return null;
+    (!( /^https:\/\/www\.oddsderby\.co\.uk\/odds\/match\/[a-z0-9-]+\/?$/.test(q.source)&&q.source.endsWith(e.kickoff.slice(0,10))) &&
+     !verifiedDriverSource(q.source,e.home,e.away,e.kickoff))||!Array.isArray(q.offers))return null;
  const offers:Offer[]=[];
  for(const book of sources){
   const matches=q.offers.filter(r=>r?.book===book);

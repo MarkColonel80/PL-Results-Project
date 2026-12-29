@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {advanceForm,predictForm} from "../../lib/forward-form.ts";
-import {normalized,decide,keys,summary} from "../../lib/strategy-trial.ts";
+import {normalized,decide,keys,summary,verifiedDriverSource} from "../../lib/strategy-trial.ts";
 const date=x=>x.slice(0,10);
 const validOdds=p=>Array.isArray(p)&&p.length===3&&p.every(x=>Number.isFinite(x)&&x>1);
 const same=(a,b)=>Date.parse(a)===Date.parse(b);
@@ -9,7 +9,7 @@ const finiteScore=x=>Number.isInteger(x)&&x>=0;
 function validateQuote(q,f,at){
  if(!q||q.book!=="William Hill"||!validOdds(q.odds)||q.home!==f.home_team||q.away!==f.away_team||
     !same(q.kickoff_time,f.kickoff_time)||!(Date.parse(q.observedAt)<=Date.parse(at)&&Date.parse(q.observedAt)>=Date.parse(at)-86400000))return null;
- if(!/^https:\/\/www\.oddsderby\.co\.uk\/odds\/match\/[a-z0-9-]+\/?$/.test(q.source)&&q.source!=="https://www.football-data.co.uk/fixtures.csv")return null;
+ if(!/^https:\/\/www\.oddsderby\.co\.uk\/odds\/match\/[a-z0-9-]+\/?$/.test(q.source)&&q.source!=="https://www.football-data.co.uk/fixtures.csv"&&!verifiedDriverSource(q.source,q.home,q.away,q.kickoff_time))return null;
  return {book:q.book,source:q.source,observedAt:q.observedAt,odds:q.odds};
 }
 
