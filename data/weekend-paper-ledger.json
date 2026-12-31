@@ -603,6 +603,66 @@
       "kickoff_time": "2026-12-30T20:15:00+00:00",
       "home_team": "Ipswich Town",
       "away_team": "Chelsea"
+    },
+    {
+      "fixture_id": 171,
+      "kickoff_time": "2027-01-01T20:00:00+00:00",
+      "home_team": "Leeds United",
+      "away_team": "Everton"
+    },
+    {
+      "fixture_id": 172,
+      "kickoff_time": "2027-01-02T12:30:00+00:00",
+      "home_team": "Brighton & Hove Albion",
+      "away_team": "Manchester United"
+    },
+    {
+      "fixture_id": 173,
+      "kickoff_time": "2027-01-02T15:00:00+00:00",
+      "home_team": "Arsenal",
+      "away_team": "Ipswich Town"
+    },
+    {
+      "fixture_id": 174,
+      "kickoff_time": "2027-01-02T15:00:00+00:00",
+      "home_team": "Brentford",
+      "away_team": "Crystal Palace"
+    },
+    {
+      "fixture_id": 175,
+      "kickoff_time": "2027-01-02T15:00:00+00:00",
+      "home_team": "Liverpool",
+      "away_team": "Coventry City"
+    },
+    {
+      "fixture_id": 176,
+      "kickoff_time": "2027-01-02T15:00:00+00:00",
+      "home_team": "Nottingham Forest",
+      "away_team": "Fulham"
+    },
+    {
+      "fixture_id": 177,
+      "kickoff_time": "2027-01-02T15:00:00+00:00",
+      "home_team": "Sunderland",
+      "away_team": "Hull City"
+    },
+    {
+      "fixture_id": 178,
+      "kickoff_time": "2027-01-02T17:30:00+00:00",
+      "home_team": "AFC Bournemouth",
+      "away_team": "Aston Villa"
+    },
+    {
+      "fixture_id": 179,
+      "kickoff_time": "2027-01-03T14:00:00+00:00",
+      "home_team": "Chelsea",
+      "away_team": "Newcastle United"
+    },
+    {
+      "fixture_id": 180,
+      "kickoff_time": "2027-01-03T16:30:00+00:00",
+      "home_team": "Manchester City",
+      "away_team": "Tottenham Hotspur"
     }
   ],
   "events": [
@@ -2452,6 +2512,86 @@
       "fixture_id": 170,
       "kickoff_time": "2026-12-30T20:15:00+00:00",
       "recorded_at": "2026-12-29T12:39:06.176Z",
+      "status": "watch",
+      "reason": "Provisional source review only. Confirmed starting teams, available bookmaker quote, club news and sensitivity review remain pending. No selection or paper stake."
+    },
+    {
+      "id": "gw19-171-tuesday-20261231",
+      "fixture_id": 171,
+      "kickoff_time": "2027-01-01T20:00:00+00:00",
+      "recorded_at": "2026-12-31T14:44:09.928Z",
+      "status": "watch",
+      "reason": "Provisional source review only. Confirmed starting teams, available bookmaker quote, club news and sensitivity review remain pending. No selection or paper stake."
+    },
+    {
+      "id": "gw19-172-tuesday-20261231",
+      "fixture_id": 172,
+      "kickoff_time": "2027-01-02T12:30:00+00:00",
+      "recorded_at": "2026-12-31T14:44:09.928Z",
+      "status": "watch",
+      "reason": "Provisional source review only. Confirmed starting teams, available bookmaker quote, club news and sensitivity review remain pending. No selection or paper stake."
+    },
+    {
+      "id": "gw19-173-tuesday-20261231",
+      "fixture_id": 173,
+      "kickoff_time": "2027-01-02T15:00:00+00:00",
+      "recorded_at": "2026-12-31T14:44:09.928Z",
+      "status": "watch",
+      "reason": "Provisional source review only. Confirmed starting teams, available bookmaker quote, club news and sensitivity review remain pending. No selection or paper stake."
+    },
+    {
+      "id": "gw19-174-tuesday-20261231",
+      "fixture_id": 174,
+      "kickoff_time": "2027-01-02T15:00:00+00:00",
+      "recorded_at": "2026-12-31T14:44:09.928Z",
+      "status": "watch",
+      "reason": "Provisional source review only. Confirmed starting teams, available bookmaker quote, club news and sensitivity review remain pending. No selection or paper stake."
+    },
+    {
+      "id": "gw19-175-tuesday-20261231",
+      "fixture_id": 175,
+      "kickoff_time": "2027-01-02T15:00:00+00:00",
+      "recorded_at": "2026-12-31T14:44:09.928Z",
+      "status": "watch",
+      "reason": "Provisional source review only. Confirmed starting teams, available bookmaker quote, club news and sensitivity review remain pending. No selection or paper stake."
+    },
+    {
+      "id": "gw19-176-tuesday-20261231",
+      "fixture_id": 176,
+      "kickoff_time": "2027-01-02T15:00:00+00:00",
+      "recorded_at": "2026-12-31T14:44:09.928Z",
+      "status": "watch",
+      "reason": "Provisional source review only. Confirmed starting teams, available bookmaker quote, club news and sensitivity review remain pending. No selection or paper stake."
+    },
+    {
+      "id": "gw19-177-tuesday-20261231",
+      "fixture_id": 177,
+      "kickoff_time": "2027-01-02T15:00:00+00:00",
+      "recorded_at": "2026-12-31T14:44:09.928Z",
+      "status": "watch",
+      "reason": "Provisional source review only. Confirmed starting teams, available bookmaker quote, club news and sensitivity review remain pending. No selection or paper stake."
+    },
+    {
+      "id": "gw19-178-tuesday-20261231",
+      "fixture_id": 178,
+      "kickoff_time": "2027-01-02T17:30:00+00:00",
+      "recorded_at": "2026-12-31T14:44:09.928Z",
+      "status": "watch",
+      "reason": "Provisional source review only. Confirmed starting teams, available bookmaker quote, club news and sensitivity review remain pending. No selection or paper stake."
+    },
+    {
+      "id": "gw19-179-tuesday-20261231",
+      "fixture_id": 179,
+      "kickoff_time": "2027-01-03T14:00:00+00:00",
+      "recorded_at": "2026-12-31T14:44:09.928Z",
+      "status": "watch",
+      "reason": "Provisional source review only. Confirmed starting teams, available bookmaker quote, club news and sensitivity review remain pending. No selection or paper stake."
+    },
+    {
+      "id": "gw19-180-tuesday-20261231",
+      "fixture_id": 180,
+      "kickoff_time": "2027-01-03T16:30:00+00:00",
+      "recorded_at": "2026-12-31T14:44:09.928Z",
       "status": "watch",
       "reason": "Provisional source review only. Confirmed starting teams, available bookmaker quote, club news and sensitivity review remain pending. No selection or paper stake."
     }

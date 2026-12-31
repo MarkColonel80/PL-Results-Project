@@ -1,0 +1,63 @@
+# Cloud refresh — 2026-12-31
+
+{
+  "reviewedRound": 18,
+  "imports": {
+    "matches": 10,
+    "canonical_matches": 10,
+    "match_source_ids": 20,
+    "player_match_stats": 400,
+    "lineups": 400,
+    "goals": 33,
+    "fpl_player_match_stats": 695,
+    "historical_market_odds": 10
+  },
+  "coverage_gaps": [
+    "Leeds United v Everton: current comparison prices unavailable",
+    "Brighton & Hove Albion v Manchester United: current comparison prices unavailable",
+    "Arsenal v Ipswich Town: current comparison prices unavailable",
+    "Brentford v Crystal Palace: current comparison prices unavailable",
+    "Liverpool v Coventry City: current comparison prices unavailable",
+    "Nottingham Forest v Fulham: current comparison prices unavailable",
+    "Sunderland v Hull City: current comparison prices unavailable",
+    "AFC Bournemouth v Aston Villa: current comparison prices unavailable",
+    "Chelsea v Newcastle United: current comparison prices unavailable",
+    "Manchester City v Tottenham Hotspur: current comparison prices unavailable",
+    "Official club press conferences and confirmed XIs pending; FPL flags can lag announcements.",
+    "Understat/Transfermarkt historical mapping backlogs not changed by weekly worker; unresolved identities remain excluded.",
+    "European public schedules require official club/UEFA confirmation before any paper selection.",
+    "Leeds United v Everton: optional William Hill comparison unavailable (OddsDerby: Missing or ambiguous William Hill benchmark; Football-Data: Coupon fixture missing or ambiguous; OddsDriver: HTTP 404)",
+    "Brighton & Hove Albion v Manchester United: optional William Hill comparison unavailable (OddsDerby: Missing or ambiguous William Hill benchmark; Football-Data: Coupon fixture missing or ambiguous; OddsDriver: HTTP 404)",
+    "Arsenal v Ipswich Town: optional William Hill comparison unavailable (OddsDerby: Missing or ambiguous William Hill benchmark; Football-Data: Coupon fixture missing or ambiguous; OddsDriver: HTTP 404)",
+    "Brentford v Crystal Palace: optional William Hill comparison unavailable (OddsDerby: Missing or ambiguous William Hill benchmark; Football-Data: Coupon fixture missing or ambiguous; OddsDriver: HTTP 404)",
+    "Liverpool v Coventry City: optional William Hill comparison unavailable (OddsDerby: Missing or ambiguous William Hill benchmark; Football-Data: Coupon fixture missing or ambiguous; OddsDriver: HTTP 404)",
+    "Nottingham Forest v Fulham: optional William Hill comparison unavailable (OddsDerby: Missing or ambiguous William Hill benchmark; Football-Data: Coupon fixture missing or ambiguous; OddsDriver: HTTP 404)",
+    "Sunderland v Hull City: optional William Hill comparison unavailable (OddsDerby: HTTP 404; Football-Data: Coupon fixture missing or ambiguous; OddsDriver: HTTP 404)",
+    "AFC Bournemouth v Aston Villa: optional William Hill comparison unavailable (OddsDerby: Missing or ambiguous William Hill benchmark; Football-Data: Coupon fixture missing or ambiguous; OddsDriver: HTTP 404)",
+    "Chelsea v Newcastle United: optional William Hill comparison unavailable (OddsDerby: Missing or ambiguous William Hill benchmark; Football-Data: Coupon fixture missing or ambiguous; OddsDriver: HTTP 404)",
+    "Manchester City v Tottenham Hotspur: optional William Hill comparison unavailable (OddsDerby: Fixture mismatch; Football-Data: Coupon fixture missing or ambiguous; OddsDriver: HTTP 404)",
+    "Leeds United v Everton — No verified William Hill prices at capture",
+    "Brighton & Hove Albion v Manchester United — No verified William Hill prices at capture",
+    "Arsenal v Ipswich Town — No verified William Hill prices at capture",
+    "Brentford v Crystal Palace — No verified William Hill prices at capture",
+    "Liverpool v Coventry City — No verified William Hill prices at capture",
+    "Nottingham Forest v Fulham — No verified William Hill prices at capture",
+    "Sunderland v Hull City — No verified William Hill prices at capture",
+    "AFC Bournemouth v Aston Villa — No verified William Hill prices at capture",
+    "Chelsea v Newcastle United — No verified William Hill prices at capture",
+    "Manchester City v Tottenham Hotspur — No verified William Hill prices at capture",
+    "Leeds United v Everton — No verified William Hill prices at capture",
+    "Brighton & Hove Albion v Manchester United — No verified William Hill prices at capture",
+    "Arsenal v Ipswich Town — No verified William Hill prices at capture",
+    "Brentford v Crystal Palace — No verified William Hill prices at capture",
+    "Liverpool v Coventry City — No verified William Hill prices at capture",
+    "Nottingham Forest v Fulham — No verified William Hill prices at capture",
+    "Sunderland v Hull City — No verified William Hill prices at capture",
+    "AFC Bournemouth v Aston Villa — No verified William Hill prices at capture",
+    "Chelsea v Newcastle United — No verified William Hill prices at capture",
+    "Manchester City v Tottenham Hotspur — No verified William Hill prices at capture"
+  ],
+  "run": "https://github.com/MarkColonel80/PL-Results-Project/actions/runs/52983867930"
+}
+
+Production verification is recorded in the durable run receipts; publication is not success until that probe passes.
