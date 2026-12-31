@@ -87,6 +87,39 @@ class Quotes(unittest.TestCase):
                 'Liverpool':'liverpool','Sunderland':'sunderland'}.items():
             self.assertEqual(p.SLUGS[team],slug)
 
+    def test_single_digit_driver_days(self):
+        for day in ('01', '09', '10'):
+            kickoff = p._time(f'2027-01-{day}T20:00:00Z')
+            self.assertEqual(p._driver_url('Leeds United', 'Everton', kickoff),
+                             p.DRIVER_BASE + f'leeds-united-v-everton-odds-{day}-jan-2027')
+
+    def test_sunderland_alias_only_on_404(self):
+        fixture = dict(FIXTURE, home_team='Sunderland')
+        raw = SAMPLE.replace(HOME, 'Sunderland').encode()
+        url = p.BASE + 'sunderland-vs-aston-villa-2026-12-21'
+        alt = url.replace('sunderland', 'sunderland-afc')
+        with patch.object(p, '_page', side_effect=[p.HTTPError(url,404,'',{},None), raw]) as fetch:
+            evidence = []
+            quotes = p.collect_forward_prices([fixture], [], evidence, [])
+            self.assertEqual([c.args[0] for c in fetch.call_args_list], [url, alt])
+            self.assertEqual(quotes[0]['source'], alt)
+            self.assertEqual(evidence[0]['url'], alt)
+        for first in (p.HTTPError(url,503,'',{},None), SAMPLE.encode(), raw):
+            with patch.object(p, '_page', side_effect=[first, raw]) as fetch:
+                quotes = p.collect_forward_prices([fixture], [], [], [])
+                fetch.assert_called_once_with(url)
+                self.assertEqual(bool(quotes), first == raw)
+
+    def test_tottenham_exact_consistent_labels(self):
+        kickoff = p._time(FIXTURE['kickoff_time'])
+        for label in ('Tottenham', 'Tottenham Hotspur'):
+            html = SAMPLE.replace(AWAY, label)
+            self.assertEqual(p.parse_match(html, HOME, 'Tottenham Hotspur', kickoff), [1.91,3.75,3.50])
+        for html in (SAMPLE.replace(AWAY, 'Tottenham', 1), SAMPLE.replace(AWAY, 'Spurs'),
+                     SAMPLE.replace(AWAY, 'Tottenham').replace('William Hill', 'Other')):
+            with self.assertRaises(ValueError):
+                p.parse_match(html, HOME, 'Tottenham Hotspur', kickoff)
+
     def test_missing_anchor_does_not_replace_named_book(self):
         gaps=[]
         html=with_rows(row('Coral')).replace('William Hill','Other')

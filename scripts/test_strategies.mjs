@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {refreshTrial} from "./weekly/strategies.mjs";
-import {decide,normalized,summary,keys} from "../lib/strategy-trial.ts";
+import {decide,normalized,summary,keys,verifiedDriverSource} from "../lib/strategy-trial.ts";
 const read=p=>JSON.parse(fs.readFileSync("data/"+p+".json","utf8"));
 const t=read("forward-trial"),state=read("forward-form");
 assert.equal(t.season,"2026/27");
@@ -107,3 +107,9 @@ assert.deepEqual(bestAlternate.entries[0].quote.odds,rec.entries[0].quote.odds);
 assert.deepEqual(bestAlternate.entries[0].forecasts,rec.entries[0].forecasts);
 assert.equal(appendPrices(empty,[alternate],[{...panel,offers:[driver,offers[1]]}],at).entries[0].quote,null);
 console.log("Backup named source: exact fixture, date and domain; unchanged decisions and same-page comparison.");
+
+const newYear=day=>verifiedDriverSource(
+ `https://oddsdriver.co.uk/odds/leeds-united-v-everton-odds-${day}-jan-2027`,
+ "Leeds United","Everton","2027-01-01T20:00:00Z");
+for(const day of ["1","01"])assert.equal(newYear(day),true);
+for(const day of ["001","02","11"])assert.equal(newYear(day),false);

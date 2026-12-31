@@ -8,6 +8,7 @@ import hashlib
 from html.parser import HTMLParser
 import math
 import re
+from urllib.error import HTTPError
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from zoneinfo import ZoneInfo
 
@@ -167,7 +168,7 @@ def _driver_label(team):
 def _driver_url(home,away,kickoff):
     local = kickoff.astimezone(ZoneInfo('Europe/London'))
     slug = lambda t: re.sub(r'[^a-z0-9]+','-',_driver_label(t).casefold()).strip('-')
-    return DRIVER_BASE + f'{slug(home)}-v-{slug(away)}-odds-{local.day}-{local.strftime("%b").lower()}-{local.year}'
+    return DRIVER_BASE + f'{slug(home)}-v-{slug(away)}-odds-{local.day:02d}-{local.strftime("%b").lower()}-{local.year}'
 
 
 def parse_driver_offers(html,home,away,kickoff):
@@ -233,17 +234,25 @@ def parse_offers(html, home, away, kickoff):
     page = _MatchPage()
     page.feed(html)
     page.close()
-    h, a = (LABELS.get(t, t) for t in (home, away))
+    def labels(team):
+        if team == 'Tottenham Hotspur':
+            return (team, 'Tottenham')
+        return (LABELS.get(team, team),)
+
+    # Require the same exact label pair in the title and the movement table.
+    pairs = [(h, a) for h in labels(home) for a in labels(away)]
+    titles = [_clean(f'{h} vs {a} odds') for h, a in pairs]
     text = _clean(''.join(page.text))
     when = kickoff.strftime('%a ') + str(kickoff.day) + kickoff.strftime(' %b %H:%M UTC')
-    if (page.titles != [_clean(f'{h} vs {a} odds')] or 'premierleague' not in text
+    if (len(page.titles) != 1 or page.titles[0] not in titles or 'premierleague' not in text
             or _clean(when) not in text.replace(kickoff.strftime('%a0').lower(), kickoff.strftime('%a').lower())):
         raise ValueError('Fixture mismatch')
     # The first table displays rounded fractions. Only use the movement table's
     # decimal right-hand prices, never opening values or the aggregate best row.
-    header = ['bookmaker'] + [_clean(label + ' opened → now') for label in (h, 'Draw', a)]
-    tables = [table for table in page.tables if table and table[0] == header]
-    if len(tables) != 1:
+    headers = [['bookmaker'] + [_clean(label + ' opened → now') for label in (h, 'Draw', a)]
+               for h, a in pairs]
+    tables = [table for table in page.tables if table and table[0] in headers]
+    if len(tables) != 1 or tables[0][0] != headers[titles.index(page.titles[0])]:
         raise ValueError('Missing or ambiguous 1X2 table')
     by_book = {}
     for book in BOOKS:
@@ -330,7 +339,14 @@ def collect_forward_prices(upcomingrows, prices, evidence, gaps):
                 continue
             try:
                 url = BASE + f'{SLUGS[home]}-vs-{SLUGS[away]}-{kickoff.date()}'
-                raw = _page(url)
+                try:
+                    raw = _page(url)
+                except HTTPError as error:
+                    # OddsDerby uses both Sunderland routes. Never retry a bad market.
+                    if error.code != 404 or 'Sunderland' not in (home, away):
+                        raise
+                    url = url.replace('sunderland', 'sunderland-afc')
+                    raw = _page(url)
                 observed = _now().isoformat()
                 evidence.append({'url':url, 'fetched_at':observed,
                                  'sha256':hashlib.sha256(raw).hexdigest(), 'bytes':len(raw)})

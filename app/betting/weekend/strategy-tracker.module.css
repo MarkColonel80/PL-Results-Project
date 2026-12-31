@@ -71,3 +71,28 @@
  .preview summary span:nth-child(4){grid-column:1/-1}
  .preview summary span:nth-child(3){white-space:nowrap}
 }
+
+.priceHead,.priceMatch summary{display:grid;grid-template-columns:minmax(0,2.25fr) repeat(3,minmax(0,1fr));align-items:center;gap:12px;text-align:right;padding:12px}
+.priceHead{background:#f1f5f9;color:#455970;font-size:13px;font-weight:600;margin-top:14px}
+.priceHead span:first-child,.teams{text-align:left}
+.priceMatch{border-bottom:1px solid #dfe7ec}
+.priceMatch summary{font-size:14px;list-style:none}
+.priceMatch summary::-webkit-details-marker{display:none}
+.priceMatch summary:hover,.priceMatch[open] summary{background:#f2faf8}
+.teams{padding-left:20px;position:relative}
+.teams::before{content:"+";color:#067568;position:absolute;left:0;font-size:18px}
+.priceMatch[open] .teams::before{content:"−"}
+.priceMatch small{margin-top:3px;overflow-wrap:anywhere}
+.priceCell b{font-size:17px;color:#006459}
+.priceCell>span{display:none}
+.matrix td,.matrix th{padding:8px 12px;font-size:13px;text-align:right}
+.matrix th:first-child{text-align:left}
+.matrix tbody th{background:transparent;font-weight:500}
+@media(max-width:700px){
+ .priceHead{display:none}
+ .priceMatch summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 4px;text-align:left;align-items:start;padding:14px 4px}
+ .teams{grid-column:1/-1}
+ .priceCell>span{display:block;color:#506278;font-size:11px;margin-bottom:3px}
+ .priceCell small{font-size:11px}
+ .matrix td,.matrix th{padding:6px 4px;font-size:12px}
+}

@@ -728,3 +728,9 @@ Odds maintenance follow-up on 29 December: all ten corrected OddsDerby pages act
 ## Weekly cloud refresh 2026-12-31
 
 See WEEKEND_REVIEW_2026-12-31.md, DATA_REFRESH_2026-12-31.md and data/full-refresh-2026-12-31-checkpoint.json. Full round reviewed before append-only source imports; future-only snapshots refreshed. Production verification is retained in the worker receipt and Actions log.
+
+## GW19 display-only comparison and feed link repair · 31 December 2026
+
+Mark approved fixing the links and adding a separate timestamped GW19 price comparison. [OddsDerby comparison](data/weekend-2026-12-31-comparison.json) is a later lookup at 16:22:58–16:23:04 GMT, nine named UK sportsbook lines per match across ten matches. Each record includes the actual source URL, retrieval time and page hash. The GW19 odds tab shows highest decimal values and expandable full tables for matching upcoming fixtures only; never feed it into forecasts, official market fields, the tracker, settlement or reviewed paper bets. The original 14:44 archive and both trial ledgers still have no GW19 prices. Strategy performance totals are cumulative, not a count of quotes in the selected round.
+
+OddsDriver uses two-digit days (historic single-digit URLs still validate); OddsDerby can fall back to the Sunderland AFC path on 404 only and requires matching table/title labels for Tottenham. No change to the original benchmark, same-page, freshness, kickoff, margin or model rules. Correct links do not guarantee a fresh named quote. Run scripts/test_gw19_comparison.mjs alongside the existing price and strategy tests. No dispatch or schedule changes.

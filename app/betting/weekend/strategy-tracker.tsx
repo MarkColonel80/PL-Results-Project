@@ -1,5 +1,6 @@
 "use client";
 
+import {OddsComparison,upcomingPrices} from "./odds-comparison";
 import {useState} from "react";
 import data from "../../../data/forward-trial.json";
 import comparisonData from "../../../data/forward-best.json";
@@ -164,9 +165,12 @@ export default function StrategyTracker({now,active}:{now:number|null;active?:{f
  const upcoming=update.entries.filter(e=>now!==null&&now<Date.parse(e.kickoff)&&!scores.has(e.id)&&reference.has(e.id)&&
   active?.some(f=>f.fixture_id===e.id&&f.home_team===e.home&&f.away_team===e.away&&
    Date.parse(f.kickoff_time)===Date.parse(e.kickoff)&&Date.parse(f.market_snapshot_at??"")===Date.parse(e.quote.observedAt)));
- const showLatest=latest&&upcoming.length>0&&!history;
+ const marketRows=upcomingPrices(active,now).filter(e=>!scores.has(e.id)&&reference.get(e.id)?.round===19);
+ const showMarket=latest&&!history&&marketRows.length>0;
+ const showLatest=latest&&upcoming.length>0&&!history&&!showMarket;
  const stats=best?bestStats:benchmarkStats;
  const rows=(best?bestTrial:trial).entries.filter(e=>e.round===round);
+ const priced=rows.filter(e=>e.forecasts[k]).length;
  const baseline=trial.entries.filter(e=>e.round===round&&e.forecasts[k]?.take).length;
  const count=new Set(comparison.entries.filter(e=>e.round===round).flatMap(e=>e.quote?.offers.map(o=>o.book)??[])).size;
  const qualified=rows.filter(e=>e.forecasts[k]?.take);
@@ -175,10 +179,11 @@ export default function StrategyTracker({now,active}:{now:number|null;active?:{f
  return <section className={"card "+styles.trial} id="strategies" aria-label="Strategy tracker">
   <div className={styles.top}><div><small>2026/27 · SIMULATIONS ONLY</small><h2>Strategy tracker</h2></div>
    <div className={styles.tabs}>
-    {upcoming.length>0&&<button aria-pressed={showLatest} onClick={()=>{setLatest(true);setHistory(false)}}>Latest odds</button>}
-    <button aria-pressed={!history&&!showLatest} onClick={()=>{setLatest(false);setHistory(false)}}>From GW16</button><button aria-pressed={history} onClick={()=>setHistory(true)}>Backtest</button></div>
+    {marketRows.length>0&&<button aria-pressed={showMarket} onClick={()=>{setLatest(true);setHistory(false)}}>GW19 odds</button>}
+    {marketRows.length===0&&upcoming.length>0&&<button aria-pressed={showLatest} onClick={()=>{setLatest(true);setHistory(false)}}>Latest odds</button>}
+    <button aria-pressed={!history&&!showLatest&&!showMarket} onClick={()=>{setLatest(false);setHistory(false)}}>From GW16</button><button aria-pressed={history} onClick={()=>setHistory(true)}>Backtest</button></div>
   </div>
-  {history?<Backtest/>:showLatest?<Latest entries={upcoming} k={k} setK={setK} now={now}/>:<>
+  {history?<Backtest/>:showMarket?<OddsComparison entries={marketRows}/>:showLatest?<Latest entries={upcoming} k={k} setK={setK} now={now}/>:<>
    <div className={styles.compare}>
     <div className={styles.tabs} role="group" aria-label="Price comparison">
      <button aria-pressed={best} onClick={()=>setBest(true)}>Best prices</button>
@@ -186,6 +191,7 @@ export default function StrategyTracker({now,active}:{now:number|null;active?:{f
     </div>
     <span>{best?count+" bookmakers in GW"+round+" · before fees":"Original William Hill prices"}</span>
    </div>
+   <small>Cumulative simulations from GW16 · only priced games count</small>
    <div className={styles.options}>{stats.map(x=><button key={x.k} aria-pressed={k===x.k} onClick={()=>setK(x.k)}>
     <b>{names[x.k]}</b><strong>{x.bets?units(x.profit):"—"}</strong>
     <small>{x.pending} open · {x.bets} settled · {x.roi===null?"ROI pending":pct(x.roi)+" ROI"}</small>
@@ -201,13 +207,13 @@ export default function StrategyTracker({now,active}:{now:number|null;active?:{f
    </details>
    <div className={styles.tools}>
     <select aria-label="Strategy gameweek" value={round} onChange={e=>setRound(Number(e.target.value))}>{rounds.map(n=><option value={n} key={n}>GW{n}</option>)}</select>
-    <strong aria-live="polite">{qualified.length} qualifying · {rows.filter(e=>e.forecasts[k]).length}/{rows.length} priced</strong>
+    <strong aria-live="polite">{priced?qualified.length+" qualifying · ":"No verified benchmark · "}{priced}/{rows.length} priced</strong>
     <label><input type="checkbox" checked={only} onChange={e=>setOnly(e.target.checked)}/> Qualifying only</label>
    </div>
-   {best&&<div className={styles.note}><strong>{qualified.length} qualify at best prices · {baseline} at William Hill</strong><span>* Betfair prices exclude any commission. Availability and terms may change.</span></div>}
+   {best&&priced>0&&<div className={styles.note}><strong>{qualified.length} qualify at best prices · {baseline} at William Hill</strong><span>* Betfair prices exclude any commission. Availability and terms may change.</span></div>}
    <div className={styles.labels}><span>Fixture · UK time</span><span>Simulated pick</span><span>Best est. return</span><span>Net</span></div>
    {visible.map(e=><Match key={String(best)+k+e.id} e={e} k={k} now={now}/>)}
-   {!visible.length&&<p>No qualifying entries for this strategy and round.</p>}
+   {!visible.length&&<p>{priced?"No qualifying entries for this strategy and round.":"No prices were captured for this trial round."}</p>}
    <small>Expand a fixture to see prices, probabilities, sources and UK capture times. These are saved comparisons. Live prices may differ.</small>
   </>}
  </section>;

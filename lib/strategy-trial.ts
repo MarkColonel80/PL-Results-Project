@@ -73,7 +73,10 @@ export function verifiedDriverSource(source:string,home:string,away:string,kicko
  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",year:"numeric",month:"numeric",day:"numeric"}).formatToParts(new Date(kickoff));
  const get=(type:string)=>parts.find(p=>p.type===type)?.value;
  const month=["jan","feb","mar","apr","may","jun","jul","aug","sep","oct","nov","dec"][Number(get("month"))-1];
- return source===`https://oddsdriver.co.uk/odds/${slug(home)}-v-${slug(away)}-odds-${Number(get("day"))}-${month}-${get("year")}`;
+ // Keep historical single-digit links valid alongside the current DD format.
+ const day=String(Number(get("day")));
+ return [day.padStart(2,"0"),day].some(d=>
+  source===`https://oddsdriver.co.uk/odds/${slug(home)}-v-${slug(away)}-odds-${d}-${month}-${get("year")}`);
 }
 
 function pricePanel(e:Entry,q:Panel,at:string):BestQuote|null{
