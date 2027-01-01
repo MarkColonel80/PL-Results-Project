@@ -1,0 +1,538 @@
+{
+  "checked_at": "2027-01-01 10:52:57.907332+00",
+  "season": "2026/27",
+  "gameweek": 19,
+  "old_model_version": "v3_24_venue8_50_noppg",
+  "new_model_version": "v3_24_venue8_50_noppg_l60",
+  "change": "Only the research model's generic league home/away scoring baseline: last 15 → 60 completed PL matches strictly before each fixture.",
+  "original_archive": "data/weekend-2027-01-01-2026-12-31-snapshots.json",
+  "official_trials": "Original entries remain unpriced and immutable. No new or backfilled stake. GW19 live forecast scorecard uses the latest actually saved before kickoff; the original 31 December archive remains available.",
+  "before": {
+    "fixture_hash": "43e76cf00790b2bd0a1e71c83dd15586",
+    "noncandidate_hash": "149d71e7f028a0137eb5e750b4afd08f",
+    "historic_hash": "25fc6f4c4a7795403c3f87bd50ed53e5"
+  },
+  "after": {
+    "fixture_hash": "43e76cf00790b2bd0a1e71c83dd15586",
+    "noncandidate_hash": "149d71e7f028a0137eb5e750b4afd08f",
+    "historic_hash": "25fc6f4c4a7795403c3f87bd50ed53e5",
+    "acl": "{postgres=X/postgres,anon=X/postgres,service_role=X/postgres}"
+  },
+  "fixtures": [
+    {
+      "fixture_id": 171,
+      "home_team": "Leeds United",
+      "away_team": "Everton",
+      "kickoff_time": "2027-01-01 20:00:00+00",
+      "candidate_calculated_at": "2027-01-01 10:52:57.907332+00",
+      "candidate_model_version": "v3_24_venue8_50_noppg_l60",
+      "prob": [
+        0.577532129911647,
+        0.239152060397425,
+        0.183315809690929
+      ],
+      "lambda": [
+        1.695303543171239,
+        0.8368144745377616
+      ],
+      "candidate_home_n24": 24,
+      "candidate_away_n24": 24,
+      "home_n8": 8,
+      "away_n8": 8,
+      "original": {
+        "fixture_id": 171,
+        "home_team": "Leeds United",
+        "away_team": "Everton",
+        "kickoff_time": "2027-01-01 20:00:00+00",
+        "old_calculated": "2026-12-31 14:43:47.402203+00",
+        "old_version": "v3_24_venue8_50_noppg",
+        "old_prob": [
+          0.479879912230476,
+          0.265528747323819,
+          0.254591340445706
+        ],
+        "new_prob": [
+          0.577532129911647,
+          0.239152060397425,
+          0.183315809690929
+        ],
+        "old_lambda": [
+          1.4480036302160226,
+          0.9769166658126374
+        ],
+        "new_lambda": [
+          1.695303543171239,
+          0.8368144745377616
+        ],
+        "home_n24": 24,
+        "away_n24": 24,
+        "home_n8": 8,
+        "away_n8": 8
+      }
+    },
+    {
+      "fixture_id": 172,
+      "home_team": "Brighton & Hove Albion",
+      "away_team": "Manchester United",
+      "kickoff_time": "2027-01-02 12:30:00+00",
+      "candidate_calculated_at": "2027-01-01 10:52:57.907332+00",
+      "candidate_model_version": "v3_24_venue8_50_noppg_l60",
+      "prob": [
+        0.642120766820311,
+        0.188881867218648,
+        0.168997365961041
+      ],
+      "lambda": [
+        2.300835795722457,
+        1.1024460031340644
+      ],
+      "candidate_home_n24": 24,
+      "candidate_away_n24": 24,
+      "home_n8": 8,
+      "away_n8": 8,
+      "original": {
+        "fixture_id": 172,
+        "home_team": "Brighton & Hove Albion",
+        "away_team": "Manchester United",
+        "kickoff_time": "2027-01-02 12:30:00+00",
+        "old_calculated": "2026-12-31 14:43:47.402203+00",
+        "old_version": "v3_24_venue8_50_noppg",
+        "old_prob": [
+          0.532030706531202,
+          0.218752943403214,
+          0.249216350065585
+        ],
+        "new_prob": [
+          0.642120766820311,
+          0.188881867218648,
+          0.168997365961041
+        ],
+        "old_lambda": [
+          1.9665921125821224,
+          1.2881287165623994
+        ],
+        "new_lambda": [
+          2.300835795722457,
+          1.1024460031340644
+        ],
+        "home_n24": 24,
+        "away_n24": 24,
+        "home_n8": 8,
+        "away_n8": 8
+      }
+    },
+    {
+      "fixture_id": 173,
+      "home_team": "Arsenal",
+      "away_team": "Ipswich Town",
+      "kickoff_time": "2027-01-02 15:00:00+00",
+      "candidate_calculated_at": "2027-01-01 10:52:57.907332+00",
+      "candidate_model_version": "v3_24_venue8_50_noppg_l60",
+      "prob": [
+        0.742174937742379,
+        0.159564109817276,
+        0.0982609524403451
+      ],
+      "lambda": [
+        2.450274972416039,
+        0.7746464898854419
+      ],
+      "candidate_home_n24": 24,
+      "candidate_away_n24": 18,
+      "home_n8": 8,
+      "away_n8": 8,
+      "original": {
+        "fixture_id": 173,
+        "home_team": "Arsenal",
+        "away_team": "Ipswich Town",
+        "kickoff_time": "2027-01-02 15:00:00+00",
+        "old_calculated": "2026-12-31 14:43:47.402203+00",
+        "old_version": "v3_24_venue8_50_noppg",
+        "old_prob": [
+          0.64824668379743,
+          0.199606550093972,
+          0.152146766108599
+        ],
+        "new_prob": [
+          0.742174937742379,
+          0.159564109817276,
+          0.0982609524403451
+        ],
+        "old_lambda": [
+          2.09353846314243,
+          0.9026955639061307
+        ],
+        "new_lambda": [
+          2.450274972416039,
+          0.7746464898854419
+        ],
+        "home_n24": 24,
+        "away_n24": 18,
+        "home_n8": 8,
+        "away_n8": 8
+      }
+    },
+    {
+      "fixture_id": 174,
+      "home_team": "Brentford",
+      "away_team": "Crystal Palace",
+      "kickoff_time": "2027-01-02 15:00:00+00",
+      "candidate_calculated_at": "2027-01-01 10:52:57.907332+00",
+      "candidate_model_version": "v3_24_venue8_50_noppg_l60",
+      "prob": [
+        0.60177210455777,
+        0.201724948984694,
+        0.196502946457537
+      ],
+      "lambda": [
+        2.1647300418574584,
+        1.1634629782722183
+      ],
+      "candidate_home_n24": 24,
+      "candidate_away_n24": 24,
+      "home_n8": 8,
+      "away_n8": 8,
+      "original": {
+        "fixture_id": 174,
+        "home_team": "Brentford",
+        "away_team": "Crystal Palace",
+        "kickoff_time": "2027-01-02 15:00:00+00",
+        "old_calculated": "2026-12-31 14:43:47.402203+00",
+        "old_version": "v3_24_venue8_50_noppg",
+        "old_prob": [
+          0.49046989641773,
+          0.226708704358042,
+          0.282821399224228
+        ],
+        "new_prob": [
+          0.60177210455777,
+          0.201724948984694,
+          0.196502946457537
+        ],
+        "old_lambda": [
+          1.8503720232919112,
+          1.3592963835221885
+        ],
+        "new_lambda": [
+          2.1647300418574584,
+          1.1634629782722183
+        ],
+        "home_n24": 24,
+        "away_n24": 24,
+        "home_n8": 8,
+        "away_n8": 8
+      }
+    },
+    {
+      "fixture_id": 175,
+      "home_team": "Liverpool",
+      "away_team": "Coventry City",
+      "kickoff_time": "2027-01-02 15:00:00+00",
+      "candidate_calculated_at": "2027-01-01 10:52:57.907332+00",
+      "candidate_model_version": "v3_24_venue8_50_noppg_l60",
+      "prob": [
+        0.648039264464078,
+        0.204303310709587,
+        0.147657424826335
+      ],
+      "lambda": [
+        2.021712895708916,
+        0.8438190576087838
+      ],
+      "candidate_home_n24": 24,
+      "candidate_away_n24": 18,
+      "home_n8": 8,
+      "away_n8": 8,
+      "original": {
+        "fixture_id": 175,
+        "home_team": "Liverpool",
+        "away_team": "Coventry City",
+        "kickoff_time": "2027-01-02 15:00:00+00",
+        "old_calculated": "2026-12-31 14:43:47.402203+00",
+        "old_version": "v3_24_venue8_50_noppg",
+        "old_prob": [
+          0.548239689818058,
+          0.237521269079322,
+          0.214239041102619
+        ],
+        "new_prob": [
+          0.648039264464078,
+          0.204303310709587,
+          0.147657424826335
+        ],
+        "old_lambda": [
+          1.7268902918844,
+          0.9841224115398232
+        ],
+        "new_lambda": [
+          2.021712895708916,
+          0.8438190576087838
+        ],
+        "home_n24": 24,
+        "away_n24": 18,
+        "home_n8": 8,
+        "away_n8": 8
+      }
+    },
+    {
+      "fixture_id": 176,
+      "home_team": "Nottingham Forest",
+      "away_team": "Fulham",
+      "kickoff_time": "2027-01-02 15:00:00+00",
+      "candidate_calculated_at": "2027-01-01 10:52:57.907332+00",
+      "candidate_model_version": "v3_24_venue8_50_noppg_l60",
+      "prob": [
+        0.483098270381674,
+        0.266849959669454,
+        0.250051769948872
+      ],
+      "lambda": [
+        1.4399603667002359,
+        0.9549347841450291
+      ],
+      "candidate_home_n24": 24,
+      "candidate_away_n24": 24,
+      "home_n8": 8,
+      "away_n8": 8,
+      "original": {
+        "fixture_id": 176,
+        "home_team": "Nottingham Forest",
+        "away_team": "Fulham",
+        "kickoff_time": "2027-01-02 15:00:00+00",
+        "old_calculated": "2026-12-31 14:43:47.402203+00",
+        "old_version": "v3_24_venue8_50_noppg",
+        "old_prob": [
+          0.388203858195806,
+          0.279850230388049,
+          0.331945911416146
+        ],
+        "new_prob": [
+          0.483098270381674,
+          0.266849959669454,
+          0.250051769948872
+        ],
+        "old_lambda": [
+          1.2299962579000288,
+          1.1151014884289328
+        ],
+        "new_lambda": [
+          1.4399603667002359,
+          0.9549347841450291
+        ],
+        "home_n24": 24,
+        "away_n24": 24,
+        "home_n8": 8,
+        "away_n8": 8
+      }
+    },
+    {
+      "fixture_id": 177,
+      "home_team": "Sunderland",
+      "away_team": "Hull City",
+      "kickoff_time": "2027-01-02 15:00:00+00",
+      "candidate_calculated_at": "2027-01-01 10:52:57.907332+00",
+      "candidate_model_version": "v3_24_venue8_50_noppg_l60",
+      "prob": [
+        0.378459699477106,
+        0.286682239984156,
+        0.334858060538738
+      ],
+      "lambda": [
+        1.1713479206706896,
+        1.0837927152169144
+      ],
+      "candidate_home_n24": 24,
+      "candidate_away_n24": 18,
+      "home_n8": 8,
+      "away_n8": 8,
+      "original": {
+        "fixture_id": 177,
+        "home_team": "Sunderland",
+        "away_team": "Hull City",
+        "kickoff_time": "2027-01-02 15:00:00+00",
+        "old_calculated": "2026-12-31 14:43:47.402203+00",
+        "old_version": "v3_24_venue8_50_noppg",
+        "old_prob": [
+          0.292565968748902,
+          0.283118668938314,
+          0.424315362312785
+        ],
+        "new_prob": [
+          0.378459699477106,
+          0.286682239984156,
+          0.334858060538738
+        ],
+        "old_lambda": [
+          0.9989442209884551,
+          1.264697392303424
+        ],
+        "new_lambda": [
+          1.1713479206706896,
+          1.0837927152169144
+        ],
+        "home_n24": 24,
+        "away_n24": 18,
+        "home_n8": 8,
+        "away_n8": 8
+      }
+    },
+    {
+      "fixture_id": 178,
+      "home_team": "AFC Bournemouth",
+      "away_team": "Aston Villa",
+      "kickoff_time": "2027-01-02 17:30:00+00",
+      "candidate_calculated_at": "2027-01-01 10:52:57.907332+00",
+      "candidate_model_version": "v3_24_venue8_50_noppg_l60",
+      "prob": [
+        0.492384346269993,
+        0.233831274259278,
+        0.273784379470729
+      ],
+      "lambda": [
+        1.763004048241862,
+        1.259404706132646
+      ],
+      "candidate_home_n24": 24,
+      "candidate_away_n24": 24,
+      "home_n8": 8,
+      "away_n8": 8,
+      "original": {
+        "fixture_id": 178,
+        "home_team": "AFC Bournemouth",
+        "away_team": "Aston Villa",
+        "kickoff_time": "2027-01-02 17:30:00+00",
+        "old_calculated": "2026-12-31 14:43:47.402203+00",
+        "old_version": "v3_24_venue8_50_noppg",
+        "old_prob": [
+          0.385692857989951,
+          0.24398581532406,
+          0.370321326685989
+        ],
+        "new_prob": [
+          0.492384346269993,
+          0.233831274259278,
+          0.273784379470729
+        ],
+        "old_lambda": [
+          1.5063851150631382,
+          1.471549402797109
+        ],
+        "new_lambda": [
+          1.763004048241862,
+          1.259404706132646
+        ],
+        "home_n24": 24,
+        "away_n24": 24,
+        "home_n8": 8,
+        "away_n8": 8
+      }
+    },
+    {
+      "fixture_id": 179,
+      "home_team": "Chelsea",
+      "away_team": "Newcastle United",
+      "kickoff_time": "2027-01-03 14:00:00+00",
+      "candidate_calculated_at": "2027-01-01 10:52:57.907332+00",
+      "candidate_model_version": "v3_24_venue8_50_noppg_l60",
+      "prob": [
+        0.387520939753077,
+        0.249916574550694,
+        0.362562485696229
+      ],
+      "lambda": [
+        1.4549144960807314,
+        1.3994066503769913
+      ],
+      "candidate_home_n24": 24,
+      "candidate_away_n24": 24,
+      "home_n8": 8,
+      "away_n8": 8,
+      "original": {
+        "fixture_id": 179,
+        "home_team": "Chelsea",
+        "away_team": "Newcastle United",
+        "kickoff_time": "2027-01-03 14:00:00+00",
+        "old_calculated": "2026-12-31 14:43:47.402203+00",
+        "old_version": "v3_24_venue8_50_noppg",
+        "old_prob": [
+          0.290750375970114,
+          0.243532410253022,
+          0.465717213776864
+        ],
+        "new_prob": [
+          0.387520939753077,
+          0.249916574550694,
+          0.362562485696229
+        ],
+        "old_lambda": [
+          1.2425794376988644,
+          1.6355139039312627
+        ],
+        "new_lambda": [
+          1.4549144960807314,
+          1.3994066503769913
+        ],
+        "home_n24": 24,
+        "away_n24": 24,
+        "home_n8": 8,
+        "away_n8": 8
+      }
+    },
+    {
+      "fixture_id": 180,
+      "home_team": "Manchester City",
+      "away_team": "Tottenham Hotspur",
+      "kickoff_time": "2027-01-03 16:30:00+00",
+      "candidate_calculated_at": "2027-01-01 10:52:57.907332+00",
+      "candidate_model_version": "v3_24_venue8_50_noppg_l60",
+      "prob": [
+        0.480122206696231,
+        0.26275645276782,
+        0.25712134053595
+      ],
+      "lambda": [
+        1.4704559681146872,
+        1.0004281152944567
+      ],
+      "candidate_home_n24": 24,
+      "candidate_away_n24": 24,
+      "home_n8": 8,
+      "away_n8": 8,
+      "original": {
+        "fixture_id": 180,
+        "home_team": "Manchester City",
+        "away_team": "Tottenham Hotspur",
+        "kickoff_time": "2027-01-03 16:30:00+00",
+        "old_calculated": "2026-12-31 14:43:47.402203+00",
+        "old_version": "v3_24_venue8_50_noppg",
+        "old_prob": [
+          0.383666098182531,
+          0.274721439096613,
+          0.341612462720856
+        ],
+        "new_prob": [
+          0.480122206696231,
+          0.26275645276782,
+          0.25712134053595
+        ],
+        "old_lambda": [
+          1.255198979645841,
+          1.1681182387976248
+        ],
+        "new_lambda": [
+          1.4704559681146872,
+          1.0004281152944567
+        ],
+        "home_n24": 24,
+        "away_n24": 24,
+        "home_n8": 8,
+        "away_n8": 8
+      }
+    }
+  ],
+  "checks": {
+    "synthetic_60th_included_61st_same_time_future_and_away_excluded": true,
+    "live_worker_body_exact_two_changes": true,
+    "all_10_probability_triples_match_read_only_recalculation": true
+  }
+}

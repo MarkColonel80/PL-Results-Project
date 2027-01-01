@@ -28,3 +28,8 @@ The same scheduled worker publishes all three data files together with the exist
 
 Run node scripts/test_strategies.mjs and python3 scripts/weekly/test_forward_prices.py alongside the existing worker tests. The tracker uses separate source prices from the dashboard’s manual comparison averages. Missing prices, incomplete form or fixture timing differences must remain visible in the weekly report.
 
+
+
+## Research model baseline replacement — 1 January 2027
+
+Mark approved replacing the research-only league home/away scoring baseline (15 prior league matches → 60) rather than running a parallel model. New captures use `v3_24_venue8_50_noppg_l60`; team history (24), Venue8, shrinkage, probability formula and minimum venue sample remain unchanged. All prior entries and the original GW19 unpriced trial remain immutable. The cumulative tracker therefore spans both versions; a later fixture forecast is not an official trial backfill. No change to 80/20, draw adjustment, five-percent threshold, stake, bookmaker rules or schedule.

@@ -34,7 +34,7 @@ export function futureArchive(fixtures,prepared,ledger,key){
  const after=structuredClone(ledger),at=new Date().toISOString();
  const rows=fixtures.filter(f=>prepared.upcoming.some(u=>u.home_team===f.home_team&&u.away_team===f.away_team&&Date.parse(u.kickoff_time)===Date.parse(f.kickoff_time))).map(f=>{
   assert.ok(Date.parse(f.kickoff_time)>Date.now());assert.ok(f.snapshot,"Missing refreshed snapshot");
-  const s=f.snapshot;assert.equal(s.candidate_model_version,"v3_24_venue8_50_noppg");
+  const s=f.snapshot;assert.equal(s.candidate_model_version,"v3_24_venue8_50_noppg_l60");
   assert.ok(Date.parse(s.calculated_at)<=Date.parse(at)&&Date.parse(s.calculated_at)<Date.parse(f.kickoff_time));
   if(s.home_n8>=4&&s.away_n8>=4){const probs=[s.candidate_home_prob,s.candidate_draw_prob,s.candidate_away_prob].map(Number);assert.ok(probs.every(x=>Number.isFinite(x)&&x>=0&&x<=1));assert.ok(Math.abs(probs.reduce((a,b)=>a+b,0)-1)<1e-8);assert.ok(Date.parse(s.candidate_calculated_at)<Date.parse(f.kickoff_time));}
   else assert.ok(s.candidate_home_prob==null&&s.candidate_draw_prob==null&&s.candidate_away_prob==null,"Minimum history gate violated");

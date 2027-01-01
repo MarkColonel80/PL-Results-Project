@@ -16,9 +16,9 @@ function validateQuote(q,f,at){
 function capture(f,round,start,form,quotes,at){
  const s=f.snapshot;
  const e={id:f.fixture_id,round,home:f.home_team,away:f.away_team,kickoff:f.kickoff_time,
-  recorded:at,calculated:s?.candidate_calculated_at??null,reason:null,quote:null,market:null,forecasts:{}};
+  recorded:at,calculated:s?.candidate_calculated_at??null,research_model_version:s?.candidate_model_version??null,reason:null,quote:null,market:null,forecasts:{}};
  if(!(s?.home_n8>=4&&s.away_n8>=4))return {...e,reason:"Fewer than four venue matches"};
- if(s.candidate_model_version!=="v3_24_venue8_50_noppg"||!(Date.parse(e.calculated)<=Date.parse(at)))
+ if(s.candidate_model_version!=="v3_24_venue8_50_noppg_l60"||!(Date.parse(e.calculated)<=Date.parse(at)))
   return {...e,reason:"No valid pre-match snapshot"};
  const candidates=quotes.filter(q=>q.home===e.home&&q.away===e.away);
  const q=candidates.length===1?validateQuote(candidates[0],f,at):null;

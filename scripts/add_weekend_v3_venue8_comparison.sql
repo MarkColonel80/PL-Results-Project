@@ -1,4 +1,4 @@
--- Adds and refreshes the research-only v3_24_venue8_50_noppg comparison on the manual weekend snapshot.
+-- Adds and refreshes the research-only v3_24_venue8_50_noppg_l60 comparison on the manual weekend snapshot.
 -- This does not alter the existing weekend PPG8/xG tie-break pick.
 -- PPG10 is retained in the snapshot as a diagnostic only and does not affect the candidate probability.
 -- Refresh the feature cache first so newly loaded league matches cannot be omitted from the comparison.
@@ -70,7 +70,7 @@ with fx as (
   left join lateral (
     select 0.35*avg(goals_for::numeric)+0.65*avg(xg_for) lhome,
       0.35*avg(goals_against::numeric)+0.65*avg(xg_against) laway
-    from (select * from public.betting_team_features_v2_cache b where b.was_home and b.kickoff_time<f.kickoff_time order by b.kickoff_time desc,b.match_id desc limit 15) q
+    from (select * from public.betting_team_features_v2_cache b where b.was_home and b.kickoff_time<f.kickoff_time order by b.kickoff_time desc,b.match_id desc limit 60) q
   ) lg on true
 ), calc as (
   select *, (lhome+laway)/2 lmid,
@@ -96,7 +96,7 @@ with fx as (
     on l.home_lambda is not null and l.away_lambda is not null
 )
 update public.betting_manual_weekend_snapshot s
-set candidate_model_version='v3_24_venue8_50_noppg',
+set candidate_model_version='v3_24_venue8_50_noppg_l60',
     candidate_home_n24=x.home_n24,
     candidate_away_n24=x.away_n24,
     candidate_home_n10=x.home_n10,

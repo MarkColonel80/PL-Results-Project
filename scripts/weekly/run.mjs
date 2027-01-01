@@ -14,7 +14,7 @@ assert.ok(Math.abs(Date.now()-Date.parse(key+"T09:00:00Z"))<14*86400000,"Dispatc
 const gh="https://api.github.com/repos/MarkColonel80/PL-Results-Project";
 async function github(path,method="GET",body){return(await boundedFetch(gh+path,{method,headers:{Authorization:"Bearer "+process.env.GH_TOKEN,Accept:"application/vnd.github+json","Content-Type":"application/json"},...(body?{body:JSON.stringify(body)}:{})})).json();}
 const receipt=async(stage,value)=>{write(dir+"/"+stage+".json",value);await broker("receipt",key,{stage,value});};
-function tests(){execFileSync("python3",["scripts/weekly/test_forward_prices.py"],{stdio:"inherit",timeout:30000});execFileSync("python3",["scripts/weekly/test_sources.py"],{stdio:"inherit",timeout:30000});for(const f of ["test_strategies","test_weekend_paper","test_weekend_news","test_weekend_rounds","test_weekend_score","test_weekend_review","test_betting_value","test_weekly_worker"])execFileSync("node",["--experimental-strip-types","scripts/"+f+".mjs"],{stdio:"inherit",timeout:60000});}
+function tests(){execFileSync("python3",["scripts/weekly/test_forward_prices.py"],{stdio:"inherit",timeout:30000});execFileSync("python3",["scripts/weekly/test_sources.py"],{stdio:"inherit",timeout:30000});for(const f of ["test_strategies","test_weekend_paper","test_weekend_news","test_weekend_rounds","test_weekend_score","test_weekend_review","test_betting_value","test_weekly_worker","test_research_baseline_60"])execFileSync("node",["--experimental-strip-types","scripts/"+f+".mjs"],{stdio:"inherit",timeout:60000});}
 let begun=false;
 try{
  const start=await broker("begin",key);begun=true;
@@ -70,7 +70,7 @@ try{
  }
  await receipt("sources",{preparedHash:hash(prepared),coverage_gaps:prepared.coverage_gaps,evidence:prepared.evidence});
  await broker("upcoming",key,{rows:prepared.upcoming});await receipt("upcoming",{fixtures:prepared.upcoming.length});
- await broker("caches",key);await receipt("caches",{futureOnly:true,model:"v3_24_venue8_50_noppg",minVenue:4});
+ await broker("caches",key);await receipt("caches",{futureOnly:true,model:"v3_24_venue8_50_noppg_l60",minVenue:4});
  const after=await broker("read",key);write(dir+"/after.json",after);
  const future=futureArchive(after.fixtures,prepared,frozenReview.ledger,key);
  assert.ok(ledgerPrefixUnchanged(originalLedger,future.ledger));write("data/weekend-paper-ledger.json",future.ledger);

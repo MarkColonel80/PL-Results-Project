@@ -27,12 +27,14 @@ const [home,away]=["Chelsea","Aston Villa"];
 const seed={...state,through:"2026-12-14"};
 const at="2026-12-15T13:00:00Z",kickoff="2026-12-21T20:00:00Z";
 const f={fixture_id:1,home_team:home,away_team:away,kickoff_time:kickoff,snapshot:{
- home_n8:4,away_n8:8,candidate_calculated_at:at,candidate_home_prob:.35,candidate_draw_prob:.25,candidate_away_prob:.4,candidate_model_version:"v3_24_venue8_50_noppg"}};
+ home_n8:4,away_n8:8,candidate_calculated_at:at,candidate_home_prob:.35,candidate_draw_prob:.25,candidate_away_prob:.4,candidate_model_version:"v3_24_venue8_50_noppg_l60"}};
 const archive={season,gameweek:16,fixtures:[f]};
 const q={home,away,book:"William Hill",kickoff_time:kickoff,observedAt:at,odds:[1.91,3.75,3.5],source:first.find(e=>e.home===home).quote.source};
 const p={completed:[],imports:{historical_market_odds:[],player_match_stats:[]},forward_prices:[q],next_gameweek:16};
 const play=(prices,fixture=f,when=at)=>refreshTrial(empty,seed,{...p,forward_prices:prices},{...archive,fixtures:[fixture]},when).trial;
 const trial=play([q]),e=trial.entries[0];
+assert.equal(e.research_model_version,"v3_24_venue8_50_noppg_l60");
+assert.equal(play([q],{...f,snapshot:{...f.snapshot,candidate_model_version:"v3_24_venue8_50_noppg"}}).entries[0].quote,null);
 assert.equal(e.forecasts.research.side,2);assert.equal(e.forecasts.research.take,true);
 assert.equal(e.forecasts.draw.take,false);
 assert.deepEqual(e.forecasts.draw.p,normalized([e.market[0],1.1*e.market[1],e.market[2]]));

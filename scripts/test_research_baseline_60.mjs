@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+const sql=fs.readFileSync("scripts/add_weekend_v3_venue8_comparison.sql","utf8");
+const worker=fs.readFileSync("scripts/pl_weekly_worker.sql","utf8");
+const candidate=sql.slice(sql.indexOf("with fx as (")).trim();
+assert.ok(worker.includes(candidate),"Standalone and worker candidate calculations must remain identical");
+assert.match(candidate,/b\.was_home and b\.kickoff_time<f\.kickoff_time order by b\.kickoff_time desc,b\.match_id desc limit 60\) q/);
+assert.equal((candidate.match(/limit 24\) q/g)||[]).length,2);
+assert.equal((candidate.match(/limit 8\) q/g)||[]).length,2);
+assert.equal((candidate.match(/limit 10\) q/g)||[]).length,2);
+assert.match(candidate,/home_n8>=4 and away_n8>=4/);
+assert.match(candidate,/where f\.kickoff_time > now\(\)/);
+assert.match(candidate,/candidate_model_version='v3_24_venue8_50_noppg_l60'/);
+assert.doesNotMatch(candidate,/limit 15\) q/);
+console.log("Research league prior: 60 strictly prior home-side rows, unchanged team windows and gate, identical worker and standalone SQL.");

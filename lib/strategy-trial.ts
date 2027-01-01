@@ -6,7 +6,7 @@ export type Quote = {book:string;source:string;observedAt:string;odds:number[]};
 export type Forecast = {p:number[];side:number;ev:number;take:boolean};
 export type Entry = {
  id:number;round:number;home:string;away:string;kickoff:string;recorded:string;
- calculated:string|null;reason:string|null;quote:Quote|null;market:number[]|null;
+ calculated:string|null;research_model_version?:string|null;reason:string|null;quote:Quote|null;market:number[]|null;
  forecasts:Partial<Record<Strategy,Forecast>>;
 };
 export type Result = {id:number;hg:number;ag:number;recorded:string;close:number[]|null;source:string|null};
