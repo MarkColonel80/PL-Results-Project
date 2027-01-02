@@ -177,7 +177,7 @@ export default function StrategyTracker({now,active}:{now:number|null;active?:{f
  const visible=only?qualified:rows;
  const s=stats.find(x=>x.k===k)!;
  return <section className={"card "+styles.trial} id="strategies" aria-label="Strategy tracker">
-  <div className={styles.top}><div><small>2026/27 · SIMULATIONS ONLY</small><h2>Strategy tracker</h2></div>
+  <div className={styles.top}><div><small>2026/27 · SIMULATIONS ONLY</small><h2>Strategy tracker</h2><a href="/betting/formbook">Open Formbook</a></div>
    <div className={styles.tabs}>
     {marketRows.length>0&&<button aria-pressed={showMarket} onClick={()=>{setLatest(true);setHistory(false)}}>GW19 odds</button>}
     {marketRows.length===0&&upcoming.length>0&&<button aria-pressed={showLatest} onClick={()=>{setLatest(true);setHistory(false)}}>Latest odds</button>}
@@ -218,3 +218,4 @@ export default function StrategyTracker({now,active}:{now:number|null;active?:{f
   </>}
  </section>;
 }
+

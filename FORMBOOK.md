@@ -1,0 +1,11 @@
+# Formbook and the 2 January 2027 weekend review
+
+The existing Weekend Review shows the production 24-team, Venue8, 60-league model and a display-only CompareTheOdds snapshot for nine unplayed fixtures. The snapshot uses William Hill without margin as the market reference and the highest named price per outcome. The 80/20 probabilities use the existing team-form coefficients. The 5% rule, archived trial, worker, database, permissions and schedule are unchanged. Check kick-offs and results before updating the comparison. Run node scripts/test_formbook.mjs.
+
+Formbook at /betting/formbook compares a 60-team window with Weekend Review. Both use the 60-game league prior. Historical games use opening averages as reference and up to six separate opening bookmakers. The original Research archive lives alongside the replay. The longer-window form state was fitted on the same 2019/20–2025/26 sample as the original form model, extending only the overall window and sample count. It is experimental. The original site and standalone Formbook do not share saved drafts.
+
+Updates to this dashboard are local to the current browser. Use backup and restore between devices. The read-only refresh route checks the existing forward-best archive, FPL and Football-Data. Keep manual inputs and forecasts out of official simulations. The current-season dashboard requires scores and xG for each completed round before the next is priced.
+
+## Historical diagnostic
+
+The January check used seasons 2019/20 to 2025/26 after an initial 2018/19 history, sorted by match date and match ID. Retain only continuous Premier League spells, at least four relevant venue games for each team, and use the preceding 60 matches for the league prior. The replay uses the Formbook Poisson calculation on 24 team games with no future information. Each of 2,503 eligible games was matched by date and clubs to the Football-Data opening-average row. Divide inverse odds by the sum of all three inverse prices. When that probability exceeded 50% on the home team, Research expected 18.85% away wins versus 140/910 actual. For an away favourite over 50%, it expected 21.34% home wins versus 72/440 actual. These are descriptive calibration checks, independent of the prospective study.
